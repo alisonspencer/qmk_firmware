@@ -20,49 +20,49 @@ enum layers {
 };
 
 enum tap_dance_codes {
-  DANCE_NUM_FN,          // hold numpad layer, double-hold F-keys layer
-  DANCE_SLSH_ARROWS,     // tap SLASH, hold arrows layer, double-tap SLASH, double-hold shifted arrows layer
-  DANCE_CLIPBOARD,       // tap Gui+C, hold Gui+X, double-tap Gui+V, double-hold Gui+Z
-  DANCE_SAVE_UNDO,       // tap Gui+S, hold Gui+H, double-tap Gui+Z, double-hold Gui+Shift+Z
-  DANCE_SPC_SHIFT,       // tap Space, hold Shift layer, double-tap Space, double-hold media layer
-  DANCE_ENT_SHORTCUTS,   // tap Enter, hold Shift+Enter, double-tap go to media, double-hold shortcuts layer
-  DANCE_ARROWS,          // hold arrows layer, double-hold shifted arrows layer
-  DANCE_NUM_ARROWS,      // hold numpad layer, double-tap go to arrows, double-hold F-keys layer
-  DANCE_ENT_SHIFT,       // tap Enter, hold Shift layer, double-tap Gui+Enter, double-hold Space
-  DANCE_A_S,             // tap A, hold S, double-tap A, double-hold LShift
-  DANCE_O_N,             // tap O, hold N, double-tap O, double-hold RCtrl
-  DANCE_E_T,             // tap E, hold T, double-tap E, double-hold RAlt
-  DANCE_U_H,             // tap U, hold H, double-tap U, double-hold LGui
-  DANCE_SCLN_Z,          // tap SCLN, hold Z, double-tap COLN
-  DANCE_K_M,             // tap K, hold M, double-tap K, double-hold TAB
-  DANCE_X_B,             // tap X, hold B, double-tap X, double-hold Esc
-  DANCE_QW_A,            // tap A, double-tap A, double-hold LShift
-  DANCE_QW_S,            // tap S, double-tap S, double-hold LCtrl
-  DANCE_QW_D,            // tap D, double-tap D, double-hold LAlt
-  DANCE_QW_F,            // tap F, double-tap F, double-hold LGui
-  DANCE_QW_ARROWS,       // hold arrows layer, double-hold shifted arrows layer
-  DANCE_ENT_NUM,         // tap Enter, double-tap Enter, double-hold numpad layer
-  DANCE_7_LPRN,          // tap 7, hold LPRN, double-tap 7, double-hold LBRC
-  DANCE_9_RPRN,          // tap 9, hold RPRN, double-tap 9, double-hold RBRC
-  DANCE_0_DOT_L,         // tap 0, hold DOT, double-tap UNDS, double-hold LShift
-  DANCE_4_SLSH,          // tap 4, hold SLASH, double-tap 4, double-hold LCtrl
-  DANCE_5_MINS_L,        // tap 5, hold MINUS, double-tap 5, double-hold LAlt
-  DANCE_6_ASTR,          // tap 6, hold ASTR, double-tap 6, double-hold LGui
-  DANCE_HASH_ESC_L,      // tap HASH, hold Esc, double-tap HASH, double-hold go to Dvorak
-  DANCE_4_ASTR,          // tap 4, hold ASTR, double-tap 4, double-hold RGui
-  DANCE_5_MINS_R,        // tap 5, hold MINUS, double-tap 5, double-hold RAlt
-  DANCE_6_SLSH,          // tap 6, hold SLASH, double-tap 6, double-hold RCtrl
-  DANCE_0_DOT_R,         // tap 0, hold DOT, double-tap UNDS, double-hold RShift
-  DANCE_HASH_ESC_R,      // tap HASH, hold Esc, double-tap HASH, double-hold go to Dvorak
-  DANCE_BASE_LGUI,       // tap go to Dvorak, hold LGui, double-tap go to Dvorak, double-hold LShift
-  DANCE_BASE_RGUI,       // tap go to Dvorak, hold RGui, double-tap go to Dvorak, double-hold RShift
-  DANCE_SLSH_ESC,        // tap SLASH, hold Esc, double-tap BSLS
-  DANCE_ENT_L,           // tap Enter, hold Shift+Enter, double-tap Gui+Enter
-  DANCE_ENT_R,           // tap Enter, hold Shift+Enter, double-tap Gui+Enter
-  DANCE_SFT_ALT,         // hold LShift, double-hold LAlt
-  DANCE_F6_GUI,          // tap F6, hold LGui, double-tap F6, double-hold Gui+F6
-  DANCE_SFT_CTL,         // hold LShift, double-hold LCtrl
-  DANCE_COUNT,           // keep last: number of tap dances
+  DANCE_NUM_FN,
+  DANCE_SLSH_ARROWS,
+  DANCE_CLIPBOARD,
+  DANCE_SAVE_UNDO,
+  DANCE_SPC_SHIFT,
+  DANCE_ENT_SHORTCUTS,
+  DANCE_ARROWS,
+  DANCE_NUM_ARROWS,
+  DANCE_ENT_SHIFT,
+  DANCE_A_S,
+  DANCE_O_N,
+  DANCE_E_T,
+  DANCE_U_H,
+  DANCE_SCLN_Z,
+  DANCE_K_M,
+  DANCE_X_B,
+  DANCE_QW_A,
+  DANCE_QW_S,
+  DANCE_QW_D,
+  DANCE_QW_F,
+  DANCE_QW_ARROWS,
+  DANCE_ENT_NUM,
+  DANCE_7_LPRN,
+  DANCE_9_RPRN,
+  DANCE_0_DOT_L,
+  DANCE_4_SLSH,
+  DANCE_5_MINS_L,
+  DANCE_6_ASTR,
+  DANCE_HASH_ESC_L,
+  DANCE_4_ASTR,
+  DANCE_5_MINS_R,
+  DANCE_6_SLSH,
+  DANCE_0_DOT_R,
+  DANCE_HASH_ESC_R,
+  DANCE_BASE_LGUI,
+  DANCE_BASE_RGUI,
+  DANCE_SLSH_ESC,
+  DANCE_ENT_L,
+  DANCE_ENT_R,
+  DANCE_SFT_ALT,
+  DANCE_F6_GUI,
+  DANCE_SFT_CTL,
+  DANCE_COUNT, // keep last: number of tap dances
 };
 
 #define TD_NUM_FN         TD(DANCE_NUM_FN)
@@ -107,7 +107,6 @@ enum tap_dance_codes {
 #define TD_SFT_ALT        TD(DANCE_SFT_ALT)
 #define TD_F6_GUI         TD(DANCE_F6_GUI)
 #define TD_SFT_CTL        TD(DANCE_SFT_CTL)
-
 
 // Tap/hold keys: TH_<tap>_<hold>. The LT() layer number is only a unique tag,
 // it is not a layer -- the real tap/hold behaviour lives in the tap_holds table.
@@ -176,10 +175,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├───────────────┼───────────────┼───────────────┼─────────────┼──────────────┼─────────────────┤                              ├──────────────┼─────────────┼─────────────┼─────────────┼───────────────┼──────────────┤
      TD_NUM_FN,      KC_SCLN,        TH_Q_ESC,       KC_J,         TH_K_TAB,      TH_X_ESC,                                        TH_B_ESC,      TH_M_TAB,     KC_W,         TH_V_ESC,     KC_Z,           TD_ARROWS,
   //├───────────────┼───────────────┼───────────────┼─────────────┼──────────────┼─────────────────┼─────────────┤       ├────────┼──────────────┼─────────────┼─────────────┼─────────────┼───────────────┼──────────────┤
-     TT(_MEDIA),     TD_SLSH_ARROWS, OSL(_BRACKETS), LGUI(KC_H),   OSL(_SYMBOLS), TD_CLIPBOARD,     TD_SAVE_UNDO,         _______, OSL(_SHIFT),   XXXXXXX,      KC_ESCAPE,    _______,      OSL(_BRACKETS), OSL(_SYMBOLS),
+     TT(_MEDIA),     TD_SLSH_ARROWS, OSL(_BRACKETS), LGUI(KC_H),   OSL(_SYMBOLS), TD_CLIPBOARD,     TD_SAVE_UNDO,         XXXXXXX, OSL(_SHIFT),   XXXXXXX,      KC_ESCAPE,    XXXXXXX,      OSL(_BRACKETS), OSL(_SYMBOLS),
   //└───────────────┴───────────────┴───────────────┴─────────────┴──────────────┴─────────────────┴─────────────┘       └────────┴──────────────┴─────────────┴─────────────┴─────────────┴───────────────┴──────────────┘
   //                                                ┌─────────────┬──────────────┬─────────────────┐                              ┌──────────────┬─────────────┬─────────────┐
-                                                     TH_ESC_TAB,   TD_SPC_SHIFT,  TD_ENT_SHORTCUTS,                                TD_NUM_ARROWS, TD_ENT_SHIFT, _______
+                                                     TH_ESC_TAB,   TD_SPC_SHIFT,  TD_ENT_SHORTCUTS,                                TD_NUM_ARROWS, TD_ENT_SHIFT, XXXXXXX
   //                                                └─────────────┴──────────────┴─────────────────┘                              └──────────────┴─────────────┴─────────────┘
   ),
 
@@ -236,10 +235,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├──────────────┼────────┼────────┼──────────────┼─────────────────┼───────────┤                         ├────────┼───────────────┼─────────┼────────┼─────────┼─────────┤
      KC_LEFT_SHIFT, KC_Z,    KC_X,    KC_C,          KC_V,             KC_B,                                 KC_N,    KC_M,           KC_COMMA, KC_DOT,  KC_SLASH, _______,
   //├──────────────┼────────┼────────┼──────────────┼─────────────────┼───────────┼────────┤       ├────────┼────────┼───────────────┼─────────┼────────┼─────────┼─────────┤
-     _______,       _______, _______, OSM(MOD_LALT), OSM(MOD_LGUI),    _______,    _______,         _______, _______, KC_RIGHT_SHIFT, _______,  _______, _______,  _______,
+     TH_BASE_MEDIA, _______, _______, OSM(MOD_LALT), OSM(MOD_LGUI),    _______,    _______,         _______, _______, KC_RIGHT_SHIFT, _______,  _______, _______,  _______,
   //└──────────────┴────────┴────────┴──────────────┴─────────────────┴───────────┴────────┘       └────────┴────────┴───────────────┴─────────┴────────┴─────────┴─────────┘
   //                                 ┌──────────────┬─────────────────┬───────────┐                         ┌────────┬───────────────┬─────────┐
-                                      _______,       LSFT_T(KC_SPACE), TD_ENT_NUM,                           _______, _______,        KC_ENTER
+                                      _______,       KC_SPC,           TD_ENT_NUM,                           _______, _______,        KC_ENTER
   //                                 └──────────────┴─────────────────┴───────────┘                         └────────┴───────────────┴─────────┘
   ),
 
@@ -376,7 +375,6 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
                       '*', '*', '*',      '*', '*', '*'
 );
 
-
 enum combos {
   COMBO_GUI_SLASH,      // Q+J          -> Gui+/
   COMBO_CAPS_WORD,      // K+M          -> Caps Word
@@ -444,8 +442,6 @@ bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode
       return get_highest_layer(layer_state) == _DVORAK && combo_after_idle;
   }
 }
-
-
 
 extern rgb_config_t rgb_matrix_config;
 
@@ -554,1538 +550,164 @@ bool rgb_matrix_indicators_user(void) {
   return true;
 }
 
-
-typedef struct {
-    bool is_press_action;
-    uint8_t step;
-} tap;
-
+// Tap dances: every dance is one row of tap_dance_actions[] below, giving
+// what it does on tap, hold, double tap and double hold. Each action is a
+// keycode, and three kinds are understood:
+//   KC_X, LGUI(KC_C), ...  send that key (held while the dance key is held)
+//   MO(layer)              layer on while held (unless Layer Lock locked it)
+//   TO(layer)              move to that layer
+//   KC_NO                  do nothing
+// When tap is a key: double tap then pause with double tap == tap sends it
+// twice, tapping it 3+ times quickly repeats it, and two taps interrupted by
+// another key send it twice.
 enum {
-    SINGLE_TAP = 1,      
-    SINGLE_HOLD,         
-    DOUBLE_TAP,          
-    DOUBLE_HOLD,         
-    DOUBLE_SINGLE_TAP,   
-    MORE_TAPS            
+  SINGLE_TAP = 1,
+  SINGLE_HOLD,
+  DOUBLE_TAP,
+  DOUBLE_HOLD,
+  DOUBLE_SINGLE_TAP,
+  MORE_TAPS
 };
 
-static tap dance_state[DANCE_COUNT];
-
-uint8_t dance_step(tap_dance_state_t *state);
-
-uint8_t dance_step(tap_dance_state_t *state) {
-    if (state->count == 1) {
-        if (state->interrupted || !state->pressed) return SINGLE_TAP;
-        else return SINGLE_HOLD;
-    } else if (state->count == 2) {
-        if (state->interrupted) return DOUBLE_SINGLE_TAP;
-        else if (state->pressed) return DOUBLE_HOLD;
-        else return DOUBLE_TAP;
-    }
-    return MORE_TAPS;
-}
-
-
-void dance_num_fn_finished(tap_dance_state_t *state, void *user_data);
-void dance_num_fn_reset(tap_dance_state_t *state, void *user_data);
-
-void dance_num_fn_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_NUM_FN].step = dance_step(state);
-    switch (dance_state[DANCE_NUM_FN].step) {
-        case SINGLE_HOLD: layer_on(_NUMPAD); break;
-        case DOUBLE_HOLD: layer_on(_FUNCTION_KEYS); break;
-    }
-}
-
-void dance_num_fn_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_NUM_FN].step) {
-        case SINGLE_HOLD:
-          if(!is_layer_locked(_NUMPAD)) {
-            layer_off(_NUMPAD);
-          }
-        break;
-              case DOUBLE_HOLD:
-                if(!is_layer_locked(_FUNCTION_KEYS)) {
-                  layer_off(_FUNCTION_KEYS);
-                }
-                break;
-    }
-    dance_state[DANCE_NUM_FN].step = 0;
-}
-void on_dance_slsh_arrows(tap_dance_state_t *state, void *user_data);
-void dance_slsh_arrows_finished(tap_dance_state_t *state, void *user_data);
-void dance_slsh_arrows_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_slsh_arrows(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_SLASH);
-        tap_code16(KC_SLASH);
-        tap_code16(KC_SLASH);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_SLASH);
-    }
-}
-
-void dance_slsh_arrows_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_SLSH_ARROWS].step = dance_step(state);
-    switch (dance_state[DANCE_SLSH_ARROWS].step) {
-        case SINGLE_TAP: register_code16(KC_SLASH); break;
-        case SINGLE_HOLD: layer_on(_ARROWS); break;
-        case DOUBLE_TAP: register_code16(KC_SLASH); register_code16(KC_SLASH); break;
-        case DOUBLE_HOLD: layer_on(_SHIFTED_ARROWS); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_SLASH); register_code16(KC_SLASH);
-    }
-}
-
-void dance_slsh_arrows_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_SLSH_ARROWS].step) {
-        case SINGLE_TAP: unregister_code16(KC_SLASH); break;
-        case SINGLE_HOLD:
-          if(!is_layer_locked(_ARROWS)) {
-            layer_off(_ARROWS);
-          }
-        break;
-        case DOUBLE_TAP: unregister_code16(KC_SLASH); break;
-              case DOUBLE_HOLD:
-                if(!is_layer_locked(_SHIFTED_ARROWS)) {
-                  layer_off(_SHIFTED_ARROWS);
-                }
-                break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_SLASH); break;
-    }
-    dance_state[DANCE_SLSH_ARROWS].step = 0;
-}
-void on_dance_clipboard(tap_dance_state_t *state, void *user_data);
-void dance_clipboard_finished(tap_dance_state_t *state, void *user_data);
-void dance_clipboard_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_clipboard(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(LGUI(KC_C));
-        tap_code16(LGUI(KC_C));
-        tap_code16(LGUI(KC_C));
-    }
-    if(state->count > 3) {
-        tap_code16(LGUI(KC_C));
-    }
-}
-
-void dance_clipboard_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_CLIPBOARD].step = dance_step(state);
-    switch (dance_state[DANCE_CLIPBOARD].step) {
-        case SINGLE_TAP: register_code16(LGUI(KC_C)); break;
-        case SINGLE_HOLD: register_code16(LGUI(KC_X)); break;
-        case DOUBLE_TAP: register_code16(LGUI(KC_V)); break;
-        case DOUBLE_HOLD: register_code16(LGUI(KC_Z)); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(LGUI(KC_C)); register_code16(LGUI(KC_C));
-    }
-}
-
-void dance_clipboard_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_CLIPBOARD].step) {
-        case SINGLE_TAP: unregister_code16(LGUI(KC_C)); break;
-        case SINGLE_HOLD: unregister_code16(LGUI(KC_X)); break;
-        case DOUBLE_TAP: unregister_code16(LGUI(KC_V)); break;
-        case DOUBLE_HOLD: unregister_code16(LGUI(KC_Z)); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(LGUI(KC_C)); break;
-    }
-    dance_state[DANCE_CLIPBOARD].step = 0;
-}
-void on_dance_save_undo(tap_dance_state_t *state, void *user_data);
-void dance_save_undo_finished(tap_dance_state_t *state, void *user_data);
-void dance_save_undo_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_save_undo(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(LGUI(KC_S));
-        tap_code16(LGUI(KC_S));
-        tap_code16(LGUI(KC_S));
-    }
-    if(state->count > 3) {
-        tap_code16(LGUI(KC_S));
-    }
-}
-
-void dance_save_undo_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_SAVE_UNDO].step = dance_step(state);
-    switch (dance_state[DANCE_SAVE_UNDO].step) {
-        case SINGLE_TAP: register_code16(LGUI(KC_S)); break;
-        case SINGLE_HOLD: register_code16(LGUI(KC_H)); break;
-        case DOUBLE_TAP: register_code16(LGUI(KC_Z)); break;
-        case DOUBLE_HOLD: register_code16(LGUI(LSFT(KC_Z))); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(LGUI(KC_S)); register_code16(LGUI(KC_S));
-    }
-}
-
-void dance_save_undo_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_SAVE_UNDO].step) {
-        case SINGLE_TAP: unregister_code16(LGUI(KC_S)); break;
-        case SINGLE_HOLD: unregister_code16(LGUI(KC_H)); break;
-        case DOUBLE_TAP: unregister_code16(LGUI(KC_Z)); break;
-        case DOUBLE_HOLD: unregister_code16(LGUI(LSFT(KC_Z))); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(LGUI(KC_S)); break;
-    }
-    dance_state[DANCE_SAVE_UNDO].step = 0;
-}
-void on_dance_spc_shift(tap_dance_state_t *state, void *user_data);
-void dance_spc_shift_finished(tap_dance_state_t *state, void *user_data);
-void dance_spc_shift_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_spc_shift(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_SPACE);
-        tap_code16(KC_SPACE);
-        tap_code16(KC_SPACE);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_SPACE);
-    }
-}
-
-void dance_spc_shift_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_SPC_SHIFT].step = dance_step(state);
-    switch (dance_state[DANCE_SPC_SHIFT].step) {
-        case SINGLE_TAP: register_code16(KC_SPACE); break;
-        case SINGLE_HOLD: layer_on(_SHIFT); break;
-        case DOUBLE_TAP: register_code16(KC_SPACE); register_code16(KC_SPACE); break;
-        case DOUBLE_HOLD: layer_on(_MEDIA); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_SPACE); register_code16(KC_SPACE);
-    }
-}
-
-void dance_spc_shift_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_SPC_SHIFT].step) {
-        case SINGLE_TAP: unregister_code16(KC_SPACE); break;
-        case SINGLE_HOLD:
-          if(!is_layer_locked(_SHIFT)) {
-            layer_off(_SHIFT);
-          }
-        break;
-        case DOUBLE_TAP: unregister_code16(KC_SPACE); break;
-              case DOUBLE_HOLD:
-                if(!is_layer_locked(_MEDIA)) {
-                  layer_off(_MEDIA);
-                }
-                break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_SPACE); break;
-    }
-    dance_state[DANCE_SPC_SHIFT].step = 0;
-}
-void on_dance_ent_shortcuts(tap_dance_state_t *state, void *user_data);
-void dance_ent_shortcuts_finished(tap_dance_state_t *state, void *user_data);
-void dance_ent_shortcuts_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_ent_shortcuts(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_ENTER);
-        tap_code16(KC_ENTER);
-        tap_code16(KC_ENTER);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_ENTER);
-    }
-}
-
-void dance_ent_shortcuts_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_ENT_SHORTCUTS].step = dance_step(state);
-    switch (dance_state[DANCE_ENT_SHORTCUTS].step) {
-        case SINGLE_TAP: register_code16(KC_ENTER); break;
-        case SINGLE_HOLD: register_code16(LSFT(KC_ENTER)); break;
-        case DOUBLE_TAP: layer_move(_MEDIA); break;
-        case DOUBLE_HOLD: layer_on(_SHORTCUTS); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_ENTER); register_code16(KC_ENTER);
-    }
-}
-
-void dance_ent_shortcuts_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_ENT_SHORTCUTS].step) {
-        case SINGLE_TAP: unregister_code16(KC_ENTER); break;
-        case SINGLE_HOLD: unregister_code16(LSFT(KC_ENTER)); break;
-              case DOUBLE_HOLD:
-                if(!is_layer_locked(_SHORTCUTS)) {
-                  layer_off(_SHORTCUTS);
-                }
-                break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_ENTER); break;
-    }
-    dance_state[DANCE_ENT_SHORTCUTS].step = 0;
-}
-void dance_arrows_finished(tap_dance_state_t *state, void *user_data);
-void dance_arrows_reset(tap_dance_state_t *state, void *user_data);
-
-void dance_arrows_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_ARROWS].step = dance_step(state);
-    switch (dance_state[DANCE_ARROWS].step) {
-        case SINGLE_HOLD: layer_on(_ARROWS); break;
-        case DOUBLE_HOLD: layer_on(_SHIFTED_ARROWS); break;
-    }
-}
-
-void dance_arrows_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_ARROWS].step) {
-        case SINGLE_HOLD:
-          if(!is_layer_locked(_ARROWS)) {
-            layer_off(_ARROWS);
-          }
-        break;
-              case DOUBLE_HOLD:
-                if(!is_layer_locked(_SHIFTED_ARROWS)) {
-                  layer_off(_SHIFTED_ARROWS);
-                }
-                break;
-    }
-    dance_state[DANCE_ARROWS].step = 0;
-}
-void dance_num_arrows_finished(tap_dance_state_t *state, void *user_data);
-void dance_num_arrows_reset(tap_dance_state_t *state, void *user_data);
-
-void dance_num_arrows_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_NUM_ARROWS].step = dance_step(state);
-    switch (dance_state[DANCE_NUM_ARROWS].step) {
-        case SINGLE_HOLD: layer_on(_NUMPAD); break;
-        case DOUBLE_TAP: layer_move(_ARROWS); break;
-        case DOUBLE_HOLD: layer_on(_FUNCTION_KEYS); break;
-    }
-}
-
-void dance_num_arrows_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_NUM_ARROWS].step) {
-        case SINGLE_HOLD:
-          if(!is_layer_locked(_NUMPAD)) {
-            layer_off(_NUMPAD);
-          }
-        break;
-              case DOUBLE_HOLD:
-                if(!is_layer_locked(_FUNCTION_KEYS)) {
-                  layer_off(_FUNCTION_KEYS);
-                }
-                break;
-    }
-    dance_state[DANCE_NUM_ARROWS].step = 0;
-}
-void on_dance_ent_shift(tap_dance_state_t *state, void *user_data);
-void dance_ent_shift_finished(tap_dance_state_t *state, void *user_data);
-void dance_ent_shift_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_ent_shift(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_ENTER);
-        tap_code16(KC_ENTER);
-        tap_code16(KC_ENTER);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_ENTER);
-    }
-}
-
-void dance_ent_shift_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_ENT_SHIFT].step = dance_step(state);
-    switch (dance_state[DANCE_ENT_SHIFT].step) {
-        case SINGLE_TAP: register_code16(KC_ENTER); break;
-        case SINGLE_HOLD: layer_on(_SHIFT); break;
-        case DOUBLE_TAP: register_code16(RGUI(KC_ENTER)); break;
-        case DOUBLE_HOLD: register_code16(KC_SPACE); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_ENTER); register_code16(KC_ENTER);
-    }
-}
-
-void dance_ent_shift_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_ENT_SHIFT].step) {
-        case SINGLE_TAP: unregister_code16(KC_ENTER); break;
-        case SINGLE_HOLD:
-          if(!is_layer_locked(_SHIFT)) {
-            layer_off(_SHIFT);
-          }
-        break;
-        case DOUBLE_TAP: unregister_code16(RGUI(KC_ENTER)); break;
-        case DOUBLE_HOLD: unregister_code16(KC_SPACE); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_ENTER); break;
-    }
-    dance_state[DANCE_ENT_SHIFT].step = 0;
-}
-void on_dance_a_s(tap_dance_state_t *state, void *user_data);
-void dance_a_s_finished(tap_dance_state_t *state, void *user_data);
-void dance_a_s_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_a_s(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_A);
-        tap_code16(KC_A);
-        tap_code16(KC_A);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_A);
-    }
-}
-
-void dance_a_s_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_A_S].step = dance_step(state);
-    switch (dance_state[DANCE_A_S].step) {
-        case SINGLE_TAP: register_code16(KC_A); break;
-        case SINGLE_HOLD: register_code16(KC_S); break;
-        case DOUBLE_TAP: register_code16(KC_A); register_code16(KC_A); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_SHIFT); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_A); register_code16(KC_A);
-    }
-}
-
-void dance_a_s_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_A_S].step) {
-        case SINGLE_TAP: unregister_code16(KC_A); break;
-        case SINGLE_HOLD: unregister_code16(KC_S); break;
-        case DOUBLE_TAP: unregister_code16(KC_A); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_SHIFT); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_A); break;
-    }
-    dance_state[DANCE_A_S].step = 0;
-}
-void on_dance_o_n(tap_dance_state_t *state, void *user_data);
-void dance_o_n_finished(tap_dance_state_t *state, void *user_data);
-void dance_o_n_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_o_n(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_O);
-        tap_code16(KC_O);
-        tap_code16(KC_O);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_O);
-    }
-}
-
-void dance_o_n_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_O_N].step = dance_step(state);
-    switch (dance_state[DANCE_O_N].step) {
-        case SINGLE_TAP: register_code16(KC_O); break;
-        case SINGLE_HOLD: register_code16(KC_N); break;
-        case DOUBLE_TAP: register_code16(KC_O); register_code16(KC_O); break;
-        case DOUBLE_HOLD: register_code16(KC_RIGHT_CTRL); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_O); register_code16(KC_O);
-    }
-}
-
-void dance_o_n_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_O_N].step) {
-        case SINGLE_TAP: unregister_code16(KC_O); break;
-        case SINGLE_HOLD: unregister_code16(KC_N); break;
-        case DOUBLE_TAP: unregister_code16(KC_O); break;
-        case DOUBLE_HOLD: unregister_code16(KC_RIGHT_CTRL); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_O); break;
-    }
-    dance_state[DANCE_O_N].step = 0;
-}
-void on_dance_e_t(tap_dance_state_t *state, void *user_data);
-void dance_e_t_finished(tap_dance_state_t *state, void *user_data);
-void dance_e_t_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_e_t(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_E);
-        tap_code16(KC_E);
-        tap_code16(KC_E);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_E);
-    }
-}
-
-void dance_e_t_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_E_T].step = dance_step(state);
-    switch (dance_state[DANCE_E_T].step) {
-        case SINGLE_TAP: register_code16(KC_E); break;
-        case SINGLE_HOLD: register_code16(KC_T); break;
-        case DOUBLE_TAP: register_code16(KC_E); register_code16(KC_E); break;
-        case DOUBLE_HOLD: register_code16(KC_RIGHT_ALT); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_E); register_code16(KC_E);
-    }
-}
-
-void dance_e_t_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_E_T].step) {
-        case SINGLE_TAP: unregister_code16(KC_E); break;
-        case SINGLE_HOLD: unregister_code16(KC_T); break;
-        case DOUBLE_TAP: unregister_code16(KC_E); break;
-        case DOUBLE_HOLD: unregister_code16(KC_RIGHT_ALT); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_E); break;
-    }
-    dance_state[DANCE_E_T].step = 0;
-}
-void on_dance_u_h(tap_dance_state_t *state, void *user_data);
-void dance_u_h_finished(tap_dance_state_t *state, void *user_data);
-void dance_u_h_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_u_h(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_U);
-        tap_code16(KC_U);
-        tap_code16(KC_U);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_U);
-    }
-}
-
-void dance_u_h_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_U_H].step = dance_step(state);
-    switch (dance_state[DANCE_U_H].step) {
-        case SINGLE_TAP: register_code16(KC_U); break;
-        case SINGLE_HOLD: register_code16(KC_H); break;
-        case DOUBLE_TAP: register_code16(KC_U); register_code16(KC_U); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_GUI); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_U); register_code16(KC_U);
-    }
-}
-
-void dance_u_h_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_U_H].step) {
-        case SINGLE_TAP: unregister_code16(KC_U); break;
-        case SINGLE_HOLD: unregister_code16(KC_H); break;
-        case DOUBLE_TAP: unregister_code16(KC_U); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_GUI); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_U); break;
-    }
-    dance_state[DANCE_U_H].step = 0;
-}
-void on_dance_scln_z(tap_dance_state_t *state, void *user_data);
-void dance_scln_z_finished(tap_dance_state_t *state, void *user_data);
-void dance_scln_z_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_scln_z(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_SCLN);
-        tap_code16(KC_SCLN);
-        tap_code16(KC_SCLN);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_SCLN);
-    }
-}
-
-void dance_scln_z_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_SCLN_Z].step = dance_step(state);
-    switch (dance_state[DANCE_SCLN_Z].step) {
-        case SINGLE_TAP: register_code16(KC_SCLN); break;
-        case SINGLE_HOLD: register_code16(KC_Z); break;
-        case DOUBLE_TAP: register_code16(KC_COLN); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_SCLN); register_code16(KC_SCLN);
-    }
-}
-
-void dance_scln_z_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_SCLN_Z].step) {
-        case SINGLE_TAP: unregister_code16(KC_SCLN); break;
-        case SINGLE_HOLD: unregister_code16(KC_Z); break;
-        case DOUBLE_TAP: unregister_code16(KC_COLN); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_SCLN); break;
-    }
-    dance_state[DANCE_SCLN_Z].step = 0;
-}
-void on_dance_k_m(tap_dance_state_t *state, void *user_data);
-void dance_k_m_finished(tap_dance_state_t *state, void *user_data);
-void dance_k_m_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_k_m(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_K);
-        tap_code16(KC_K);
-        tap_code16(KC_K);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_K);
-    }
-}
-
-void dance_k_m_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_K_M].step = dance_step(state);
-    switch (dance_state[DANCE_K_M].step) {
-        case SINGLE_TAP: register_code16(KC_K); break;
-        case SINGLE_HOLD: register_code16(KC_M); break;
-        case DOUBLE_TAP: register_code16(KC_K); register_code16(KC_K); break;
-        case DOUBLE_HOLD: register_code16(KC_TAB); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_K); register_code16(KC_K);
-    }
-}
-
-void dance_k_m_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_K_M].step) {
-        case SINGLE_TAP: unregister_code16(KC_K); break;
-        case SINGLE_HOLD: unregister_code16(KC_M); break;
-        case DOUBLE_TAP: unregister_code16(KC_K); break;
-        case DOUBLE_HOLD: unregister_code16(KC_TAB); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_K); break;
-    }
-    dance_state[DANCE_K_M].step = 0;
-}
-void on_dance_x_b(tap_dance_state_t *state, void *user_data);
-void dance_x_b_finished(tap_dance_state_t *state, void *user_data);
-void dance_x_b_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_x_b(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_X);
-        tap_code16(KC_X);
-        tap_code16(KC_X);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_X);
-    }
-}
-
-void dance_x_b_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_X_B].step = dance_step(state);
-    switch (dance_state[DANCE_X_B].step) {
-        case SINGLE_TAP: register_code16(KC_X); break;
-        case SINGLE_HOLD: register_code16(KC_B); break;
-        case DOUBLE_TAP: register_code16(KC_X); register_code16(KC_X); break;
-        case DOUBLE_HOLD: register_code16(KC_ESCAPE); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_X); register_code16(KC_X);
-    }
-}
-
-void dance_x_b_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_X_B].step) {
-        case SINGLE_TAP: unregister_code16(KC_X); break;
-        case SINGLE_HOLD: unregister_code16(KC_B); break;
-        case DOUBLE_TAP: unregister_code16(KC_X); break;
-        case DOUBLE_HOLD: unregister_code16(KC_ESCAPE); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_X); break;
-    }
-    dance_state[DANCE_X_B].step = 0;
-}
-void on_dance_qw_a(tap_dance_state_t *state, void *user_data);
-void dance_qw_a_finished(tap_dance_state_t *state, void *user_data);
-void dance_qw_a_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_qw_a(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_A);
-        tap_code16(KC_A);
-        tap_code16(KC_A);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_A);
-    }
-}
-
-void dance_qw_a_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_QW_A].step = dance_step(state);
-    switch (dance_state[DANCE_QW_A].step) {
-        case SINGLE_TAP: register_code16(KC_A); break;
-        case DOUBLE_TAP: register_code16(KC_A); register_code16(KC_A); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_SHIFT); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_A); register_code16(KC_A);
-    }
-}
-
-void dance_qw_a_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_QW_A].step) {
-        case SINGLE_TAP: unregister_code16(KC_A); break;
-        case DOUBLE_TAP: unregister_code16(KC_A); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_SHIFT); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_A); break;
-    }
-    dance_state[DANCE_QW_A].step = 0;
-}
-void on_dance_qw_s(tap_dance_state_t *state, void *user_data);
-void dance_qw_s_finished(tap_dance_state_t *state, void *user_data);
-void dance_qw_s_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_qw_s(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_S);
-        tap_code16(KC_S);
-        tap_code16(KC_S);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_S);
-    }
-}
-
-void dance_qw_s_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_QW_S].step = dance_step(state);
-    switch (dance_state[DANCE_QW_S].step) {
-        case SINGLE_TAP: register_code16(KC_S); break;
-        case DOUBLE_TAP: register_code16(KC_S); register_code16(KC_S); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_CTRL); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_S); register_code16(KC_S);
-    }
-}
-
-void dance_qw_s_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_QW_S].step) {
-        case SINGLE_TAP: unregister_code16(KC_S); break;
-        case DOUBLE_TAP: unregister_code16(KC_S); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_CTRL); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_S); break;
-    }
-    dance_state[DANCE_QW_S].step = 0;
-}
-void on_dance_qw_d(tap_dance_state_t *state, void *user_data);
-void dance_qw_d_finished(tap_dance_state_t *state, void *user_data);
-void dance_qw_d_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_qw_d(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_D);
-        tap_code16(KC_D);
-        tap_code16(KC_D);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_D);
-    }
-}
-
-void dance_qw_d_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_QW_D].step = dance_step(state);
-    switch (dance_state[DANCE_QW_D].step) {
-        case SINGLE_TAP: register_code16(KC_D); break;
-        case DOUBLE_TAP: register_code16(KC_D); register_code16(KC_D); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_ALT); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_D); register_code16(KC_D);
-    }
-}
-
-void dance_qw_d_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_QW_D].step) {
-        case SINGLE_TAP: unregister_code16(KC_D); break;
-        case DOUBLE_TAP: unregister_code16(KC_D); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_ALT); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_D); break;
-    }
-    dance_state[DANCE_QW_D].step = 0;
-}
-void on_dance_qw_f(tap_dance_state_t *state, void *user_data);
-void dance_qw_f_finished(tap_dance_state_t *state, void *user_data);
-void dance_qw_f_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_qw_f(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_F);
-        tap_code16(KC_F);
-        tap_code16(KC_F);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_F);
-    }
-}
-
-void dance_qw_f_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_QW_F].step = dance_step(state);
-    switch (dance_state[DANCE_QW_F].step) {
-        case SINGLE_TAP: register_code16(KC_F); break;
-        case DOUBLE_TAP: register_code16(KC_F); register_code16(KC_F); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_GUI); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_F); register_code16(KC_F);
-    }
-}
-
-void dance_qw_f_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_QW_F].step) {
-        case SINGLE_TAP: unregister_code16(KC_F); break;
-        case DOUBLE_TAP: unregister_code16(KC_F); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_GUI); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_F); break;
-    }
-    dance_state[DANCE_QW_F].step = 0;
-}
-void dance_qw_arrows_finished(tap_dance_state_t *state, void *user_data);
-void dance_qw_arrows_reset(tap_dance_state_t *state, void *user_data);
-
-void dance_qw_arrows_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_QW_ARROWS].step = dance_step(state);
-    switch (dance_state[DANCE_QW_ARROWS].step) {
-        case SINGLE_HOLD: layer_on(_ARROWS); break;
-        case DOUBLE_HOLD: layer_on(_SHIFTED_ARROWS); break;
-    }
-}
-
-void dance_qw_arrows_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_QW_ARROWS].step) {
-        case SINGLE_HOLD:
-          if(!is_layer_locked(_ARROWS)) {
-            layer_off(_ARROWS);
-          }
-        break;
-              case DOUBLE_HOLD:
-                if(!is_layer_locked(_SHIFTED_ARROWS)) {
-                  layer_off(_SHIFTED_ARROWS);
-                }
-                break;
-    }
-    dance_state[DANCE_QW_ARROWS].step = 0;
-}
-void on_dance_ent_num(tap_dance_state_t *state, void *user_data);
-void dance_ent_num_finished(tap_dance_state_t *state, void *user_data);
-void dance_ent_num_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_ent_num(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_ENTER);
-        tap_code16(KC_ENTER);
-        tap_code16(KC_ENTER);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_ENTER);
-    }
-}
-
-void dance_ent_num_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_ENT_NUM].step = dance_step(state);
-    switch (dance_state[DANCE_ENT_NUM].step) {
-        case SINGLE_TAP: register_code16(KC_ENTER); break;
-        case DOUBLE_TAP: register_code16(KC_ENTER); register_code16(KC_ENTER); break;
-        case DOUBLE_HOLD: layer_on(_NUMPAD); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_ENTER); register_code16(KC_ENTER);
-    }
-}
-
-void dance_ent_num_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_ENT_NUM].step) {
-        case SINGLE_TAP: unregister_code16(KC_ENTER); break;
-        case DOUBLE_TAP: unregister_code16(KC_ENTER); break;
-              case DOUBLE_HOLD:
-                if(!is_layer_locked(_NUMPAD)) {
-                  layer_off(_NUMPAD);
-                }
-                break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_ENTER); break;
-    }
-    dance_state[DANCE_ENT_NUM].step = 0;
-}
-void on_dance_7_lprn(tap_dance_state_t *state, void *user_data);
-void dance_7_lprn_finished(tap_dance_state_t *state, void *user_data);
-void dance_7_lprn_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_7_lprn(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_7);
-        tap_code16(KC_7);
-        tap_code16(KC_7);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_7);
-    }
-}
-
-void dance_7_lprn_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_7_LPRN].step = dance_step(state);
-    switch (dance_state[DANCE_7_LPRN].step) {
-        case SINGLE_TAP: register_code16(KC_7); break;
-        case SINGLE_HOLD: register_code16(KC_LPRN); break;
-        case DOUBLE_TAP: register_code16(KC_7); register_code16(KC_7); break;
-        case DOUBLE_HOLD: register_code16(KC_LBRC); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_7); register_code16(KC_7);
-    }
-}
-
-void dance_7_lprn_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_7_LPRN].step) {
-        case SINGLE_TAP: unregister_code16(KC_7); break;
-        case SINGLE_HOLD: unregister_code16(KC_LPRN); break;
-        case DOUBLE_TAP: unregister_code16(KC_7); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LBRC); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_7); break;
-    }
-    dance_state[DANCE_7_LPRN].step = 0;
-}
-void on_dance_9_rprn(tap_dance_state_t *state, void *user_data);
-void dance_9_rprn_finished(tap_dance_state_t *state, void *user_data);
-void dance_9_rprn_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_9_rprn(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_9);
-        tap_code16(KC_9);
-        tap_code16(KC_9);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_9);
-    }
-}
-
-void dance_9_rprn_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_9_RPRN].step = dance_step(state);
-    switch (dance_state[DANCE_9_RPRN].step) {
-        case SINGLE_TAP: register_code16(KC_9); break;
-        case SINGLE_HOLD: register_code16(KC_RPRN); break;
-        case DOUBLE_TAP: register_code16(KC_9); register_code16(KC_9); break;
-        case DOUBLE_HOLD: register_code16(KC_RBRC); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_9); register_code16(KC_9);
-    }
-}
-
-void dance_9_rprn_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_9_RPRN].step) {
-        case SINGLE_TAP: unregister_code16(KC_9); break;
-        case SINGLE_HOLD: unregister_code16(KC_RPRN); break;
-        case DOUBLE_TAP: unregister_code16(KC_9); break;
-        case DOUBLE_HOLD: unregister_code16(KC_RBRC); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_9); break;
-    }
-    dance_state[DANCE_9_RPRN].step = 0;
-}
-void on_dance_0_dot_l(tap_dance_state_t *state, void *user_data);
-void dance_0_dot_l_finished(tap_dance_state_t *state, void *user_data);
-void dance_0_dot_l_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_0_dot_l(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_0);
-        tap_code16(KC_0);
-        tap_code16(KC_0);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_0);
-    }
-}
-
-void dance_0_dot_l_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_0_DOT_L].step = dance_step(state);
-    switch (dance_state[DANCE_0_DOT_L].step) {
-        case SINGLE_TAP: register_code16(KC_0); break;
-        case SINGLE_HOLD: register_code16(KC_DOT); break;
-        case DOUBLE_TAP: register_code16(KC_UNDS); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_SHIFT); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_0); register_code16(KC_0);
-    }
-}
-
-void dance_0_dot_l_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_0_DOT_L].step) {
-        case SINGLE_TAP: unregister_code16(KC_0); break;
-        case SINGLE_HOLD: unregister_code16(KC_DOT); break;
-        case DOUBLE_TAP: unregister_code16(KC_UNDS); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_SHIFT); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_0); break;
-    }
-    dance_state[DANCE_0_DOT_L].step = 0;
-}
-void on_dance_4_slsh(tap_dance_state_t *state, void *user_data);
-void dance_4_slsh_finished(tap_dance_state_t *state, void *user_data);
-void dance_4_slsh_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_4_slsh(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_4);
-        tap_code16(KC_4);
-        tap_code16(KC_4);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_4);
-    }
-}
-
-void dance_4_slsh_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_4_SLSH].step = dance_step(state);
-    switch (dance_state[DANCE_4_SLSH].step) {
-        case SINGLE_TAP: register_code16(KC_4); break;
-        case SINGLE_HOLD: register_code16(KC_SLASH); break;
-        case DOUBLE_TAP: register_code16(KC_4); register_code16(KC_4); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_CTRL); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_4); register_code16(KC_4);
-    }
-}
-
-void dance_4_slsh_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_4_SLSH].step) {
-        case SINGLE_TAP: unregister_code16(KC_4); break;
-        case SINGLE_HOLD: unregister_code16(KC_SLASH); break;
-        case DOUBLE_TAP: unregister_code16(KC_4); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_CTRL); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_4); break;
-    }
-    dance_state[DANCE_4_SLSH].step = 0;
-}
-void on_dance_5_mins_l(tap_dance_state_t *state, void *user_data);
-void dance_5_mins_l_finished(tap_dance_state_t *state, void *user_data);
-void dance_5_mins_l_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_5_mins_l(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_5);
-        tap_code16(KC_5);
-        tap_code16(KC_5);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_5);
-    }
-}
-
-void dance_5_mins_l_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_5_MINS_L].step = dance_step(state);
-    switch (dance_state[DANCE_5_MINS_L].step) {
-        case SINGLE_TAP: register_code16(KC_5); break;
-        case SINGLE_HOLD: register_code16(KC_MINUS); break;
-        case DOUBLE_TAP: register_code16(KC_5); register_code16(KC_5); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_ALT); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_5); register_code16(KC_5);
-    }
-}
-
-void dance_5_mins_l_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_5_MINS_L].step) {
-        case SINGLE_TAP: unregister_code16(KC_5); break;
-        case SINGLE_HOLD: unregister_code16(KC_MINUS); break;
-        case DOUBLE_TAP: unregister_code16(KC_5); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_ALT); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_5); break;
-    }
-    dance_state[DANCE_5_MINS_L].step = 0;
-}
-void on_dance_6_astr(tap_dance_state_t *state, void *user_data);
-void dance_6_astr_finished(tap_dance_state_t *state, void *user_data);
-void dance_6_astr_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_6_astr(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_6);
-        tap_code16(KC_6);
-        tap_code16(KC_6);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_6);
-    }
-}
-
-void dance_6_astr_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_6_ASTR].step = dance_step(state);
-    switch (dance_state[DANCE_6_ASTR].step) {
-        case SINGLE_TAP: register_code16(KC_6); break;
-        case SINGLE_HOLD: register_code16(KC_ASTR); break;
-        case DOUBLE_TAP: register_code16(KC_6); register_code16(KC_6); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_GUI); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_6); register_code16(KC_6);
-    }
-}
-
-void dance_6_astr_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_6_ASTR].step) {
-        case SINGLE_TAP: unregister_code16(KC_6); break;
-        case SINGLE_HOLD: unregister_code16(KC_ASTR); break;
-        case DOUBLE_TAP: unregister_code16(KC_6); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_GUI); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_6); break;
-    }
-    dance_state[DANCE_6_ASTR].step = 0;
-}
-void on_dance_hash_esc_l(tap_dance_state_t *state, void *user_data);
-void dance_hash_esc_l_finished(tap_dance_state_t *state, void *user_data);
-void dance_hash_esc_l_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_hash_esc_l(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_HASH);
-        tap_code16(KC_HASH);
-        tap_code16(KC_HASH);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_HASH);
-    }
-}
-
-void dance_hash_esc_l_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_HASH_ESC_L].step = dance_step(state);
-    switch (dance_state[DANCE_HASH_ESC_L].step) {
-        case SINGLE_TAP: register_code16(KC_HASH); break;
-        case SINGLE_HOLD: register_code16(KC_ESCAPE); break;
-        case DOUBLE_TAP: register_code16(KC_HASH); register_code16(KC_HASH); break;
-        case DOUBLE_HOLD: layer_move(_DVORAK); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_HASH); register_code16(KC_HASH);
-    }
-}
-
-void dance_hash_esc_l_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_HASH_ESC_L].step) {
-        case SINGLE_TAP: unregister_code16(KC_HASH); break;
-        case SINGLE_HOLD: unregister_code16(KC_ESCAPE); break;
-        case DOUBLE_TAP: unregister_code16(KC_HASH); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_HASH); break;
-    }
-    dance_state[DANCE_HASH_ESC_L].step = 0;
-}
-void on_dance_4_astr(tap_dance_state_t *state, void *user_data);
-void dance_4_astr_finished(tap_dance_state_t *state, void *user_data);
-void dance_4_astr_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_4_astr(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_4);
-        tap_code16(KC_4);
-        tap_code16(KC_4);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_4);
-    }
-}
-
-void dance_4_astr_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_4_ASTR].step = dance_step(state);
-    switch (dance_state[DANCE_4_ASTR].step) {
-        case SINGLE_TAP: register_code16(KC_4); break;
-        case SINGLE_HOLD: register_code16(KC_ASTR); break;
-        case DOUBLE_TAP: register_code16(KC_4); register_code16(KC_4); break;
-        case DOUBLE_HOLD: register_code16(KC_RIGHT_GUI); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_4); register_code16(KC_4);
-    }
-}
-
-void dance_4_astr_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_4_ASTR].step) {
-        case SINGLE_TAP: unregister_code16(KC_4); break;
-        case SINGLE_HOLD: unregister_code16(KC_ASTR); break;
-        case DOUBLE_TAP: unregister_code16(KC_4); break;
-        case DOUBLE_HOLD: unregister_code16(KC_RIGHT_GUI); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_4); break;
-    }
-    dance_state[DANCE_4_ASTR].step = 0;
-}
-void on_dance_5_mins_r(tap_dance_state_t *state, void *user_data);
-void dance_5_mins_r_finished(tap_dance_state_t *state, void *user_data);
-void dance_5_mins_r_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_5_mins_r(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_5);
-        tap_code16(KC_5);
-        tap_code16(KC_5);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_5);
-    }
-}
-
-void dance_5_mins_r_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_5_MINS_R].step = dance_step(state);
-    switch (dance_state[DANCE_5_MINS_R].step) {
-        case SINGLE_TAP: register_code16(KC_5); break;
-        case SINGLE_HOLD: register_code16(KC_MINUS); break;
-        case DOUBLE_TAP: register_code16(KC_5); register_code16(KC_5); break;
-        case DOUBLE_HOLD: register_code16(KC_RIGHT_ALT); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_5); register_code16(KC_5);
-    }
-}
-
-void dance_5_mins_r_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_5_MINS_R].step) {
-        case SINGLE_TAP: unregister_code16(KC_5); break;
-        case SINGLE_HOLD: unregister_code16(KC_MINUS); break;
-        case DOUBLE_TAP: unregister_code16(KC_5); break;
-        case DOUBLE_HOLD: unregister_code16(KC_RIGHT_ALT); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_5); break;
-    }
-    dance_state[DANCE_5_MINS_R].step = 0;
-}
-void on_dance_6_slsh(tap_dance_state_t *state, void *user_data);
-void dance_6_slsh_finished(tap_dance_state_t *state, void *user_data);
-void dance_6_slsh_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_6_slsh(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_6);
-        tap_code16(KC_6);
-        tap_code16(KC_6);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_6);
-    }
-}
-
-void dance_6_slsh_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_6_SLSH].step = dance_step(state);
-    switch (dance_state[DANCE_6_SLSH].step) {
-        case SINGLE_TAP: register_code16(KC_6); break;
-        case SINGLE_HOLD: register_code16(KC_SLASH); break;
-        case DOUBLE_TAP: register_code16(KC_6); register_code16(KC_6); break;
-        case DOUBLE_HOLD: register_code16(KC_RIGHT_CTRL); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_6); register_code16(KC_6);
-    }
-}
-
-void dance_6_slsh_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_6_SLSH].step) {
-        case SINGLE_TAP: unregister_code16(KC_6); break;
-        case SINGLE_HOLD: unregister_code16(KC_SLASH); break;
-        case DOUBLE_TAP: unregister_code16(KC_6); break;
-        case DOUBLE_HOLD: unregister_code16(KC_RIGHT_CTRL); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_6); break;
-    }
-    dance_state[DANCE_6_SLSH].step = 0;
-}
-void on_dance_0_dot_r(tap_dance_state_t *state, void *user_data);
-void dance_0_dot_r_finished(tap_dance_state_t *state, void *user_data);
-void dance_0_dot_r_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_0_dot_r(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_0);
-        tap_code16(KC_0);
-        tap_code16(KC_0);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_0);
-    }
-}
-
-void dance_0_dot_r_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_0_DOT_R].step = dance_step(state);
-    switch (dance_state[DANCE_0_DOT_R].step) {
-        case SINGLE_TAP: register_code16(KC_0); break;
-        case SINGLE_HOLD: register_code16(KC_DOT); break;
-        case DOUBLE_TAP: register_code16(KC_UNDS); break;
-        case DOUBLE_HOLD: register_code16(KC_RIGHT_SHIFT); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_0); register_code16(KC_0);
-    }
-}
-
-void dance_0_dot_r_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_0_DOT_R].step) {
-        case SINGLE_TAP: unregister_code16(KC_0); break;
-        case SINGLE_HOLD: unregister_code16(KC_DOT); break;
-        case DOUBLE_TAP: unregister_code16(KC_UNDS); break;
-        case DOUBLE_HOLD: unregister_code16(KC_RIGHT_SHIFT); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_0); break;
-    }
-    dance_state[DANCE_0_DOT_R].step = 0;
-}
-void on_dance_hash_esc_r(tap_dance_state_t *state, void *user_data);
-void dance_hash_esc_r_finished(tap_dance_state_t *state, void *user_data);
-void dance_hash_esc_r_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_hash_esc_r(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_HASH);
-        tap_code16(KC_HASH);
-        tap_code16(KC_HASH);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_HASH);
-    }
-}
-
-void dance_hash_esc_r_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_HASH_ESC_R].step = dance_step(state);
-    switch (dance_state[DANCE_HASH_ESC_R].step) {
-        case SINGLE_TAP: register_code16(KC_HASH); break;
-        case SINGLE_HOLD: register_code16(KC_ESCAPE); break;
-        case DOUBLE_TAP: register_code16(KC_HASH); register_code16(KC_HASH); break;
-        case DOUBLE_HOLD: layer_move(_DVORAK); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_HASH); register_code16(KC_HASH);
-    }
-}
-
-void dance_hash_esc_r_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_HASH_ESC_R].step) {
-        case SINGLE_TAP: unregister_code16(KC_HASH); break;
-        case SINGLE_HOLD: unregister_code16(KC_ESCAPE); break;
-        case DOUBLE_TAP: unregister_code16(KC_HASH); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_HASH); break;
-    }
-    dance_state[DANCE_HASH_ESC_R].step = 0;
-}
-void dance_base_lgui_finished(tap_dance_state_t *state, void *user_data);
-void dance_base_lgui_reset(tap_dance_state_t *state, void *user_data);
-
-void dance_base_lgui_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_BASE_LGUI].step = dance_step(state);
-    switch (dance_state[DANCE_BASE_LGUI].step) {
-        case SINGLE_TAP: layer_move(_DVORAK); break;
-        case SINGLE_HOLD: register_code16(KC_LEFT_GUI); break;
-        case DOUBLE_TAP: layer_move(_DVORAK); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_SHIFT); break;
-        case DOUBLE_SINGLE_TAP: layer_move(_DVORAK); break;
-    }
-}
-
-void dance_base_lgui_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_BASE_LGUI].step) {
-        case SINGLE_HOLD: unregister_code16(KC_LEFT_GUI); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_SHIFT); break;
-    }
-    dance_state[DANCE_BASE_LGUI].step = 0;
-}
-void dance_base_rgui_finished(tap_dance_state_t *state, void *user_data);
-void dance_base_rgui_reset(tap_dance_state_t *state, void *user_data);
-
-void dance_base_rgui_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_BASE_RGUI].step = dance_step(state);
-    switch (dance_state[DANCE_BASE_RGUI].step) {
-        case SINGLE_TAP: layer_move(_DVORAK); break;
-        case SINGLE_HOLD: register_code16(KC_RIGHT_GUI); break;
-        case DOUBLE_TAP: layer_move(_DVORAK); break;
-        case DOUBLE_HOLD: register_code16(KC_RIGHT_SHIFT); break;
-        case DOUBLE_SINGLE_TAP: layer_move(_DVORAK); break;
-    }
-}
-
-void dance_base_rgui_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_BASE_RGUI].step) {
-        case SINGLE_HOLD: unregister_code16(KC_RIGHT_GUI); break;
-        case DOUBLE_HOLD: unregister_code16(KC_RIGHT_SHIFT); break;
-    }
-    dance_state[DANCE_BASE_RGUI].step = 0;
-}
-void on_dance_slsh_esc(tap_dance_state_t *state, void *user_data);
-void dance_slsh_esc_finished(tap_dance_state_t *state, void *user_data);
-void dance_slsh_esc_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_slsh_esc(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_SLASH);
-        tap_code16(KC_SLASH);
-        tap_code16(KC_SLASH);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_SLASH);
-    }
-}
-
-void dance_slsh_esc_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_SLSH_ESC].step = dance_step(state);
-    switch (dance_state[DANCE_SLSH_ESC].step) {
-        case SINGLE_TAP: register_code16(KC_SLASH); break;
-        case SINGLE_HOLD: register_code16(KC_ESCAPE); break;
-        case DOUBLE_TAP: register_code16(KC_BSLS); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_SLASH); register_code16(KC_SLASH);
-    }
-}
-
-void dance_slsh_esc_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_SLSH_ESC].step) {
-        case SINGLE_TAP: unregister_code16(KC_SLASH); break;
-        case SINGLE_HOLD: unregister_code16(KC_ESCAPE); break;
-        case DOUBLE_TAP: unregister_code16(KC_BSLS); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_SLASH); break;
-    }
-    dance_state[DANCE_SLSH_ESC].step = 0;
-}
-void on_dance_ent_l(tap_dance_state_t *state, void *user_data);
-void dance_ent_l_finished(tap_dance_state_t *state, void *user_data);
-void dance_ent_l_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_ent_l(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_ENTER);
-        tap_code16(KC_ENTER);
-        tap_code16(KC_ENTER);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_ENTER);
-    }
-}
-
-void dance_ent_l_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_ENT_L].step = dance_step(state);
-    switch (dance_state[DANCE_ENT_L].step) {
-        case SINGLE_TAP: register_code16(KC_ENTER); break;
-        case SINGLE_HOLD: register_code16(LSFT(KC_ENTER)); break;
-        case DOUBLE_TAP: register_code16(LGUI(KC_ENTER)); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_ENTER); register_code16(KC_ENTER);
-    }
-}
-
-void dance_ent_l_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_ENT_L].step) {
-        case SINGLE_TAP: unregister_code16(KC_ENTER); break;
-        case SINGLE_HOLD: unregister_code16(LSFT(KC_ENTER)); break;
-        case DOUBLE_TAP: unregister_code16(LGUI(KC_ENTER)); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_ENTER); break;
-    }
-    dance_state[DANCE_ENT_L].step = 0;
-}
-void on_dance_ent_r(tap_dance_state_t *state, void *user_data);
-void dance_ent_r_finished(tap_dance_state_t *state, void *user_data);
-void dance_ent_r_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_ent_r(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_ENTER);
-        tap_code16(KC_ENTER);
-        tap_code16(KC_ENTER);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_ENTER);
-    }
-}
-
-void dance_ent_r_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_ENT_R].step = dance_step(state);
-    switch (dance_state[DANCE_ENT_R].step) {
-        case SINGLE_TAP: register_code16(KC_ENTER); break;
-        case SINGLE_HOLD: register_code16(RSFT(KC_ENTER)); break;
-        case DOUBLE_TAP: register_code16(RGUI(KC_ENTER)); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_ENTER); register_code16(KC_ENTER);
-    }
-}
-
-void dance_ent_r_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_ENT_R].step) {
-        case SINGLE_TAP: unregister_code16(KC_ENTER); break;
-        case SINGLE_HOLD: unregister_code16(RSFT(KC_ENTER)); break;
-        case DOUBLE_TAP: unregister_code16(RGUI(KC_ENTER)); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_ENTER); break;
-    }
-    dance_state[DANCE_ENT_R].step = 0;
-}
-void dance_sft_alt_finished(tap_dance_state_t *state, void *user_data);
-void dance_sft_alt_reset(tap_dance_state_t *state, void *user_data);
-
-void dance_sft_alt_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_SFT_ALT].step = dance_step(state);
-    switch (dance_state[DANCE_SFT_ALT].step) {
-        case SINGLE_HOLD: register_code16(KC_LEFT_SHIFT); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_ALT); break;
-    }
-}
-
-void dance_sft_alt_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_SFT_ALT].step) {
-        case SINGLE_HOLD: unregister_code16(KC_LEFT_SHIFT); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_ALT); break;
-    }
-    dance_state[DANCE_SFT_ALT].step = 0;
-}
-void on_dance_f6_gui(tap_dance_state_t *state, void *user_data);
-void dance_f6_gui_finished(tap_dance_state_t *state, void *user_data);
-void dance_f6_gui_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_f6_gui(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(KC_F6);
-        tap_code16(KC_F6);
-        tap_code16(KC_F6);
-    }
-    if(state->count > 3) {
-        tap_code16(KC_F6);
-    }
-}
-
-void dance_f6_gui_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_F6_GUI].step = dance_step(state);
-    switch (dance_state[DANCE_F6_GUI].step) {
-        case SINGLE_TAP: register_code16(KC_F6); break;
-        case SINGLE_HOLD: register_code16(KC_LEFT_GUI); break;
-        case DOUBLE_TAP: register_code16(KC_F6); register_code16(KC_F6); break;
-        case DOUBLE_HOLD: register_code16(LGUI(KC_F6)); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(KC_F6); register_code16(KC_F6);
-    }
-}
-
-void dance_f6_gui_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_F6_GUI].step) {
-        case SINGLE_TAP: unregister_code16(KC_F6); break;
-        case SINGLE_HOLD: unregister_code16(KC_LEFT_GUI); break;
-        case DOUBLE_TAP: unregister_code16(KC_F6); break;
-        case DOUBLE_HOLD: unregister_code16(LGUI(KC_F6)); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(KC_F6); break;
-    }
-    dance_state[DANCE_F6_GUI].step = 0;
-}
-void dance_sft_ctl_finished(tap_dance_state_t *state, void *user_data);
-void dance_sft_ctl_reset(tap_dance_state_t *state, void *user_data);
-
-void dance_sft_ctl_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[DANCE_SFT_CTL].step = dance_step(state);
-    switch (dance_state[DANCE_SFT_CTL].step) {
-        case SINGLE_HOLD: register_code16(KC_LEFT_SHIFT); break;
-        case DOUBLE_HOLD: register_code16(KC_LEFT_CTRL); break;
-    }
-}
-
-void dance_sft_ctl_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[DANCE_SFT_CTL].step) {
-        case SINGLE_HOLD: unregister_code16(KC_LEFT_SHIFT); break;
-        case DOUBLE_HOLD: unregister_code16(KC_LEFT_CTRL); break;
-    }
-    dance_state[DANCE_SFT_CTL].step = 0;
-}
+typedef struct {
+  uint16_t tap;
+  uint16_t hold;
+  uint16_t double_tap;
+  uint16_t double_hold;
+  uint8_t  step; // which of the above fired, so reset can undo it
+} dance_t;
+
+static uint8_t dance_step(tap_dance_state_t *state) {
+  if (state->count == 1) {
+    if (state->interrupted || !state->pressed) return SINGLE_TAP;
+    else return SINGLE_HOLD;
+  } else if (state->count == 2) {
+    if (state->interrupted) return DOUBLE_SINGLE_TAP;
+    else if (state->pressed) return DOUBLE_HOLD;
+    else return DOUBLE_TAP;
+  }
+  return MORE_TAPS;
+}
+
+static bool is_plain_key(uint16_t action) {
+  return action != KC_NO && !IS_QK_MOMENTARY(action) && !IS_QK_TO(action);
+}
+
+static void dance_press(uint16_t action) {
+  if (action == KC_NO) {
+    return;
+  } else if (IS_QK_MOMENTARY(action)) {
+    layer_on(QK_MOMENTARY_GET_LAYER(action));
+  } else if (IS_QK_TO(action)) {
+    layer_move(QK_TO_GET_LAYER(action));
+  } else {
+    register_code16(action);
+  }
+}
+
+static void dance_release(uint16_t action) {
+  if (action == KC_NO || IS_QK_TO(action)) {
+    return;
+  } else if (IS_QK_MOMENTARY(action)) {
+    if (!is_layer_locked(QK_MOMENTARY_GET_LAYER(action))) {
+      layer_off(QK_MOMENTARY_GET_LAYER(action));
+    }
+  } else {
+    unregister_code16(action);
+  }
+}
+
+static void dance_on_each_tap(tap_dance_state_t *state, void *user_data) {
+  dance_t *dance = (dance_t *)user_data;
+  if (!is_plain_key(dance->tap)) {
+    return;
+  }
+  if (state->count == 3) {
+    tap_code16(dance->tap);
+    tap_code16(dance->tap);
+    tap_code16(dance->tap);
+  } else if (state->count > 3) {
+    tap_code16(dance->tap);
+  }
+}
+
+static uint16_t dance_action(dance_t *dance) {
+  switch (dance->step) {
+    case SINGLE_TAP:        return dance->tap;
+    case SINGLE_HOLD:       return dance->hold;
+    case DOUBLE_TAP:        return dance->double_tap;
+    case DOUBLE_HOLD:       return dance->double_hold;
+    case DOUBLE_SINGLE_TAP: return dance->tap;
+    default:                return KC_NO;
+  }
+}
+
+static void dance_finished(tap_dance_state_t *state, void *user_data) {
+  dance_t *dance = (dance_t *)user_data;
+  dance->step = dance_step(state);
+  bool tap_twice = (dance->step == DOUBLE_SINGLE_TAP) ||
+                   (dance->step == DOUBLE_TAP && dance->double_tap == dance->tap);
+  if (tap_twice && is_plain_key(dance->tap)) {
+    tap_code16(dance->tap);
+  }
+  dance_press(dance_action(dance));
+}
+
+static void dance_reset(tap_dance_state_t *state, void *user_data) {
+  dance_t *dance = (dance_t *)user_data;
+  wait_ms(10); // let the host see the press before the release
+  dance_release(dance_action(dance));
+  dance->step = 0;
+}
+
+#define DANCE(tap, hold, double_tap, double_hold) \
+  { .fn = {dance_on_each_tap, dance_finished, dance_reset, NULL}, \
+    .user_data = (void *)&((dance_t){tap, hold, double_tap, double_hold, 0}) }
 
 tap_dance_action_t tap_dance_actions[] = {
-        [DANCE_NUM_FN] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_num_fn_finished, dance_num_fn_reset),
-        [DANCE_SLSH_ARROWS] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_slsh_arrows, dance_slsh_arrows_finished, dance_slsh_arrows_reset),
-        [DANCE_CLIPBOARD] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_clipboard, dance_clipboard_finished, dance_clipboard_reset),
-        [DANCE_SAVE_UNDO] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_save_undo, dance_save_undo_finished, dance_save_undo_reset),
-        [DANCE_SPC_SHIFT] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_spc_shift, dance_spc_shift_finished, dance_spc_shift_reset),
-        [DANCE_ENT_SHORTCUTS] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_ent_shortcuts, dance_ent_shortcuts_finished, dance_ent_shortcuts_reset),
-        [DANCE_ARROWS] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_arrows_finished, dance_arrows_reset),
-        [DANCE_NUM_ARROWS] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_num_arrows_finished, dance_num_arrows_reset),
-        [DANCE_ENT_SHIFT] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_ent_shift, dance_ent_shift_finished, dance_ent_shift_reset),
-        [DANCE_A_S] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_a_s, dance_a_s_finished, dance_a_s_reset),
-        [DANCE_O_N] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_o_n, dance_o_n_finished, dance_o_n_reset),
-        [DANCE_E_T] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_e_t, dance_e_t_finished, dance_e_t_reset),
-        [DANCE_U_H] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_u_h, dance_u_h_finished, dance_u_h_reset),
-        [DANCE_SCLN_Z] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_scln_z, dance_scln_z_finished, dance_scln_z_reset),
-        [DANCE_K_M] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_k_m, dance_k_m_finished, dance_k_m_reset),
-        [DANCE_X_B] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_x_b, dance_x_b_finished, dance_x_b_reset),
-        [DANCE_QW_A] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_qw_a, dance_qw_a_finished, dance_qw_a_reset),
-        [DANCE_QW_S] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_qw_s, dance_qw_s_finished, dance_qw_s_reset),
-        [DANCE_QW_D] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_qw_d, dance_qw_d_finished, dance_qw_d_reset),
-        [DANCE_QW_F] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_qw_f, dance_qw_f_finished, dance_qw_f_reset),
-        [DANCE_QW_ARROWS] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_qw_arrows_finished, dance_qw_arrows_reset),
-        [DANCE_ENT_NUM] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_ent_num, dance_ent_num_finished, dance_ent_num_reset),
-        [DANCE_7_LPRN] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_7_lprn, dance_7_lprn_finished, dance_7_lprn_reset),
-        [DANCE_9_RPRN] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_9_rprn, dance_9_rprn_finished, dance_9_rprn_reset),
-        [DANCE_0_DOT_L] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_0_dot_l, dance_0_dot_l_finished, dance_0_dot_l_reset),
-        [DANCE_4_SLSH] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_4_slsh, dance_4_slsh_finished, dance_4_slsh_reset),
-        [DANCE_5_MINS_L] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_5_mins_l, dance_5_mins_l_finished, dance_5_mins_l_reset),
-        [DANCE_6_ASTR] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_6_astr, dance_6_astr_finished, dance_6_astr_reset),
-        [DANCE_HASH_ESC_L] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_hash_esc_l, dance_hash_esc_l_finished, dance_hash_esc_l_reset),
-        [DANCE_4_ASTR] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_4_astr, dance_4_astr_finished, dance_4_astr_reset),
-        [DANCE_5_MINS_R] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_5_mins_r, dance_5_mins_r_finished, dance_5_mins_r_reset),
-        [DANCE_6_SLSH] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_6_slsh, dance_6_slsh_finished, dance_6_slsh_reset),
-        [DANCE_0_DOT_R] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_0_dot_r, dance_0_dot_r_finished, dance_0_dot_r_reset),
-        [DANCE_HASH_ESC_R] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_hash_esc_r, dance_hash_esc_r_finished, dance_hash_esc_r_reset),
-        [DANCE_BASE_LGUI] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_base_lgui_finished, dance_base_lgui_reset),
-        [DANCE_BASE_RGUI] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_base_rgui_finished, dance_base_rgui_reset),
-        [DANCE_SLSH_ESC] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_slsh_esc, dance_slsh_esc_finished, dance_slsh_esc_reset),
-        [DANCE_ENT_L] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_ent_l, dance_ent_l_finished, dance_ent_l_reset),
-        [DANCE_ENT_R] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_ent_r, dance_ent_r_finished, dance_ent_r_reset),
-        [DANCE_SFT_ALT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_sft_alt_finished, dance_sft_alt_reset),
-        [DANCE_F6_GUI] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_f6_gui, dance_f6_gui_finished, dance_f6_gui_reset),
-        [DANCE_SFT_CTL] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_sft_ctl_finished, dance_sft_ctl_reset),
+  //                            tap          hold            double tap      double hold
+  [DANCE_NUM_FN]        = DANCE(KC_NO,       MO(_NUMPAD),    KC_NO,          MO(_FUNCTION_KEYS)),
+  [DANCE_SLSH_ARROWS]   = DANCE(KC_SLASH,    MO(_ARROWS),    KC_SLASH,       MO(_SHIFTED_ARROWS)),
+  [DANCE_CLIPBOARD]     = DANCE(LGUI(KC_C),  LGUI(KC_X),     LGUI(KC_V),     LGUI(KC_Z)),
+  [DANCE_SAVE_UNDO]     = DANCE(LGUI(KC_S),  LGUI(KC_H),     LGUI(KC_Z),     LGUI(LSFT(KC_Z))),
+  [DANCE_SPC_SHIFT]     = DANCE(KC_SPACE,    MO(_SHIFT),     KC_SPACE,       MO(_MEDIA)),
+  [DANCE_ENT_SHORTCUTS] = DANCE(KC_ENTER,    LSFT(KC_ENTER), TO(_MEDIA),     MO(_SHORTCUTS)),
+  [DANCE_ARROWS]        = DANCE(KC_NO,       MO(_ARROWS),    KC_NO,          MO(_SHIFTED_ARROWS)),
+  [DANCE_NUM_ARROWS]    = DANCE(KC_NO,       MO(_NUMPAD),    TO(_ARROWS),    MO(_FUNCTION_KEYS)),
+  [DANCE_ENT_SHIFT]     = DANCE(KC_ENTER,    MO(_SHIFT),     RGUI(KC_ENTER), KC_SPACE),
+  [DANCE_A_S]           = DANCE(KC_A,        KC_S,           KC_A,           KC_LEFT_SHIFT),
+  [DANCE_O_N]           = DANCE(KC_O,        KC_N,           KC_O,           KC_RIGHT_CTRL),
+  [DANCE_E_T]           = DANCE(KC_E,        KC_T,           KC_E,           KC_RIGHT_ALT),
+  [DANCE_U_H]           = DANCE(KC_U,        KC_H,           KC_U,           KC_LEFT_GUI),
+  [DANCE_SCLN_Z]        = DANCE(KC_SCLN,     KC_Z,           KC_COLN,        KC_NO),
+  [DANCE_K_M]           = DANCE(KC_K,        KC_M,           KC_K,           KC_TAB),
+  [DANCE_X_B]           = DANCE(KC_X,        KC_B,           KC_X,           KC_ESCAPE),
+  [DANCE_QW_A]          = DANCE(KC_A,        KC_NO,          KC_A,           KC_LEFT_SHIFT),
+  [DANCE_QW_S]          = DANCE(KC_S,        KC_NO,          KC_S,           KC_LEFT_CTRL),
+  [DANCE_QW_D]          = DANCE(KC_D,        KC_NO,          KC_D,           KC_LEFT_ALT),
+  [DANCE_QW_F]          = DANCE(KC_F,        KC_NO,          KC_F,           KC_LEFT_GUI),
+  [DANCE_QW_ARROWS]     = DANCE(KC_NO,       MO(_ARROWS),    KC_NO,          MO(_SHIFTED_ARROWS)),
+  [DANCE_ENT_NUM]       = DANCE(KC_ENTER,    KC_NO,          KC_ENTER,       MO(_NUMPAD)),
+  [DANCE_7_LPRN]        = DANCE(KC_7,        KC_LPRN,        KC_7,           KC_LBRC),
+  [DANCE_9_RPRN]        = DANCE(KC_9,        KC_RPRN,        KC_9,           KC_RBRC),
+  [DANCE_0_DOT_L]       = DANCE(KC_0,        KC_DOT,         KC_UNDS,        KC_LEFT_SHIFT),
+  [DANCE_4_SLSH]        = DANCE(KC_4,        KC_SLASH,       KC_4,           KC_LEFT_CTRL),
+  [DANCE_5_MINS_L]      = DANCE(KC_5,        KC_MINUS,       KC_5,           KC_LEFT_ALT),
+  [DANCE_6_ASTR]        = DANCE(KC_6,        KC_ASTR,        KC_6,           KC_LEFT_GUI),
+  [DANCE_HASH_ESC_L]    = DANCE(KC_HASH,     KC_ESCAPE,      KC_HASH,        TO(_DVORAK)),
+  [DANCE_4_ASTR]        = DANCE(KC_4,        KC_ASTR,        KC_4,           KC_RIGHT_GUI),
+  [DANCE_5_MINS_R]      = DANCE(KC_5,        KC_MINUS,       KC_5,           KC_RIGHT_ALT),
+  [DANCE_6_SLSH]        = DANCE(KC_6,        KC_SLASH,       KC_6,           KC_RIGHT_CTRL),
+  [DANCE_0_DOT_R]       = DANCE(KC_0,        KC_DOT,         KC_UNDS,        KC_RIGHT_SHIFT),
+  [DANCE_HASH_ESC_R]    = DANCE(KC_HASH,     KC_ESCAPE,      KC_HASH,        TO(_DVORAK)),
+  [DANCE_BASE_LGUI]     = DANCE(TO(_DVORAK), KC_LEFT_GUI,    TO(_DVORAK),    KC_LEFT_SHIFT),
+  [DANCE_BASE_RGUI]     = DANCE(TO(_DVORAK), KC_RIGHT_GUI,   TO(_DVORAK),    KC_RIGHT_SHIFT),
+  [DANCE_SLSH_ESC]      = DANCE(KC_SLASH,    KC_ESCAPE,      KC_BSLS,        KC_NO),
+  [DANCE_ENT_L]         = DANCE(KC_ENTER,    LSFT(KC_ENTER), LGUI(KC_ENTER), KC_NO),
+  [DANCE_ENT_R]         = DANCE(KC_ENTER,    RSFT(KC_ENTER), RGUI(KC_ENTER), KC_NO),
+  [DANCE_SFT_ALT]       = DANCE(KC_NO,       KC_LEFT_SHIFT,  KC_NO,          KC_LEFT_ALT),
+  [DANCE_F6_GUI]        = DANCE(KC_F6,       KC_LEFT_GUI,    KC_F6,          LGUI(KC_F6)),
+  [DANCE_SFT_CTL]       = DANCE(KC_NO,       KC_LEFT_SHIFT,  KC_NO,          KC_LEFT_CTRL),
 };
 
 // Tap/hold table: what each TH_* key sends on tap and on hold. A TO(layer)
@@ -2199,30 +821,29 @@ bool is_flow_tap_key(uint16_t keycode) {
   return false;
 }
 
+// Shorter tapping term for the Enter/Space tap dances, so a lone tap is sent
+// sooner (a tap dance waits the full term before sending a lone tap). This also
+// means holds and double taps on these keys have to be quicker.
+// https://docs.qmk.fm/tap_hold#tapping-term
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+  switch (keycode) {
+    case TD_SPC_SHIFT:
+    case TD_ENT_SHORTCUTS:
+    case TD_ENT_SHIFT:
+    case TD_ENT_NUM:
+    case TD_ENT_L:
+    case TD_ENT_R:
+      return TAPPING_TERM_ENTER_SPACE;
+    default:
+      return TAPPING_TERM;
+  }
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   const tap_hold_t *tap_hold = find_tap_hold(keycode);
   if (tap_hold) {
     send_tap_hold_action(record->tap.count > 0 ? tap_hold->tap : tap_hold->hold, record->event.pressed);
     return false;
-  }
-
-  switch (keycode) {
-  case QK_MODS ... QK_MODS_MAX:
-    // Mouse and consumer keys (volume, media) with modifiers work inconsistently across operating systems,
-    // this makes sure that modifiers are always applied to the key that was pressed.
-    if (IS_CONSUMER_KEYCODE(QK_MODS_GET_BASIC_KEYCODE(keycode))) {
-      if (record->event.pressed) {
-        add_mods(QK_MODS_GET_MODS(keycode));
-        send_keyboard_report();
-        wait_ms(2);
-        register_code(QK_MODS_GET_BASIC_KEYCODE(keycode));
-        return false;
-      } else {
-        wait_ms(2);
-        del_mods(QK_MODS_GET_MODS(keycode));
-      }
-    }
-    break;
   }
   return true;
 }

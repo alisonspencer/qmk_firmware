@@ -7,6 +7,12 @@
 #undef TAPPING_TERM
 #define TAPPING_TERM 224
 
+// Per-key tapping terms: get_tapping_term() in keymap.c uses this shorter term
+// for the Enter/Space tap dances on the thumbs.
+// https://docs.qmk.fm/tap_hold#tapping-term
+#define TAPPING_TERM_PER_KEY
+#define TAPPING_TERM_ENTER_SPACE 175
+
 // Home row mod misfire protection. All three are core QMK (no extra code):
 // https://docs.qmk.fm/tap_hold
 //
@@ -42,7 +48,11 @@
 // trigger combos.
 #define COMBO_IDLE_MS 150
 
+// Tap a one-shot key (OSL/OSM) this many times to lock it on.
 #define ONESHOT_TAP_TOGGLE 3
+// Tap a TT() key (e.g. TT(_MEDIA)) this many times to toggle its layer on
+// (default 5). https://docs.qmk.fm/keycodes#layer-switching
+#define TAPPING_TOGGLE 3
 
 #undef ONESHOT_TIMEOUT
 #define ONESHOT_TIMEOUT 3000
