@@ -1,0 +1,868 @@
+#!/usr/bin/env python3
+# Copyright 2026 Alison Spencer
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Generate CHEATSHEET.md and cheatsheet.html from keymap.c and config.h.
+
+Usage: python3 gen_cheatsheet.py [keymap_dir]   (defaults to this script's folder)
+
+Layouts, tap dances, tap-holds, LED colours, combos and timings are read from
+the source. The per-layer "Get here" text and notes (LAYER_INFO, LAYER_HOW,
+COMBO_INFO) are hand-written below -- update them when you move things around.
+Page styling lives in cheatsheet_template.html.
+"""
+import colorsys
+import html
+import re
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+KDIR = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent
+SRC = (KDIR / "keymap.c").read_text()
+
+# ---------------------------------------------------------------- parsing
+
+def strip_comments(s):
+    s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
+    return re.sub(r"//[^\n]*", "", s)
+
+def split_args(s):
+    out, depth, cur = [], 0, ""
+    for ch in s:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+def balanced(s, start):
+    """s[start] == '(' ; return content up to matching ')'."""
+    depth = 0
+    for i in range(start, len(s)):
+        if s[i] == "(":
+            depth += 1
+        elif s[i] == ")":
+            depth -= 1
+            if depth == 0:
+                return s[start + 1:i]
+    raise ValueError
+
+clean = strip_comments(SRC)
+keymaps_block = clean[clean.index("keymaps[][MATRIX_ROWS]"):clean.index("chordal_hold_layout")]
+LAYOUTS = {}
+for m in re.finditer(r"\[(_\w+)\]\s*=\s*LAYOUT\(", keymaps_block):
+    keys = split_args(balanced(keymaps_block, m.end() - 1))
+    assert len(keys) == 56, (m.group(1), len(keys))
+    LAYOUTS[m.group(1)] = keys
+
+DANCES = {}
+for m in re.finditer(r"\[DANCE_(\w+)\]\s*=\s*DANCE\(", clean):
+    DANCES["TD_" + m.group(1)] = split_args(balanced(clean, m.end() - 1))
+
+TAPHOLD = {}
+th_block = clean[clean.index("tap_holds[] = {"):]
+th_block = th_block[:th_block.index("};")]
+for m in re.finditer(r"\{(TH_\w+),\s*([^,]+?(?:\([^)]*\))?),\s*(.+?)\}\s*,", th_block):
+    TAPHOLD[m.group(1)] = (m.group(2).strip(), m.group(3).strip())
+
+LEDS = {}
+led_block = clean[clean.index("ledmap[]"):]
+led_block = led_block[:led_block.index("};\n")]
+for m in re.finditer(r"\[(_\w+)\]\s*=\s*\{(.*?)\}\s*,\s*\n", led_block, flags=re.S):
+    trip = re.findall(r"\{(\d+),(\d+),(\d+)\}", m.group(2))
+    assert len(trip) == 68, (m.group(1), len(trip))
+    LEDS[m.group(1)] = [tuple(map(int, t)) for t in trip]
+
+COMBOS = []  # (name, keys, action)
+combo_keys = dict(re.findall(r"(\w+_combo)\[\]\s*=\s*\{([^}]*)\}", clean))
+for m in re.finditer(r"\[(COMBO_\w+)\]\s*=\s*COMBO\((\w+),\s*(.+?)\),\n", clean):
+    keys = [k.strip() for k in combo_keys[m.group(2)].split(",") if k.strip() != "COMBO_END"]
+    COMBOS.append((m.group(1), keys, m.group(3)))
+
+def define(name):
+    m = re.search(r"#define\s+%s\s+(\S+)" % name, (KDIR / "config.h").read_text())
+    return m.group(1)
+
+TAPPING_TERM = define("TAPPING_TERM")
+TERM_ES = define("TAPPING_TERM_ENTER_SPACE")
+FLOW = define("FLOW_TAP_TERM")
+COMBO_TERM = define("COMBO_TERM")
+COMBO_IDLE = define("COMBO_IDLE_MS")
+OS_TOGGLE = define("ONESHOT_TAP_TOGGLE")
+OS_TIMEOUT = define("ONESHOT_TIMEOUT")
+TT_TOGGLE = define("TAPPING_TOGGLE")
+LLCK_IDLE = define("LAYER_LOCK_IDLE_TIMEOUT")
+RGB_TIMEOUT = define("RGB_MATRIX_TIMEOUT")
+
+# ---------------------------------------------------------------- physical layout
+
+# Key order in LAYOUT(): r0 L6 R6, r1 L6 R6, r2 L6 R6, r3 L7 R7, thumbs L3 R3.
+# Each entry: (half, row, col-in-layout) -> layout index
+SLOTS = []
+for r in range(3):
+    SLOTS += [("L", r, c) for c in range(6)] + [("R", r, c) for c in range(6)]
+SLOTS += [("L", 3, c) for c in range(7)] + [("R", 3, c) for c in range(7)]
+SLOTS += [("L", 4, c) for c in range(3)] + [("R", 4, c) for c in range(3)]
+
+LED_L = [[0, 2, 3, 5, 6, 8], [14, 13, 12, 11, 10, 9], [15, 16, 17, 18, 19, 20],
+         [26, 25, 24, 23, 22, 21, 33], [29, 30, 32]]
+LED_R = [[42, 40, 39, 37, 36, 34], [43, 44, 45, 46, 47, 48], [54, 53, 52, 51, 50, 49],
+         [67, 55, 56, 57, 58, 59, 60], [66, 64, 63]]
+
+STAG = [0.375, 0.375, 0.125, 0, 0.125, 0.25]
+HALF_W = 7.1
+
+def position(half, r, c):
+    if half == "L":
+        if r < 3 or (r == 3 and c < 6):
+            return c, r + STAG[c]
+        if r == 3:
+            return 6.1, 3.55
+        return [(3.5, 4.5), (4.6, 4.6), (5.75, 4.8)][c]
+    # right half: layout lists keys left-to-right as seen from above
+    if r < 3:
+        return 1.1 + c, r + STAG[5 - c]
+    if r == 3:
+        if c == 0:
+            return 0, 3.55
+        return 1.1 + c - 1, 3 + STAG[5 - (c - 1)]
+    return [(0.35, 4.8), (1.5, 4.6), (2.6, 4.5)][c]
+
+def led_index(half, r, c):
+    return (LED_L if half == "L" else LED_R)[r][c]
+
+def slot_of(layer, keycode, nth=0):
+    hits = [i for i, k in enumerate(LAYOUTS[layer]) if k == keycode]
+    return hits[nth]
+
+# ---------------------------------------------------------------- labels
+
+LAYER_SHORT = {
+    "_DVORAK": "Base", "_SHIFT": "Shift", "_LEFT_HAND": "Left", "_QWERTY": "Qwerty",
+    "_GAMING_QWERTY": "Game", "_MEDIA": "Media", "_NUMPAD": "Num", "_ARROWS": "Arrows",
+    "_SHIFTED_ARROWS": "⇧Arrows", "_SYMBOLS": "Sym", "_BRACKETS": "Brkt",
+    "_FUNCTION_KEYS": "Fn", "_SHORTCUTS": "Shortcut",
+}
+LAYER_FULL = {
+    "_DVORAK": "Dvorak (base)", "_SHIFT": "Shift", "_LEFT_HAND": "Left Hand",
+    "_QWERTY": "QWERTY", "_GAMING_QWERTY": "Gaming QWERTY", "_MEDIA": "Media",
+    "_NUMPAD": "Numpad", "_ARROWS": "Arrows", "_SHIFTED_ARROWS": "Shifted Arrows",
+    "_SYMBOLS": "Symbols", "_BRACKETS": "Brackets", "_FUNCTION_KEYS": "Function Keys",
+    "_SHORTCUTS": "Shortcuts",
+}
+ANCHOR = {k: k.strip("_").lower().replace("_", "-") for k in LAYER_FULL}
+
+BASIC = {
+    "KC_QUOTE": "'", "KC_COMMA": ",", "KC_COMM": ",", "KC_DOT": ".", "KC_SLASH": "/",
+    "KC_SLSH": "/", "KC_BSLS": "\\", "KC_MINUS": "-", "KC_MINS": "-", "KC_UNDS": "_",
+    "KC_SCLN": ";", "KC_COLN": ":", "KC_DQUO": '"', "KC_LABK": "<", "KC_RABK": ">",
+    "KC_LPRN": "(", "KC_RPRN": ")", "KC_LBRC": "[", "KC_RBRC": "]", "KC_LCBR": "{",
+    "KC_RCBR": "}", "KC_CIRC": "^", "KC_TILD": "~", "KC_HASH": "#", "KC_ASTR": "*",
+    "KC_PERC": "%", "KC_AMPR": "&", "KC_PIPE": "|", "KC_AT": "@", "KC_EXLM": "!",
+    "KC_EQUAL": "=", "KC_DLR": "$", "KC_QUES": "?", "KC_PLUS": "+", "KC_GRAVE": "`",
+    "KC_BSPC": "⌫", "KC_DELETE": "Del", "KC_ENTER": "Enter", "KC_SPACE": "Space",
+    "KC_SPC": "Space", "KC_ESCAPE": "Esc", "KC_TAB": "Tab", "KC_LEFT": "←",
+    "KC_RIGHT": "→", "KC_UP": "↑", "KC_DOWN": "↓", "KC_HOME": "Home", "KC_END": "End",
+    "KC_PAGE_UP": "PgUp", "KC_PGDN": "PgDn",
+    "KC_AUDIO_VOL_DOWN": "Vol−", "KC_AUDIO_MUTE": "Mute", "KC_AUDIO_VOL_UP": "Vol+",
+    "KC_MEDIA_PREV_TRACK": "⏮", "KC_MEDIA_PLAY_PAUSE": "⏯", "KC_MEDIA_NEXT_TRACK": "⏭",
+    "RM_VALU": "LED+", "RM_VALD": "LED−", "QK_BOOT": "BOOT", "QK_LLCK": "🔒",
+    "CW_TOGG": "Caps Word", "SELWORD": "Sel word", "SELWBAK": "Sel word←",
+    "SELLINE": "Sel line↓", "SELLUP": "Sel line↑",
+}
+BASIC_DESC = {
+    "KC_BSPC": "Backspace", "KC_DELETE": "Forward delete", "KC_AUDIO_VOL_DOWN": "Volume down",
+    "KC_AUDIO_VOL_UP": "Volume up", "KC_MEDIA_PREV_TRACK": "Previous track",
+    "KC_MEDIA_PLAY_PAUSE": "Play / pause", "KC_MEDIA_NEXT_TRACK": "Next track",
+    "RM_VALU": "LED brightness up", "RM_VALD": "LED brightness down",
+    "QK_BOOT": "Reboot into the bootloader (for flashing) — the keyboard stops typing",
+    "QK_LLCK": "Layer Lock: keep the current layer on after you let go of its key",
+    "SELWORD": "Select word (press again to extend; with Shift: select line)",
+    "SELWBAK": "Select word backward", "SELLINE": "Select line, extend downward",
+    "SELLUP": "Select line, extend upward", "KC_PAGE_UP": "Page up", "KC_PGDN": "Page down",
+}
+MOD_KEYS = {
+    "KC_LEFT_SHIFT": "⇧", "KC_RIGHT_SHIFT": "⇧", "KC_LEFT_CTRL": "⌃", "KC_RIGHT_CTRL": "⌃",
+    "KC_LEFT_ALT": "⌥", "KC_RIGHT_ALT": "⌥", "KC_LEFT_GUI": "⌘", "KC_RIGHT_GUI": "⌘",
+}
+MOD_FN = {"LSFT": "⇧", "RSFT": "⇧", "LCTL": "⌃", "RCTL": "⌃", "LALT": "⌥", "RALT": "⌥",
+          "LGUI": "⌘", "RGUI": "⌘"}
+MOD_NAME = {"⇧": "Shift", "⌃": "Ctrl", "⌥": "Alt/Opt", "⌘": "Cmd"}
+MOD_ORDER = "⌃⌥⇧⌘"
+MOD_T = {"LSFT_T": "⇧", "RSFT_T": "⇧", "LCTL_T": "⌃", "RCTL_T": "⌃", "LALT_T": "⌥",
+         "RALT_T": "⌥", "LGUI_T": "⌘", "RGUI_T": "⌘", "ALL_T": "Hyper", "MEH_T": "Meh"}
+OSM_MOD = {"MOD_RGUI": "⌘", "MOD_LGUI": "⌘", "MOD_RALT": "⌥", "MOD_LALT": "⌥",
+           "MOD_RCTL": "⌃", "MOD_LCTL": "⌃", "MOD_RSFT": "⇧", "MOD_LSFT": "⇧"}
+SHORTCUT_NAMES = {
+    "⌘C": "Copy", "⌘X": "Cut", "⌘V": "Paste", "⌘Z": "Undo", "⇧⌘Z": "Redo", "⌘S": "Save",
+    "⌘H": "Hide app", "⌘T": "New tab", "⇧⌘T": "Reopen tab", "⌘W": "Close", "⌘A": "Select all",
+    "⌘-": "Zoom out", "⇧⌘=": "Zoom in", "⌘B": "Bold", "⌘I": "Italic", "⌘U": "Underline",
+    "⇧Tab": "Back-tab",
+}
+
+def basic_label(kc):
+    if kc in BASIC:
+        return BASIC[kc]
+    if kc in MOD_KEYS:
+        return MOD_KEYS[kc]
+    m = re.fullmatch(r"KC_([A-Z0-9]|F\d+)", kc)
+    if m:
+        return m.group(1)
+    raise KeyError(kc)
+
+def chord(expr):
+    """LGUI(LSFT(KC_Z)) -> (mods, base_kc)."""
+    mods = []
+    while True:
+        m = re.fullmatch(r"(LSFT|RSFT|LCTL|RCTL|LALT|RALT|LGUI|RGUI)\((.*)\)", expr)
+        if not m:
+            break
+        mods.append(MOD_FN[m.group(1)])
+        expr = m.group(2).strip()
+    return mods, expr
+
+def chord_label(expr):
+    mods, base = chord(expr)
+    if mods == ["⇧"] and re.fullmatch(r"KC_[A-Z]", base):
+        return base[-1], ""
+    if base in MOD_KEYS:
+        mods.append(MOD_KEYS[base])
+        mods = sorted(set(mods), key=MOD_ORDER.index)
+        return "".join(mods), " + ".join(MOD_NAME[x] for x in mods)
+    mods = sorted(set(mods), key=MOD_ORDER.index)
+    lab = "".join(mods) + basic_label(base)
+    return lab, SHORTCUT_NAMES.get(lab, BASIC_DESC.get(base, ""))
+
+def action(code):
+    """One tap-dance / tap-hold slot -> (label, description, is_layer) or None."""
+    if code == "KC_NO":
+        return None
+    m = re.fullmatch(r"(MO|TO)\((_\w+)\)", code)
+    if m:
+        L = m.group(2)
+        if m.group(1) == "MO":
+            return LAYER_SHORT[L], f"{LAYER_FULL[L]} layer while held", True
+        return "→" + LAYER_SHORT[L], f"switch to {LAYER_FULL[L]}", True
+    lab, desc = chord_label(code)
+    return lab, desc or lab, False
+
+@dataclass
+class Key:
+    main: str = ""
+    sub: list = field(default_factory=list)  # (marker, text)
+    kind: str = "normal"                      # normal | none | trans | layer | warn
+    desc: str = ""
+    hint: str = ""                            # small caption, e.g. "Copy"
+
+def fmt(a):
+    return f"{a[0]}" + (f" ({a[1]})" if a[1] and a[1] != a[0] else "")
+
+def multi(tap, hold, dtap=None, dhold=None, repeat_ok=True):
+    k = Key()
+    parts = []
+    t, h = action(tap), action(hold)
+    d = action(dtap) if dtap else None
+    dh = action(dhold) if dhold else None
+    if d and dtap == tap:
+        d = None  # double tap of a plain key just types it twice
+    if t:
+        k.main = t[0]
+        parts.append("Tap: " + fmt(t))
+        if t[2]:
+            k.kind = "layer"
+        if t[1] in SHORTCUT_NAMES.values():
+            k.hint = t[1]
+    if h:
+        if t:
+            k.sub.append(("▾", h[0]))
+        else:
+            k.main = "▾" + h[0]
+            k.kind = "layer" if h[2] else k.kind
+        parts.append("Hold: " + fmt(h))
+    if d:
+        k.sub.append(("²", d[0]))
+        parts.append("Double-tap: " + fmt(d))
+    if dh:
+        k.sub.append(("²▾", dh[0]))
+        parts.append("Double-tap & hold: " + fmt(dh))
+    k.desc = " · ".join(parts)
+    if k.sub:
+        k.hint = ""
+    return k
+
+def describe(code):
+    if code == "_______":
+        return Key(kind="trans", desc="Transparent: does whatever the Base key does")
+    if code == "XXXXXXX":
+        return Key(kind="none", desc="Nothing")
+    if code in DANCES:
+        return multi(*DANCES[code])
+    if code in TAPHOLD:
+        return multi(*TAPHOLD[code])
+    m = re.fullmatch(r"(\w+_T)\((\w+)\)", code)
+    if m and m.group(1) in MOD_T:
+        mod = MOD_T[m.group(1)]
+        k = Key(main=basic_label(m.group(2)), sub=[("▾", mod)])
+        name = {"Hyper": "Hyper (⌃⌥⇧⌘)", "Meh": "Meh (⌃⌥⇧)"}.get(mod, f"{mod} {MOD_NAME.get(mod, '')}")
+        k.desc = f"Tap: {k.main} · Hold: {name}"
+        return k
+    m = re.fullmatch(r"MT\((.+),\s*(\w+)\)", code)
+    if m:
+        mods = sorted({OSM_MOD[x.strip()] for x in m.group(1).split("|")}, key=MOD_ORDER.index)
+        k = Key(main=basic_label(m.group(2)), sub=[("▾", "".join(mods))])
+        k.desc = f"Tap: {k.main} · Hold: " + " + ".join(MOD_NAME[x] for x in mods)
+        return k
+    m = re.fullmatch(r"(OSL|TT|MO|TO|TG)\((_\w+)\)", code)
+    if m:
+        f, L = m.groups()
+        s, full = LAYER_SHORT[L], LAYER_FULL[L]
+        if f == "OSL":
+            return Key(main=s, hint="one-shot", kind="layer",
+                       desc=f"One-shot {full}: next key only (tap {OS_TOGGLE}× to lock)")
+        if f == "TT":
+            return Key(main=s, hint=f"{TT_TOGGLE}× lock", kind="layer",
+                       desc=f"Hold for {full}; tap {TT_TOGGLE}× to toggle it on")
+        if f == "MO":
+            return Key(main="▾" + s, kind="layer", desc=f"{full} layer while held")
+        if f == "TO":
+            return Key(main="→" + s, kind="layer", desc=f"Switch to {full}")
+        return Key(main="⇄" + s, kind="layer", desc=f"Toggle {full}")
+    m = re.fullmatch(r"OSM\((\w+)\)", code)
+    if m:
+        mod = OSM_MOD[m.group(1)]
+        return Key(main=mod, hint="one-shot",
+                   desc=f"One-shot {MOD_NAME[mod]}: applies to the next key")
+    if code == "QK_BOOT":
+        return Key(main="BOOT", kind="warn", hint="bootloader", desc=BASIC_DESC[code])
+    if code == "QK_LLCK":
+        return Key(main="🔒", hint="lock", kind="layer", desc=BASIC_DESC[code])
+    lab, desc = chord_label(code)
+    k = Key(main=lab, desc=desc or lab)
+    if desc in SHORTCUT_NAMES.values() or code.startswith("SEL"):
+        k.hint = {"SELWORD": "word", "SELWBAK": "word ←", "SELLINE": "line ↓",
+                  "SELLUP": "line ↑"}.get(code, desc)
+        if code.startswith("SEL"):
+            k.main = "Sel"
+    return k
+
+# ---------------------------------------------------------------- colors
+
+def led_rgb(hsv):
+    h, s, v = hsv
+    r, g, b = colorsys.hsv_to_rgb(h / 255, s / 255, v / 255)
+    return "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
+
+def led_name(hsv):
+    h, s, v = hsv
+    deg = h / 255 * 360
+    names = [(15, "red", "🟥"), (40, "orange", "🟧"), (68, "yellow", "🟨"), (90, "lime", "🟩"),
+             (150, "green", "🟩"), (172, "mint", "🟩"), (200, "teal", "🟦"), (240, "blue", "🟦"),
+             (282, "purple", "🟪"), (318, "magenta", "🟪"), (345, "pink", "🟥"), (361, "red", "🟥")]
+    name, emoji = next((n, e) for lim, n, e in names if deg < lim)
+    if s < 120:
+        name = "pale " + name
+        emoji = "⬜" if s < 70 else emoji
+    if v < 150:
+        name = "dim " + name
+    return name, emoji
+
+# ---------------------------------------------------------------- per-layer notes
+# Light markup: `code`, **bold**, [[_LAYER]] link.
+
+TT = f"{TAPPING_TERM} ms"
+LAYER_INFO = {
+    "_DVORAK": dict(
+        reach="Default layer. Most other layers have a **→Base** key (often bottom-left) to come back.",
+        notes=[
+            "Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. They only act as mods together with a key on the **other** hand.",
+            "Space (left thumb): hold = [[_SHIFT]] layer, double-tap & hold = [[_MEDIA]].",
+            "Enter (left inner thumb): hold = ⇧Enter, double-tap = →Media, double-tap & hold = [[_SHORTCUTS]].",
+            "Right inner thumb: hold = [[_NUMPAD]], double-tap = →Arrows, double-tap & hold = [[_FUNCTION_KEYS]].",
+            "Right middle thumb: hold = [[_SHIFT]] layer, double-tap = ⌘Enter.",
+            "Bottom-left pair: `/` key hold = [[_ARROWS]] (double-tap & hold = [[_SHIFTED_ARROWS]]); far-left of row 3 is the Numpad/Fn hold key.",
+            "Clipboard key: tap Copy, hold Cut, double-tap Paste, double-tap & hold Undo.",
+            "Save key: tap Save, hold ⌘H, double-tap Undo, double-tap & hold Redo.",
+            "This is the only layer where most combos work — see the Combos sheet.",
+        ]),
+    "_SHIFT": dict(
+        reach="Hold Space (left thumb) or the right middle thumb, or tap the one-shot **Shift** key on the right of row 4.",
+        notes=[
+            "Letters come out capitalised; home row still holds mods (tap = capital, hold = mod).",
+            "Top row gives `\" < >` and `\\`; `;` becomes `:`.",
+            "Far left: ⇧Tab, Del, one-shot Fn; **▾⇧Arrows** for shift-selecting.",
+        ]),
+    "_LEFT_HAND": dict(
+        reach="Tap the top-left key on Base (or Media).",
+        notes=[
+            "One-handed typing: **tap** a left key for its usual letter, **hold** it for the mirrored right-hand letter (hold `A` → `S`, `E` → `T`, `P` → `G`, …).",
+            "Double-tap & hold on the home row gives the mods; `K` 2×▾ = Tab, `X` 2×▾ = Esc.",
+            "Right hand: arrows, Home/End and one-shot mods for the mouse hand.",
+            "Leave with the bottom-left key: tap → Base, hold → Media.",
+        ]),
+    "_QWERTY": dict(
+        reach="Media layer → left column, 2nd key (**→Qwerty**).",
+        notes=[
+            "Left home row mods need a **double-tap & hold** (single hold does nothing) so QWERTY typing stays safe; right home row mods are normal holds.",
+            "Leave with the bottom-left key: tap → Base, hold → Media.",
+        ]),
+    "_GAMING_QWERTY": dict(
+        reach="Media layer → left column, 3rd key (**→Game**).",
+        notes=[
+            "No home row mods, no combos — every key is instant.",
+            "Left inner thumb: tap Enter, double-tap & hold = [[_NUMPAD]].",
+            "Leave with the bottom-left key: tap → Base, hold → Media.",
+        ]),
+    "_MEDIA": dict(
+        reach="Hold the bottom-left key on Base (tap it 3× to lock), double-tap & hold Space, double-tap the left inner Enter, or hold the **→Base** key on most layers.",
+        notes=[
+            "Left column switches layouts: Left Hand, Qwerty, Gaming.",
+            "**BOOT** (top-right) puts the board in flashing mode — it will stop typing until reflashed or unplugged.",
+            "LED+/LED− change backlight brightness.",
+        ]),
+    "_NUMPAD": dict(
+        reach="Hold the far-left key of row 3 or the right inner thumb. Combo `W`+`Z` = one-shot. Press 🔒 to keep it on.",
+        notes=[
+            "Same digits on both hands: 7 8 9 / 4 5 6 / 1 2 3 / 0.",
+            "Hold a digit for its operator: hold 4 5 6 for `/ - *` (left) or `* - /` (right), hold 8 / 0 / 1 for `.`, 2 for `+`.",
+            "Hold 7/9 for brackets: left `(` `)` (double-tap & hold `[` `]`), right `[` `]`.",
+            "Home-row digits 0 4 5 6 give mods on double-tap & hold; double-tap 0 = `_`.",
+            "`#` key: hold Esc, double-tap & hold → Base.",
+            "Combo: 8 + 9 (right) = one-shot Brackets.",
+        ]),
+    "_ARROWS": dict(
+        reach="Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the right inner thumb (→Arrows) or use combo `G`+`C` to make it stick.",
+        notes=[
+            "Arrows on both hands under ring/middle/index; Home/End above, PgUp/PgDn on the inner column.",
+            "Inner row-3 key: tap → Shifted Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.",
+            "Turn a toggled Arrows layer off with combo Home+↑, or tap a **→Base** key.",
+            "Thumbs give modifier combos for word/line jumps: ⌥⇧, ⇧⌘, ⇧⌥ + Enter.",
+        ]),
+    "_SHIFTED_ARROWS": dict(
+        reach="Double-tap & hold an Arrows key, hold the ⇧Arrows key on Shift, or tap the inner row-3 key on Arrows.",
+        notes=[
+            "Same shape as Arrows but every arrow is shift+arrow, for selecting text.",
+            "Inner row-3 key: tap → Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.",
+        ]),
+    "_SYMBOLS": dict(
+        reach="One-shot: row 4 index key on the left, or the far-right key of row 4. Combo `G`+`R`.",
+        notes=[
+            "One-shot: it turns off after the next key. Tap the one-shot key 3× to lock it.",
+            "Inner keys: `?` hold Tab, `/` hold Esc (double-tap `\\`), `\\` hold Esc, `#` hold Tab.",
+            "Thumbs: Enter keys (hold ⇧Enter, double-tap ⌘Enter) and Space (hold Tab).",
+        ]),
+    "_BRACKETS": dict(
+        reach="One-shot: row 4 ring key on the left, or row 4 2nd-from-right. Combo `C`+`R`, or 8+9 on Numpad.",
+        notes=[
+            "Pairs read left→right: `< >`, `( )`, `{ }`, `[ ]`.",
+            "Hold `{ }` for `< >`; on the right, hold `( )` for `{ }`.",
+            "Inner keys: `+`, `-`, `#` (hold Esc).",
+        ]),
+    "_FUNCTION_KEYS": dict(
+        reach="Double-tap & hold the far-left row-3 key or the right inner thumb. One-shot from Shift (far left, row 3). Combo `;`+`P`.",
+        notes=[
+            "Left: F1–F12 (home row holds mods); right: F13–F24.",
+            "F6 key: hold ⌘, double-tap & hold ⌘F6. F12 (inner): hold Esc.",
+            "Left thumbs: ⌥, and a key that is ⇧ on hold / ⌃ on double-tap & hold.",
+        ]),
+    "_SHORTCUTS": dict(
+        reach="Double-tap & hold the left inner thumb (Enter).",
+        notes=[
+            "macOS shortcuts. New tab key: hold to reopen a closed tab. Undo key: hold to redo.",
+            "**Sel** keys come from the Select Word module: press again to extend the selection.",
+        ]),
+}
+
+GLOBAL_NOTES = [
+    ("Tap vs hold", f"A hold is longer than **{TAPPING_TERM} ms** ({TERM_ES} ms on the Space/Enter thumb keys, so those must be held or double-tapped a bit quicker)."),
+    ("Home row mods", f"**Chordal Hold**: a home-row key only becomes a mod with a key on the *other* hand; same-hand rolls always type letters. **Flow Tap**: within **{FLOW} ms** of typing a letter, mod keys always tap. **Permissive Hold**: hold a mod, tap an other-hand key, and it counts as the mod even if quick."),
+    ("Hold-for-Esc/Tab keys", "Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key."),
+    ("Hyper / Meh", "Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts."),
+    ("One-shot keys", f"One-shot layers and mods affect only the next key. Tap **{OS_TOGGLE}×** to lock; they time out after **{int(OS_TIMEOUT) // 1000} s**."),
+    ("Media key", f"The bottom-left Media key is momentary on hold; tap it **{TT_TOGGLE}×** to toggle Media on."),
+    ("Layer Lock 🔒", f"Press while a held layer is on to keep it on after you let go. Press again to unlock; it also unlocks after **{int(LLCK_IDLE) // 1000} s** idle."),
+    ("Tap dances", "Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`)."),
+    ("Transparent keys ▽", "Fall through to the Base layer key in the same spot, so thumbs usually still work as on Base."),
+    ("Shortcuts", "⌘ shortcuts assume macOS."),
+    ("LEDs", f"Lit layers show per-key colours on both halves; Base, Shift, Qwerty and Gaming run the normal RGB effect. LEDs time out after **{int(RGB_TIMEOUT) // 1000} s** idle."),
+]
+
+COMBO_INFO = {
+    "COMBO_GUI_SLASH": dict(layer="_DVORAK", what="⌘/", desc="Cmd+/ (toggle comment in most editors)"),
+    "COMBO_CAPS_WORD": dict(layer="_DVORAK", what="Caps Word", desc="Types CAPITALS until the next space or non-word key. Uses both hands."),
+    "COMBO_BRACKETS": dict(layer="_DVORAK", what="Brkt (one-shot)", desc="One-shot [[_BRACKETS]] layer"),
+    "COMBO_SYMBOLS": dict(layer="_DVORAK", what="Sym (one-shot)", desc="One-shot [[_SYMBOLS]] layer (skips over C)"),
+    "COMBO_FUNCTION_KEYS": dict(layer="_DVORAK", what="Fn (one-shot)", desc="One-shot [[_FUNCTION_KEYS]] layer"),
+    "COMBO_ARROWS": dict(layer="_DVORAK", what="Arrows on", desc="Toggles [[_ARROWS]] on until you turn it off"),
+    "COMBO_ARROWS_OFF": dict(layer="_ARROWS", what="Arrows off", desc="Same physical keys as G+C; turns toggled [[_ARROWS]] back off. The left-hand Home+↑ pair works too."),
+    "COMBO_NUMPAD": dict(layer="_DVORAK", what="Num (one-shot)", desc="One-shot [[_NUMPAD]] layer"),
+    "COMBO_NUM_BRACKETS": dict(layer="_NUMPAD", what="Brkt (one-shot)", desc="One-shot [[_BRACKETS]] from the numpad. Uses the right-hand 8 and 9 (left 8 + right 9 also counts)."),
+}
+LAYER_HOW = {
+    "_DVORAK": "Default layer",
+    "_SHIFT": "Hold Space or right middle thumb",
+    "_LEFT_HAND": "Tap top-left key",
+    "_QWERTY": "Media → →Qwerty",
+    "_GAMING_QWERTY": "Media → →Game",
+    "_MEDIA": "Hold bottom-left (3× lock) · 2×▾ Space",
+    "_NUMPAD": "Hold far-left row 3 / right inner thumb · W+Z",
+    "_ARROWS": "Hold / (row 4) or far-right row 3 · G+C",
+    "_SHIFTED_ARROWS": "2×▾ an Arrows key",
+    "_SYMBOLS": "One-shot Sym key · G+R",
+    "_BRACKETS": "One-shot Brkt key · C+R",
+    "_FUNCTION_KEYS": "2×▾ a Num key · ;+P",
+    "_SHORTCUTS": "2×▾ left inner thumb (Enter)",
+}
+
+COMBO_RULES = [
+    f"Press the keys together: all within **{COMBO_TERM} ms** of the first one.",
+    f"Base-layer combos only fire after a short pause (**{COMBO_IDLE} ms**) since your last key, so rolls like *cr* in “create” stay letters. Pause a beat, then chord.",
+    "Each combo only works on its own layer (Base unless listed), never on Qwerty or Gaming.",
+]
+
+# ---------------------------------------------------------------- build key grid
+
+def layer_keys(layer):
+    base = [describe(c) for c in LAYOUTS["_DVORAK"]]
+    out = []
+    for i, code in enumerate(LAYOUTS[layer]):
+        k = describe(code)
+        if k.kind == "trans":
+            b = base[i]
+            k.main = b.main
+            k.desc = "▽ Same as Base" + (f" — {b.desc}" if b.kind != "none" else " (nothing)")
+            if b.kind == "none":
+                k.kind = "none"
+        half, r, c = SLOTS[i]
+        led = LEDS.get(layer, [None] * 68)[led_index(half, r, c)]
+        out.append((SLOTS[i], k, None if not led or led == (0, 0, 0) else led))
+    return out
+
+ORDER = list(LAYOUTS)
+
+# ---------------------------------------------------------------- markdown
+
+def md_inline(s):
+    s = re.sub(r"\[\[(_\w+)\]\]", lambda m: f"[{LAYER_FULL[m.group(1)]}](#{ANCHOR[m.group(1)]})", s)
+    return s
+
+def md_esc(s):
+    out = ""
+    for ch in s:
+        out += {"\\": "\\\\", "|": "\\|", "*": "\\*", "_": "\\_", "`": "&#96;", "<": "&lt;",
+                ">": "&gt;", "[": "\\[", "]": "\\]", "~": "\\~"}.get(ch, ch)
+    return out
+
+def md_cell(k):
+    if k.kind == "none":
+        return "·" if not k.main else f"▽{md_esc(k.main)}"
+    if k.kind == "trans":
+        return f"▽ {md_esc(k.main)}" if k.main else "▽"
+    main = md_esc(k.main)
+    lines = [f"**{main}**" if main else ""]
+    lines += [md_esc(m + t) for m, t in k.sub]
+    if k.hint:
+        lines.append(f"<sub>{md_esc(k.hint)}</sub>")
+    if k.kind == "warn":
+        lines[0] = "⚠️ " + lines[0]
+    return "<br>".join(x for x in lines if x)
+
+def md_board(layer):
+    keys = layer_keys(layer)
+    grid = {}
+    for (half, r, c), k, led in keys:
+        grid[(half, r, c)] = k
+    # columns: L0..L5, Linner, gap, Rinner, R0..R5
+    def row_cells(r):
+        cells = []
+        if r < 3:
+            cells += [md_cell(grid[("L", r, c)]) for c in range(6)] + [""]
+            cells += ["", ""] + [md_cell(grid[("R", r, c)]) for c in range(6)]
+        elif r == 3:
+            cells += [md_cell(grid[("L", 3, c)]) for c in range(7)]
+            cells += [""] + [md_cell(grid[("R", 3, c)]) for c in range(7)]
+        else:
+            cells += ["", "", "", ""] + [md_cell(grid[("L", 4, c)]) for c in range(3)]
+            cells += [""] + [md_cell(grid[("R", 4, c)]) for c in range(3)] + ["", "", "", ""]
+        return cells
+    head = ["", "pinky", "ring", "mid", "index", "", "", " ", "", "", "index", "mid", "ring", "pinky", ""]
+    rows = ["| " + " | ".join(head) + " |", "|" + "|".join([":-:"] * 15) + "|"]
+    for r in range(5):
+        cells = row_cells(r)
+        rows.append("| " + " | ".join(cells) + " |")
+    return "\n".join(rows)
+
+def md_leds(layer):
+    if layer not in LEDS:
+        return "_LEDs: normal RGB effect (no per-key colours)._"
+    groups = {}
+    for (slot, k, led) in layer_keys(layer):
+        if led:
+            groups.setdefault(led, []).append(k.main or "▽")
+    lines = []
+    for led, labels in groups.items():
+        name, emoji = led_name(led)
+        labs = " ".join(f"`{l}`" if "`" not in l else f"`` {l} ``" for l in labels)
+        lines.append(f"- {emoji} **{name}** `{led_rgb(led)}` — {labs}")
+    return "**LEDs**\n\n" + "\n".join(lines)
+
+def build_md():
+    out = ["# Iris CE — Programmer Dvorak HRM cheat sheet", "",
+           "Generated from `keymap.c`. Two sheets: **[Layers](#layers)** and **[Combos](#combos)**.", "",
+           "## How to read a key", "",
+           "| Mark | Meaning |", "|---|---|",
+           "| **bold** | tap |", "| ▾X | hold |", "| ²X | double-tap |", "| ²▾X | double-tap, then hold |",
+           "| →Layer | switch to that layer (stays) |", "| ▾Layer | layer while held |",
+           "| <sub>one-shot</sub> | applies to the next key only |", "| ▽ | transparent — same as the Base key |",
+           "| · | does nothing |", "| 🔒 | Layer Lock |",
+           "| ⌘ ⌥ ⌃ ⇧ | Cmd, Option/Alt, Control, Shift |", "",
+           "Thumb row: left keys are outer → inner, right keys are inner → outer. The extra row-4 key next to the thumbs sits in the empty middle columns.", "",
+           "## General notes", ""]
+    for i, (title, text) in enumerate(GLOBAL_NOTES, 1):
+        out.append(f"{i}. **{title}** — {md_inline(text)}")
+    out += ["", "## Layer map", "", "| Layer | LEDs | How to get there |", "|---|---|---|"]
+    for L in ORDER:
+        if L in LEDS:
+            lit = [l for l in LEDS[L] if l != (0, 0, 0)]
+            top = max(set(lit), key=lit.count)
+            colour = f"{led_name(top)[1]} {led_name(top)[0]}"
+        else:
+            colour = "RGB effect"
+        out.append(f"| [{LAYER_FULL[L]}](#{ANCHOR[L]}) | {colour} | {md_inline(LAYER_INFO[L]['reach'])} |")
+    out += ["", "---", "", "# Overview", "",
+            "Tap labels only (▾ = hold-only key, ▽ = same as Base, · = nothing). Full details in [Layers](#layers).", ""]
+    for n, L in enumerate(ORDER):
+        out += [f"**{n}. [{LAYER_FULL[L]}](#{ANCHOR[L]})** — {md_esc(LAYER_HOW[L])}", "", "```"]
+        out += md_compact(L)
+        out += ["```", ""]
+    out += ["---", "", "# Layers", ""]
+    for n, L in enumerate(ORDER):
+        info = LAYER_INFO[L]
+        out += [f'<a id="{ANCHOR[L]}"></a>', "", f"## {n}. {LAYER_FULL[L]}", "",
+                f"**Get here:** {md_inline(info['reach'])}", "", md_board(L), "", md_leds(L), "", "**Notes**", ""]
+        out += [f"- {md_inline(x)}" for x in info["notes"]]
+        out += ["", "[↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)", "", "---", ""]
+    out += ["# Combos", "", "Press the keys of a combo at the same time.", ""]
+    out += [f"- {md_inline(x)}" for x in COMBO_RULES]
+    out += ["", "| Keys | Does | Layer | Where (fingers) | Notes |", "|---|---|---|---|---|"]
+    for name, keys, act in COMBOS:
+        ci = COMBO_INFO[name]
+        labs, where = combo_key_labels(ci["layer"], keys)
+        out.append(f"| {' + '.join(f'`{l}`' for l in labs)} | **{md_esc(ci['what'])}** | {LAYER_SHORT[ci['layer']]} | {where} | {md_inline(ci['desc'])} |")
+    out += ["", "### Where they sit", "", "Base layer, combo keys marked with the combo's letter:", "", "```"]
+    out += combo_ascii()
+    out += ["```", ""]
+    return "\n".join(out) + "\n"
+
+FINGERS = ["outer", "pinky", "ring", "middle", "index", "inner"]
+ROWS = ["top", "home", "bottom", "row 4"]
+
+def combo_slots(layer, keys):
+    slots = []
+    for kc in keys:
+        hits = [i for i, k in enumerate(LAYOUTS[layer]) if k == kc]
+        if layer == "_NUMPAD" and kc == "TH_8_DOT":
+            hits = [h for h in hits if SLOTS[h][0] == "R"]
+        if layer == "_ARROWS":
+            hits = [h for h in hits if SLOTS[h][0] == "R"]
+        slots.append(hits[0])
+    return slots
+
+def combo_key_labels(layer, keys):
+    labs, where = [], []
+    for i in combo_slots(layer, keys):
+        half, r, c = SLOTS[i]
+        k = describe(LAYOUTS[layer][i])
+        labs.append(k.main)
+        col = c if half == "L" else 5 - c
+        where.append(f"{'L' if half == 'L' else 'R'} {ROWS[r]} {FINGERS[col]}")
+    return labs, ", ".join(where)
+
+def md_compact(layer):
+    keys = {slot: k for slot, k, led in layer_keys(layer)}
+    def lab(slot):
+        k = keys[slot]
+        if k.kind == "none":
+            return "·"
+        if k.kind == "trans":
+            return "▽"
+        return (k.main or "·")[:5]
+    W = 6
+    lines = []
+    for r in range(4):
+        left = [lab(("L", r, c)) for c in range(6)]
+        right = [lab(("R", r, c + (1 if r == 3 else 0))) for c in range(6)]
+        mid_l = lab(("L", 3, 6)) if r == 3 else ""
+        mid_r = lab(("R", 3, 0)) if r == 3 else ""
+        lines.append("".join(x.center(W) for x in left) + mid_l.center(W) + "  "
+                     + mid_r.center(W) + "".join(x.center(W) for x in right))
+    thumbs_l = "".join(lab(("L", 4, c)).center(W) for c in range(3))
+    thumbs_r = "".join(lab(("R", 4, c)).center(W) for c in range(3))
+    lines.append(" " * (W * 4) + thumbs_l + "  " + thumbs_r)
+    return [l.rstrip() for l in lines]
+
+def combo_ascii():
+    letters = {}
+    base_combos = [c for c in COMBOS if COMBO_INFO[c[0]]["layer"] == "_DVORAK"]
+    tags = "abcdefghi"
+    for t, (name, keys, act) in zip(tags, base_combos):
+        for i in combo_slots("_DVORAK", keys):
+            letters.setdefault(i, []).append(t)
+    keys = [describe(c) for c in LAYOUTS["_DVORAK"]]
+    lines = []
+    for r in range(3):
+        row = []
+        for half in "LR":
+            for c in range(6):
+                i = SLOTS.index((half, r, c))
+                lab = (keys[i].main or "·")[:5]
+                tag = "".join(letters.get(i, []))
+                row.append(f"{lab}{('·' + tag) if tag else ''}".center(8))
+            if half == "L":
+                row.append("   ")
+        lines.append("".join(row).rstrip())
+    lines.append("")
+    legend = []
+    for t, (name, keys, act) in zip(tags, base_combos):
+            labs, _ = combo_key_labels("_DVORAK", keys)
+            legend.append(f"  {t}: {' + '.join(labs):<8} → {COMBO_INFO[name]['what']}")
+    return lines + legend
+
+# ---------------------------------------------------------------- html
+
+def h_inline(s):
+    s = html.escape(s, quote=False)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"\*(.+?)\*", r"<i>\1</i>", s)
+    s = re.sub(r"\[\[(_\w+)\]\]", lambda m: f'<a href="#{ANCHOR[m.group(1)]}" data-sheet="layers">{LAYER_FULL[m.group(1)]}</a>', s)
+    return s
+
+def h_key(slot, k, led, mini=False, mark=None, dim_unmarked=False):
+    half, r, c = slot
+    x, y = position(half, r, c)
+    cls = ["key", k.kind]
+    style = f"--x:{x};--y:{y};"
+    if led:
+        cls.append("lit")
+        style += f"--led:{led_rgb(led)};"
+    if mini:
+        if mark:
+            cls.append("mark")
+        elif dim_unmarked:
+            cls.append("faded")
+        inner = f'<span class="m">{html.escape(k.main) if (mark or not dim_unmarked) else ""}</span>'
+        if mark:
+            inner += f'<span class="tag">{mark}</span>'
+        return f'<div class="{" ".join(cls)}" style="{style}">{inner}</div>'
+    parts = []
+    main = k.main
+    if k.kind == "trans":
+        main = k.main
+    if main:
+        parts.append(f'<span class="m{" long" if len(main) > 5 else ""}">{html.escape(main)}</span>')
+    for mk, t in k.sub:
+        parts.append(f'<span class="s"><i>{html.escape(mk)}</i>{html.escape(t)}</span>')
+    if k.hint:
+        parts.append(f'<span class="h">{html.escape(k.hint)}</span>')
+    if k.kind == "trans" or (k.kind == "none" and main):
+        parts.append('<span class="tv">▽</span>')
+    title = html.escape(k.desc, quote=True)
+    if led:
+        title += html.escape(f" · LED {led_name(led)[0]}", quote=True)
+    return f'<button type="button" class="{" ".join(cls)}" style="{style}" data-desc="{title}">{"".join(parts)}</button>'
+
+def h_board(layer, mini=False, marks=None, dim_unmarked=False, extra=""):
+    keys = layer_keys(layer)
+    halves = {"L": [], "R": []}
+    for slot, k, led in keys:
+        mark = (marks or {}).get(SLOTS.index(slot))
+        halves[slot[0]].append(h_key(slot, k, led, mini, mark, dim_unmarked))
+    cls = ("board mini" if mini else "board") + (" " + extra if extra else "")
+    return (f'<div class="{cls}"><div class="half">{"".join(halves["L"])}</div>'
+            f'<div class="half">{"".join(halves["R"])}</div></div>')
+
+def layer_accent(L):
+    if L not in LEDS:
+        return None
+    lit = [l for l in LEDS[L] if l != (0, 0, 0)]
+    return max(set(lit), key=lit.count)
+
+def h_leds(L):
+    if L not in LEDS:
+        return '<p class="ledline muted">LEDs: normal RGB effect — no per-key colours on this layer.</p>'
+    groups = {}
+    for slot, k, led in layer_keys(L):
+        if led:
+            groups.setdefault(led, []).append(k.main or "▽")
+    chips = []
+    for led, labels in groups.items():
+        chips.append(f'<span class="swatch"><i style="--led:{led_rgb(led)}"></i>{html.escape(led_name(led)[0])}'
+                     f'<small>{html.escape(" ".join(labels[:8]) + (" …" if len(labels) > 8 else ""))}</small></span>')
+    return f'<div class="ledline">{"".join(chips)}</div>'
+
+def build_html():
+    nav = []
+    sections = []
+    for n, L in enumerate(ORDER):
+        acc = layer_accent(L)
+        dot = f'<i style="--led:{led_rgb(acc)}"></i>' if acc else '<i class="rgb"></i>'
+        nav.append(f'<a href="#{ANCHOR[L]}" data-sheet="layers">{dot}{html.escape(LAYER_SHORT[L])}</a>')
+        info = LAYER_INFO[L]
+        style = f' style="--acc:{led_rgb(acc)}"' if acc else ""
+        notes = "".join(f"<li>{h_inline(x)}</li>" for x in info["notes"])
+        sections.append(f'''
+<section class="layer" id="{ANCHOR[L]}"{style}>
+  <header><span class="num">{n}</span><h2>{html.escape(LAYER_FULL[L])}</h2></header>
+  <p class="reach"><b>Get here:</b> {h_inline(info["reach"])}</p>
+  {h_board(L)}
+  <p class="detail" aria-live="polite">Tap or hover a key for its full behaviour.</p>
+  {h_leds(L)}
+  <ul class="notes">{notes}</ul>
+</section>''')
+
+    legend = "".join(f"<li><b>{h_inline(t)}</b> — {h_inline(x)}</li>" for t, x in GLOBAL_NOTES)
+
+    ov_cards = []
+    for n, L in enumerate(ORDER):
+        acc = layer_accent(L)
+        dot = f'<i style="--led:{led_rgb(acc)}"></i>' if acc else '<i class="rgb"></i>'
+        ov_cards.append(f'''
+<div class="combo ovcard">
+  <div class="ctop"><a class="ovname" href="#{ANCHOR[L]}" data-sheet="layers"><span class="ovnum">{n}</span>{html.escape(LAYER_FULL[L])}</a><span class="ovdot">{dot}</span></div>
+  {h_board(L, mini=True, extra="ov")}
+  <p class="cmeta">{html.escape(LAYER_HOW[L])}</p>
+</div>''')
+
+    combo_cards = []
+    for name, keys, act in COMBOS:
+        ci = COMBO_INFO[name]
+        marks = {i: str(j + 1) for j, i in enumerate(combo_slots(ci["layer"], keys))}
+        labs, where = combo_key_labels(ci["layer"], keys)
+        kb = " + ".join(f"<kbd>{html.escape(l)}</kbd>" for l in labs)
+        combo_cards.append(f'''
+<div class="combo">
+  <div class="ctop"><div class="ckeys">{kb}</div><div class="cwhat">→ {html.escape(ci["what"])}</div></div>
+  {h_board(ci["layer"], mini=True, marks=marks, dim_unmarked=False)}
+  <p class="cdesc">{h_inline(ci["desc"])}</p>
+  <p class="cmeta">Layer: <b>{LAYER_FULL[ci["layer"]]}</b> · {html.escape(where)}</p>
+</div>''')
+    rules = "".join(f"<li>{h_inline(x)}</li>" for x in COMBO_RULES)
+
+    tpl = (Path(__file__).parent / "cheatsheet_template.html").read_text()
+    return (tpl.replace("{{NAV}}", "".join(nav))
+               .replace("{{LEGEND}}", legend)
+               .replace("{{SECTIONS}}", "".join(sections))
+               .replace("{{COMBO_RULES}}", rules)
+               .replace("{{COMBOS}}", "".join(combo_cards))
+               .replace("{{OVERVIEW}}", "".join(ov_cards)))
+
+(KDIR / "CHEATSHEET.md").write_text(build_md())
+(KDIR / "cheatsheet.html").write_text(build_html())
+print("ok", len(LAYOUTS), "layers", len(DANCES), "dances", len(TAPHOLD), "tap-holds", len(COMBOS), "combos")

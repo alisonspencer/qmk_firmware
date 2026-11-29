@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris CE Cheat Sheet</title>
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --muted: #5d6470;
+    --border: #d9d6cf;
+    --keycap: #fbfaf8;
+    --accent: #2f6f5e;
+    --accent-soft: #e4f0ec;
+    --layer: #2b5fa8;
+    --warn: #b3261e;
+    --code-bg: #f1efea;
+    --tint: 30%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15171a;
+      --surface: #1d2024;
+      --text: #e6e6e3;
+      --muted: #a0a6ad;
+      --border: #363b42;
+      --keycap: #24282d;
+      --accent: #7cc4ae;
+      --accent-soft: #1f302b;
+      --layer: #8db7ff;
+      --warn: #ff8a80;
+      --code-bg: #25292e;
+      --tint: 34%;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15171a;
+    --surface: #1d2024;
+    --text: #e6e6e3;
+    --muted: #a0a6ad;
+    --border: #363b42;
+    --keycap: #24282d;
+    --accent: #7cc4ae;
+    --accent-soft: #1f302b;
+    --layer: #8db7ff;
+    --warn: #ff8a80;
+    --code-bg: #25292e;
+    --tint: 34%;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.01em; }
+  .sub { margin: 0; color: var(--muted); }
+  code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); }
+
+  /* sheet switcher + nav */
+  .bar {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(6px);
+    margin: 16px -16px 0; padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .tabs button {
+    font: inherit; font-weight: 600; padding: 6px 16px; border: 0; cursor: pointer;
+    background: var(--surface); color: var(--muted);
+  }
+  .tabs button[aria-selected="true"] { background: var(--accent); color: var(--surface); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chips a {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    color: var(--text); font-size: 13px; padding: 3px 9px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .chips i, .swatch i {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--led); flex: none;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent);
+  }
+  .chips i.rgb { background: conic-gradient(#f55, #fd5, #5d7, #5bf, #b6f, #f55); }
+  body:not([data-sheet="layers"]) .chips { display: none; }
+
+  section, .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px; margin-top: 18px;
+  }
+  .panel h2 { margin: 0 0 8px; font-size: 17px; }
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 14px; margin: 8px 0 14px; padding: 0; list-style: none; font-size: 14px; }
+  .legend b { display: inline-block; min-width: 52px; font-family: ui-monospace, Menlo, monospace; color: var(--accent); }
+  details summary { cursor: pointer; font-weight: 600; }
+  .gnotes { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+  .gnotes li { margin: 5px 0; }
+
+  .layer header { display: flex; align-items: center; gap: 10px; }
+  .layer h2 { margin: 0; font-size: 19px; }
+  .layer .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 7px; font-weight: 700; font-size: 13px;
+    background: color-mix(in srgb, var(--acc, var(--muted)) 30%, var(--surface));
+    border: 2px solid var(--acc, var(--border));
+  }
+  .reach { margin: 8px 0 4px; font-size: 14px; }
+  .notes { margin: 10px 0 0; padding-left: 20px; font-size: 14px; }
+  .notes li { margin: 4px 0; }
+
+  /* keyboard */
+  .board {
+    --u: min(64px, calc((100vw - 90px) / 15.2));
+    display: flex; justify-content: center; gap: calc(var(--u) * 0.9);
+    margin: 14px 0 4px;
+  }
+  .half { position: relative; width: calc(7.1 * var(--u)); height: calc(5.85 * var(--u)); flex: none; }
+  .key {
+    position: absolute;
+    left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+    width: calc(var(--u) * 0.94); height: calc(var(--u) * 0.94);
+    border: 1px solid var(--border); border-radius: calc(var(--u) * 0.14);
+    background: var(--keycap); color: var(--text);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0; padding: 2px; font: inherit; line-height: 1.12; cursor: pointer;
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent);
+    overflow: hidden; text-align: center;
+  }
+  .key:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .key.sel { outline: 2px solid var(--text); outline-offset: 1px; }
+  .key .m { font-weight: 700; font-size: max(11px, calc(var(--u) * 0.25)); white-space: nowrap; }
+  .key .m.long { font-size: max(9.5px, calc(var(--u) * 0.17)); }
+  .key .s, .key .h { font-size: max(8.5px, calc(var(--u) * 0.155)); white-space: nowrap; color: var(--muted); }
+  .key .s i { font-style: normal; color: var(--accent); margin-right: 1px; }
+  .key .h { font-style: italic; }
+  .key .tv { position: absolute; top: 1px; left: 3px; font-size: 8px; color: var(--muted); }
+  .key.lit {
+    background: color-mix(in srgb, var(--led) var(--tint), var(--keycap));
+    border-color: color-mix(in srgb, var(--led) 70%, var(--border));
+  }
+  .key.lit::after {
+    content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--led);
+  }
+  .key.lit .s, .key.lit .h { color: color-mix(in srgb, var(--text) 75%, transparent); }
+  .key.layer .m { color: var(--layer); }
+  .key.warn { border: 2px solid var(--warn); }
+  .key.warn .m { color: var(--warn); }
+  .key.none { background: transparent; border-style: dashed; box-shadow: none; cursor: default; }
+  .key.none .m { font-weight: 500; color: var(--muted); opacity: .55; }
+  .key.trans:not(.lit) { background: transparent; box-shadow: none; }
+  .key.trans .m, .key.trans .s { opacity: .5; font-weight: 500; }
+
+  .detail {
+    min-height: 2.6em; margin: 4px 0 0; padding: 8px 12px; border-radius: 8px;
+    background: var(--code-bg); font-size: 14px; color: var(--muted);
+  }
+  .detail.on { color: var(--text); }
+  .ledline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 13px; }
+  .swatch {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px;
+    border: 1px solid var(--border); border-radius: 999px;
+  }
+  .swatch small { color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  p.ledline { display: block; }
+
+  /* combos */
+  .combos { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; margin-top: 14px; }
+  .combo { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+  .ctop { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .ckeys kbd {
+    display: inline-block; min-width: 26px; text-align: center; padding: 2px 7px;
+    border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 6px;
+    background: var(--keycap); font-weight: 700;
+  }
+  .cwhat { font-weight: 700; color: var(--layer); }
+  .cdesc { margin: 6px 0 2px; font-size: 14px; }
+  .cmeta { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .board.mini { --u: min(21px, calc((100vw - 90px) / 15.2)); gap: calc(var(--u) * 0.7); margin: 10px 0 4px; }
+  .board.mini .key { cursor: default; box-shadow: none; padding: 0; border-radius: 4px; background: var(--keycap); }
+  .board.mini .key .m { font-size: max(7.5px, calc(var(--u) * 0.36)); font-weight: 500; color: var(--muted); }
+  .board.mini .key.none { opacity: .45; }
+  .board.mini .key.lit::after { display: none; }
+  .board.mini .key.lit { background: var(--keycap); border-color: var(--border); }
+  .board.mini .key.mark {
+    background: var(--accent); border-color: var(--accent); z-index: 1;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .board.mini .key.mark .m { color: var(--surface); font-weight: 800; font-size: max(9px, calc(var(--u) * 0.48)); }
+  .board.mini .key .tag { display: none; }
+  .ovgrid { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); }
+  .board.mini.ov { --u: min(25px, calc((100vw - 90px) / 15.2)); }
+  .board.mini.ov .key .m { color: var(--text); font-weight: 600; font-size: max(7.5px, calc(var(--u) * 0.34)); }
+  .board.mini.ov .key.layer .m { color: var(--layer); }
+  .board.mini.ov .key.trans .m { opacity: .4; font-weight: 500; }
+  .board.mini.ov .key.lit {
+    background: color-mix(in srgb, var(--led) var(--tint), var(--keycap));
+    border-color: color-mix(in srgb, var(--led) 70%, var(--border));
+  }
+  .ovname { font-weight: 700; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .ovname:hover { color: var(--accent); }
+  .ovnum {
+    display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+    border-radius: 5px; font-size: 11px; background: var(--code-bg);
+  }
+  .ovdot i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--led); }
+  .ovdot i.rgb { background: conic-gradient(#f55, #fd5, #5d7, #5bf, #b6f, #f55); }
+
+  [data-sheet-panel] { display: none; }
+  body[data-sheet="layers"] [data-sheet-panel="layers"],
+  body[data-sheet="combos"] [data-sheet-panel="combos"],
+  body[data-sheet="overview"] [data-sheet-panel="overview"] { display: block; }
+
+  @media (max-width: 820px) {
+    .board { flex-direction: column; align-items: center; gap: 6px; --u: min(60px, calc((100vw - 60px) / 7.4)); }
+    .board.mini { flex-direction: row; --u: min(21px, calc((100vw - 90px) / 15)); }
+    section, .panel { padding: 14px 12px; }
+  }
+  @media print {
+    .bar, .detail { display: none; }
+    [data-sheet-panel] { display: block !important; }
+    section, .panel { break-inside: avoid; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body data-sheet="layers">
+<main>
+  <h1>Iris CE · Programmer Dvorak HRM</h1>
+  <p class="sub">Cheat sheet generated from <code>keymap.c</code>. Hover or tap any key for its full behaviour.</p>
+
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="layers" aria-selected="true">Layers</button>
+      <button role="tab" data-tab="overview" aria-selected="false">Overview</button>
+      <button role="tab" data-tab="combos" aria-selected="false">Combos</button>
+    </div>
+    <nav class="chips">{{NAV}}</nav>
+  </div>
+
+  <div data-sheet-panel="layers">
+    <div class="panel">
+      <h2>How to read a key</h2>
+      <ul class="legend">
+        <li><b>A</b> tap (big)</li>
+        <li><b>▾</b> hold</li>
+        <li><b>²</b> double-tap</li>
+        <li><b>²▾</b> double-tap, then hold</li>
+        <li><b>→X</b> switch to layer X</li>
+        <li><b>▾X</b> layer X while held</li>
+        <li><b>▽</b> transparent: same as Base</li>
+        <li><b>🔒</b> Layer Lock</li>
+        <li><b>⌘⌥⌃⇧</b> Cmd Opt Ctrl Shift</li>
+        <li><b>●</b> LED colour of that key</li>
+      </ul>
+      <details open>
+        <summary>General notes</summary>
+        <ol class="gnotes">{{LEGEND}}</ol>
+      </details>
+    </div>
+    {{SECTIONS}}
+  </div>
+
+  <div data-sheet-panel="overview" id="overview">
+    <div class="panel">
+      <h2>Layers at a glance</h2>
+      <p class="muted" style="margin:0;font-size:14px">Tap labels only, tinted with LED colours. Blue labels are layer keys; faded ones are the same as Base. Click a layer name for the full map.</p>
+    </div>
+    <div class="combos ovgrid">{{OVERVIEW}}</div>
+  </div>
+
+  <div data-sheet-panel="combos" id="combos">
+    <div class="panel">
+      <h2>Combos</h2>
+      <ul class="gnotes">{{COMBO_RULES}}</ul>
+    </div>
+    <div class="combos">{{COMBOS}}</div>
+  </div>
+</main>
+<script>
+  const body = document.body;
+  function show(sheet) {
+    body.dataset.sheet = sheet;
+    document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === sheet));
+  }
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+    show(b.dataset.tab);
+    history.replaceState(null, '', b.dataset.tab === 'layers' ? '#' : '#' + b.dataset.tab);
+    window.scrollTo({ top: 0 });
+  }));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-sheet]');
+    if (a) show(a.dataset.sheet);
+  });
+  if (location.hash === '#combos' || location.hash === '#overview') show(location.hash.slice(1));
+
+  document.querySelectorAll('.layer').forEach(sec => {
+    const detail = sec.querySelector('.detail');
+    const keys = sec.querySelectorAll('.board .key');
+    const set = k => {
+      keys.forEach(x => x.classList.toggle('sel', x === k));
+      detail.textContent = k.dataset.desc;
+      detail.classList.add('on');
+    };
+    keys.forEach(k => {
+      k.addEventListener('click', () => set(k));
+      k.addEventListener('mouseenter', () => { detail.textContent = k.dataset.desc; detail.classList.add('on'); });
+      k.addEventListener('focus', () => set(k));
+    });
+  });
+</script>
+</body>
+</html>
