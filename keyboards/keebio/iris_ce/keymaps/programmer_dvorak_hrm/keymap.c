@@ -451,6 +451,12 @@ RGB hsv_to_rgb_with_value(HSV hsv) {
   return (RGB){ f * rgb.r, f * rgb.g, f * rgb.b };
 }
 
+void keyboard_post_init_user(void) {
+  // Without the _noeeprom call, a mode saved in EEPROM (e.g. solid red) wins.
+  rgb_matrix_enable_noeeprom();
+  rgb_matrix_mode_noeeprom(RGB_MATRIX_DEFAULT_MODE);
+}
+
 // Per-layer LED colors. Each layer is 68 {hue, sat, val} entries (0-255 each),
 // indexed in the Iris CE LED order from keebio/iris_ce/rev1/keyboard.json -- NOT
 // the order keys appear in LAYOUT(). {0,0,0} means off. val is scaled by the

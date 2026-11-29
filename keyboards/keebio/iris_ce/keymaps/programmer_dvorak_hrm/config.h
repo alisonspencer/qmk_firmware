@@ -66,10 +66,15 @@
 
 #define LAYER_LOCK_IDLE_TIMEOUT 60000  // Turn off after 60 seconds.
 
-#define RGB_MATRIX_STARTUP_SPD 60
+// Base-layer animation (layers without an ledmap row show this). It is also
+// forced in keyboard_post_init_user(), so a mode saved in EEPROM can't override it.
+// To change it, pick any RGB_MATRIX_<NAME>, and remove its
+// "#undef ENABLE_RGB_MATRIX_<NAME>" line below so it gets compiled in.
+#define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_GRADIENT_UP_DOWN
+#define RGB_MATRIX_DEFAULT_SPD 60
 
 #undef ENABLE_RGB_MATRIX_ALPHAS_MODS
-#undef ENABLE_RGB_MATRIX_GRADIENT_UP_DOWN
+// #undef ENABLE_RGB_MATRIX_GRADIENT_UP_DOWN
 #undef ENABLE_RGB_MATRIX_GRADIENT_LEFT_RIGHT
 #undef ENABLE_RGB_MATRIX_BREATHING
 #undef ENABLE_RGB_MATRIX_BAND_SAT
