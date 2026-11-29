@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris CE Flashing</title>
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --muted: #5d6470;
+    --border: #e3e1dc;
+    --accent: #2f6f5e;
+    --accent-soft: #e4f0ec;
+    --warn: #8a5a00;
+    --warn-soft: #fbf1dc;
+    --code-bg: #f1efea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15171a;
+      --surface: #1d2024;
+      --text: #e6e6e3;
+      --muted: #a0a6ad;
+      --border: #2e3238;
+      --accent: #7cc4ae;
+      --accent-soft: #1f302b;
+      --warn: #e7b660;
+      --warn-soft: #2e2617;
+      --code-bg: #25292e;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15171a;
+    --surface: #1d2024;
+    --text: #e6e6e3;
+    --muted: #a0a6ad;
+    --border: #2e3238;
+    --accent: #7cc4ae;
+    --accent-soft: #1f302b;
+    --warn: #e7b660;
+    --warn-soft: #2e2617;
+    --code-bg: #25292e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  :not(pre) > code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 18px;
+  }
+  h2 { margin: 0 0 10px; font-size: 17px; }
+  h2 .n {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; margin-right: 8px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700;
+    vertical-align: 2px;
+  }
+  p, ul, ol { margin: 8px 0; }
+  li { margin: 4px 0; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .fact { background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; }
+  .fact b { display: block; color: var(--accent); margin-bottom: 2px; }
+  .cmd { position: relative; margin: 10px 0; }
+  .cmd pre {
+    margin: 0; background: var(--code-bg); border-radius: 8px;
+    padding: 10px 76px 10px 12px; overflow-x: auto; white-space: pre;
+  }
+  .cmd button {
+    position: absolute; top: 6px; right: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    border-radius: 6px; padding: 3px 9px; font: inherit; font-size: 12px; cursor: pointer;
+  }
+  .cmd button:hover { color: var(--text); }
+  .warn {
+    background: var(--warn-soft); border-left: 3px solid var(--warn);
+    border-radius: 6px; padding: 8px 12px; margin: 10px 0;
+  }
+  .warn b { color: var(--warn); }
+  .muted { color: var(--muted); }
+  .checks label { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; cursor: pointer; }
+  .checks input { margin-top: 4px; accent-color: var(--accent); }
+  .checks input:checked + span { color: var(--muted); text-decoration: line-through; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  td:nth-child(2) { font-variant-numeric: tabular-nums; }
+  a { color: var(--accent); }
+  .links { margin-top: 10px; font-size: 14px; }
+  @media print {
+    body { background: #fff; }
+    section { break-inside: avoid; border-color: #ccc; }
+    .cmd button { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Iris CE: build &amp; flash</h1>
+    <p>Keymap <code>programmer_dvorak_hrm</code> on <code>keebio/iris_ce/rev1</code> (RP2040). Run commands from the <code>qmk_firmware</code> folder.</p>
+  </header>
+
+  <section>
+    <h2>Key facts</h2>
+    <div class="facts">
+      <div class="fact"><b>Same file, both halves</b>Each half reads pin <code>GP4</code> to know which side it is.</div>
+      <div class="fact"><b>Always flash both</b>The halves talk to each other; mismatched firmware breaks things like right-half layer colors.</div>
+      <div class="fact"><b>Flashing is a file copy</b>In bootloader mode a half appears as the <code>RPI-RP2</code> drive.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>One-time setup</h2>
+    <p>Set defaults so plain <code>qmk compile</code> / <code>qmk flash</code> work:</p>
+    <div class="cmd"><pre>qmk config user.keyboard=keebio/iris_ce/rev1 user.keymap=programmer_dvorak_hrm</pre><button type="button">Copy</button></div>
+    <p>On a fresh clone, fetch submodules (includes the Select Word module):</p>
+    <div class="cmd"><pre>qmk git-submodule</pre><button type="button">Copy</button></div>
+  </section>
+
+  <section>
+    <h2><span class="n">1</span>Build</h2>
+    <div class="cmd"><pre>qmk compile -kb keebio/iris_ce/rev1 -km programmer_dvorak_hrm</pre><button type="button">Copy</button></div>
+    <p class="muted">Output: <code>keebio_iris_ce_rev1_programmer_dvorak_hrm.uf2</code> in the repo root. For a from-scratch build, run <code>qmk clean</code> first.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Flash each half</h2>
+    <div class="warn"><b>Unplug USB first</b>, then disconnect the cable between the halves. Never plug or unplug that cable while USB is connected.</div>
+    <ol>
+      <li>Plug USB into <b>one</b> half.</li>
+      <li>Run:
+        <div class="cmd"><pre>qmk flash -kb keebio/iris_ce/rev1 -km programmer_dvorak_hrm</pre><button type="button">Copy</button></div>
+      </li>
+      <li>Enter the bootloader (any one):
+        <ul>
+          <li><b>Reset button:</b> hold the button on the back of the PCB about 1&nbsp;s, then let go.</li>
+          <li><b>Bootmagic:</b> hold the half's outer top key (top-left on left, top-right on right) while plugging in. <span class="muted">Also erases saved settings such as RGB brightness.</span></li>
+          <li><b><code>QK_BOOT</code>:</b> top-right key on the Media layer. Reach Media by tapping the bottom-left key 3 times, or double-tap-hold Space. Only reboots the half on USB.</li>
+        </ul>
+      </li>
+      <li><code>qmk flash</code> copies the file and the half reboots. A macOS "disk not ejected properly" warning is normal.</li>
+      <li>Move USB to the other half and repeat steps 2 to 4.</li>
+      <li>Unplug USB, reconnect the halves, plug USB back in.</li>
+    </ol>
+    <p><b>Fallback:</b> drag the <code>.uf2</code> onto the <code>RPI-RP2</code> drive in Finder. Same result.</p>
+  </section>
+
+  <section>
+    <h2>Fix: <code>PermissionError … /Volumes/RPI-RP2/INFO_UF2.TXT</code></h2>
+    <p>macOS is blocking the terminal app from reading removable drives.</p>
+    <ol>
+      <li><b>Finish this flash now:</b> drag the <code>.uf2</code> onto <code>RPI-RP2</code> in Finder.</li>
+      <li>Open <b>System Settings → Privacy &amp; Security → Files &amp; Folders</b>.</li>
+      <li>Find the app running <code>qmk</code> (CLion, Terminal, iTerm) and turn on <b>Removable Volumes</b>.</li>
+      <li>Not listed, or still failing? Add it under <b>Privacy &amp; Security → Full Disk Access</b>.</li>
+      <li>Quit and reopen that app, then run <code>qmk flash</code> again.</li>
+    </ol>
+  </section>
+
+  <section class="checks">
+    <h2>Smoke test after flashing</h2>
+    <label><input type="checkbox"><span><b>Select Word:</b> on the Shortcuts layer, <code>SELWORD</code> selects a word; repeated taps extend it. Also try <code>SELLINE</code>, <code>SELWBAK</code>, <code>SELLUP</code>.</span></label>
+    <label><input type="checkbox"><span><b>Combos:</b> typing "create", "program" and "grep" fast opens no layers. Pause, then press C+R together on purpose: Brackets opens.</span></label>
+    <label><input type="checkbox"><span><b>Home-row mods:</b> fast rolls ("ao", "test") type letters; a home-row key held on one hand plus a key on the other gives the shortcut.</span></label>
+    <label><input type="checkbox"><span><b>Space:</b> double-tap Space, then pause, types two spaces.</span></label>
+    <label><input type="checkbox"><span><b>Gaming layer:</b> holding Space repeats Space; the bottom-left key goes back to Dvorak.</span></label>
+    <label><input type="checkbox"><span><b><code>TT(_MEDIA)</code>:</b> 3 taps locks the Media layer.</span></label>
+  </section>
+
+  <section>
+    <h2>Tuning knobs (<code>config.h</code>)</h2>
+    <p class="muted">Rebuild and reflash both halves after changing any of these.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Setting</th><th>Now</th><th>Change it if…</th></tr></thead>
+        <tbody>
+          <tr><td><code>TAPPING_TERM</code></td><td>224</td><td>Holds feel slow (lower) or taps turn into holds (raise).</td></tr>
+          <tr><td><code>TAPPING_TERM_ENTER_SPACE</code></td><td>175</td><td>Enter/Space holds or double taps are hard to hit (raise).</td></tr>
+          <tr><td><code>FLOW_TAP_TERM</code></td><td>150</td><td>Mods misfire mid-word (raise) or are hard to use right after typing (lower).</td></tr>
+          <tr><td><code>COMBO_TERM</code></td><td>35</td><td>Deliberate combos fail (raise) or rolls still trigger them (lower).</td></tr>
+          <tr><td><code>COMBO_IDLE_MS</code></td><td>150</td><td>Combos right after typing get blocked (lower) or rolls trigger them (raise).</td></tr>
+          <tr><td><code>TAPPING_TOGGLE</code></td><td>3</td><td>You want a different number of taps to lock <code>TT()</code> layers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="links">Docs: <a href="https://docs.qmk.fm/tap_hold">Tap-hold</a> · <a href="https://docs.qmk.fm/features/combo">Combos</a> · <a href="https://getreuer.info/posts/keyboards/select-word">Select Word</a></p>
+  </section>
+
+  <section>
+    <h2>Updating the Select Word module</h2>
+    <p>It's a git submodule at <code>modules/getreuer</code>, pinned to one commit.</p>
+    <div class="cmd"><pre>git submodule update --remote modules/getreuer
+qmk compile
+git add modules/getreuer &amp;&amp; git commit -m "bump getreuer modules"</pre><button type="button">Copy</button></div>
+  </section>
+</main>
+<script>
+  document.querySelectorAll('.cmd button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.previousElementSibling.textContent;
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { btn.textContent = 'Select & copy'; });
+      } else {
+        btn.textContent = 'Select & copy';
+      }
+    });
+  });
+</script>
+</body>
+</html>
