@@ -24,15 +24,16 @@ Thumb row: left keys are outer → inner, right keys are inner → outer. The ex
 
 1. **Tap vs hold** — A hold is longer than **224 ms** (175 ms on the Space/Enter thumb keys, so those must be held or double-tapped a bit quicker).
 2. **Home row mods** — **Chordal Hold**: a home-row key only becomes a mod with a key on the *other* hand; same-hand rolls always type letters. **Flow Tap**: within **150 ms** of typing a letter, mod keys always tap. **Permissive Hold**: hold a mod, tap an other-hand key, and it counts as the mod even if quick.
-3. **Hold-for-Esc/Tab keys** — Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key.
-4. **Hyper / Meh** — Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts.
-5. **One-shot keys** — One-shot layers and mods affect only the next key. Tap **3×** to lock; they time out after **3 s**.
-6. **Media key** — The bottom-left Media key is momentary on hold; tap it **3×** to toggle Media on.
-7. **Layer Lock 🔒** — Press while a held layer is on to keep it on after you let go. Press again to unlock; it also unlocks after **60 s** idle.
-8. **Tap dances** — Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`).
-9. **Transparent keys ▽** — Fall through to the Base layer key in the same spot, so thumbs usually still work as on Base.
-10. **Shortcuts** — ⌘ shortcuts assume macOS.
-11. **LEDs** — Lit layers show per-key colours on both halves; Base, Shift, Qwerty and Gaming run the normal RGB effect. LEDs time out after **60 s** idle.
+3. **Sticky home row mods** — Hold a home-row mod on its own for longer than **224 ms** (but under **1.5 s**), let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H. Pressing another key while holding works as a normal mod and arms nothing. Times out after **3 s** like other one-shots.
+4. **Hold-for-Esc/Tab keys** — Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key.
+5. **Hyper / Meh** — Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts.
+6. **One-shot keys** — One-shot layers and mods affect only the next key. Tap **3×** to lock; they time out after **3 s**.
+7. **Media key** — The bottom-left Media key is momentary on hold; tap it **3×** to toggle Media on.
+8. **Layer Lock 🔒** — Press while a held layer is on to keep it on after you let go. Press again to unlock; it also unlocks after **60 s** idle.
+9. **Tap dances** — Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`).
+10. **Transparent keys ▽** — Fall through to the Base layer key in the same spot, so thumbs usually still work as on Base.
+11. **Shortcuts** — ⌘ shortcuts assume macOS.
+12. **LEDs** — Lit layers show per-key colours on both halves; Base, Shift, Qwerty and Gaming run the normal RGB effect. LEDs time out after **60 s** idle.
 
 ## Layer map
 

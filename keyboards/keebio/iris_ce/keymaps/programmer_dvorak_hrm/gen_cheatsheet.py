@@ -97,6 +97,7 @@ COMBO_TERM = define("COMBO_TERM")
 COMBO_IDLE = define("COMBO_IDLE_MS")
 OS_TOGGLE = define("ONESHOT_TAP_TOGGLE")
 OS_TIMEOUT = define("ONESHOT_TIMEOUT")
+HRM_STICKY_MAX = define("HRM_STICKY_MAX_MS")
 TT_TOGGLE = define("TAPPING_TOGGLE")
 LLCK_IDLE = define("LAYER_LOCK_IDLE_TIMEOUT")
 RGB_TIMEOUT = define("RGB_MATRIX_TIMEOUT")
@@ -482,6 +483,7 @@ LAYER_INFO = {
 GLOBAL_NOTES = [
     ("Tap vs hold", f"A hold is longer than **{TAPPING_TERM} ms** ({TERM_ES} ms on the Space/Enter thumb keys, so those must be held or double-tapped a bit quicker)."),
     ("Home row mods", f"**Chordal Hold**: a home-row key only becomes a mod with a key on the *other* hand; same-hand rolls always type letters. **Flow Tap**: within **{FLOW} ms** of typing a letter, mod keys always tap. **Permissive Hold**: hold a mod, tap an other-hand key, and it counts as the mod even if quick."),
+    ("Sticky home row mods", f"Hold a home-row mod on its own for longer than **{TAPPING_TERM} ms** (but under **{int(HRM_STICKY_MAX) / 1000:g} s**), let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H. Pressing another key while holding works as a normal mod and arms nothing. Times out after **{int(OS_TIMEOUT) // 1000} s** like other one-shots."),
     ("Hold-for-Esc/Tab keys", "Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key."),
     ("Hyper / Meh", "Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts."),
     ("One-shot keys", f"One-shot layers and mods affect only the next key. Tap **{OS_TOGGLE}×** to lock; they time out after **{int(OS_TIMEOUT) // 1000} s**."),

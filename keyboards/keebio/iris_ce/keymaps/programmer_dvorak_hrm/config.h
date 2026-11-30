@@ -57,6 +57,15 @@
 #undef ONESHOT_TIMEOUT
 #define ONESHOT_TIMEOUT 3000
 
+// Not a QMK option: used by the sticky home row mods in keymap.c (see
+// update_sticky_hrm()). A home row mod held alone for longer than the tapping
+// term but less than this many ms becomes a one-shot mod when released, e.g.
+// hold U, let go, tap H -> Cmd+H. Longer holds don't arm, so a Cmd+click with
+// the mouse doesn't leave a stray one-shot Cmd behind.
+// Watch for: raise this if slow deliberate holds aren't sticking; lower it if
+// you get stray mods after mod+click.
+#define HRM_STICKY_MAX_MS 1500
+
 #undef RGB_MATRIX_TIMEOUT
 #define RGB_MATRIX_TIMEOUT 60000
 

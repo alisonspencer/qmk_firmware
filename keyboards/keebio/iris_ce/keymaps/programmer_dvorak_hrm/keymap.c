@@ -845,7 +845,68 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
   }
 }
 
+// ---- Sticky home row mods (not a QMK feature; custom code) ----
+//
+// Hold a home row mod on its own past the tapping term, release it without
+// pressing anything else, and the mod becomes a one-shot mod for the next key.
+// Example: hold U (Cmd) for ~300 ms, let go, then tap H -> Cmd+H.
+//
+// How it works:
+//   1. When a mod-tap key settles as a HOLD (tap.count == 0 on press), remember
+//      it as the "candidate" and start a timer.
+//   2. If ANY other key is pressed while it's held, drop the candidate -- the
+//      mod was used normally (e.g. Cmd+C), so there's nothing to make sticky.
+//   3. When the candidate is released, and it's been held less than
+//      HRM_STICKY_MAX_MS, arm its mod(s) with add_oneshot_mods().
+//
+// Notes:
+//   - A quick tap (under TAPPING_TERM) still types the letter; only a settled
+//     hold can arm. QMK has already unregistered the held mod by the time we
+//     arm the one-shot, so the OS just sees a lone Cmd press/release (harmless).
+//   - Holds longer than HRM_STICKY_MAX_MS (config.h) don't arm. The keyboard
+//     can't see mouse clicks, so without this cap a Cmd+click would leave a
+//     stray one-shot Cmd waiting for the next key.
+//   - The armed mod times out after ONESHOT_TIMEOUT like other one-shots.
+//   - Only mod-taps whose tap key is a letter count (the Dvorak home row, incl.
+//     Hyper/Meh on I/D, and the QWERTY right-hand mods). Not covered: thumb
+//     mod-taps like LSFT_T(KC_SPACE), the QWERTY left-hand tap dances, and the
+//     TH_CAP_* layer-tap keys on the Shift layer.
+static uint16_t sticky_hrm_keycode = KC_NO; // candidate mod-tap, or KC_NO
+static uint16_t sticky_hrm_timer   = 0;     // when the candidate settled as a hold
+
+// True for mod-tap keys that tap a letter, i.e. the home row mods.
+static bool is_sticky_hrm(uint16_t keycode) {
+  return IS_QK_MOD_TAP(keycode) && QK_MOD_TAP_GET_TAP_KEYCODE(keycode) >= KC_A &&
+         QK_MOD_TAP_GET_TAP_KEYCODE(keycode) <= KC_Z;
+}
+
+// Called for every key event from process_record_user(), before anything that
+// might return early, so step 2 sees every other key press.
+static void update_sticky_hrm(uint16_t keycode, keyrecord_t *record) {
+  if (record->event.pressed) {
+    if (is_sticky_hrm(keycode) && record->tap.count == 0) {
+      // Step 1: a home row mod just settled as a hold.
+      sticky_hrm_keycode = keycode;
+      sticky_hrm_timer   = timer_read();
+    } else {
+      // Step 2: another key was pressed (or a home row mod was tapped).
+      sticky_hrm_keycode = KC_NO;
+    }
+  } else if (keycode == sticky_hrm_keycode) {
+    // Step 3: the candidate was released with nothing else pressed.
+    sticky_hrm_keycode = KC_NO;
+    if (record->tap.count == 0 && timer_elapsed(sticky_hrm_timer) < HRM_STICKY_MAX_MS) {
+      // Mod-tap keycodes store mods in 5 bits (bit 4 = right-hand mods), but
+      // add_oneshot_mods() wants the 8-bit HID mask (right mods in the top 4
+      // bits), so shift the right-hand ones up.
+      uint8_t mods = QK_MOD_TAP_GET_MODS(keycode);
+      add_oneshot_mods((mods & 0x10) ? (mods & 0x0F) << 4 : mods);
+    }
+  }
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+  update_sticky_hrm(keycode, record); // must run first: sees every key event
   const tap_hold_t *tap_hold = find_tap_hold(keycode);
   if (tap_hold) {
     send_tap_hold_action(record->tap.count > 0 ? tap_hold->tap : tap_hold->hold, record->event.pressed);
