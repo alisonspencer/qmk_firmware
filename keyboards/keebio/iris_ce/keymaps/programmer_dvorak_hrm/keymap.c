@@ -378,22 +378,24 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
 enum combos {
   COMBO_GUI_SLASH,      // Q+J          -> Gui+/
   COMBO_CAPS_WORD,      // K+M          -> Caps Word
-  COMBO_BRACKETS,       // C+R          -> one-shot brackets layer
+  COMBO_BRACKETS,       // R then C     -> one-shot brackets layer (order matters)
   COMBO_SYMBOLS,        // G+R          -> one-shot symbols layer
   COMBO_FUNCTION_KEYS,  // ;+P          -> one-shot F-keys layer
-  COMBO_ARROWS,         // G+C          -> toggle arrows layer on
-  COMBO_ARROWS_OFF,     // same keys on the arrows layer (Home+Up) -> toggle arrows layer off
+  COMBO_SYMBOLS_GC,     // G+C          -> one-shot symbols layer
+  COMBO_ARROWS,         // G+L          -> toggle arrows layer on
+  COMBO_ARROWS_OFF,     // same keys on the arrows layer (Home+Layer Lock) -> toggle arrows layer off
   COMBO_NUMPAD,         // W+Z          -> one-shot numpad layer
   COMBO_NUM_BRACKETS,   // numpad 8+9   -> one-shot brackets layer
 };
 
 const uint16_t PROGMEM gui_slash_combo[]     = { TH_Q_ESC, KC_J, COMBO_END };
 const uint16_t PROGMEM caps_word_combo[]     = { TH_K_TAB, TH_M_TAB, COMBO_END };
-const uint16_t PROGMEM brackets_combo[]      = { KC_C, KC_R, COMBO_END };
+const uint16_t PROGMEM brackets_combo[]      = { KC_R, KC_C, COMBO_END };
 const uint16_t PROGMEM symbols_combo[]       = { KC_G, KC_R, COMBO_END };
 const uint16_t PROGMEM function_keys_combo[] = { KC_SCLN, KC_P, COMBO_END };
-const uint16_t PROGMEM arrows_combo[]        = { KC_G, KC_C, COMBO_END };
-const uint16_t PROGMEM arrows_off_combo[]    = { KC_HOME, KC_UP, COMBO_END };
+const uint16_t PROGMEM symbols_gc_combo[]    = { KC_G, KC_C, COMBO_END };
+const uint16_t PROGMEM arrows_combo[]        = { KC_G, KC_L, COMBO_END };
+const uint16_t PROGMEM arrows_off_combo[]    = { KC_HOME, QK_LLCK, COMBO_END };
 const uint16_t PROGMEM numpad_combo[]        = { KC_W, KC_Z, COMBO_END };
 const uint16_t PROGMEM num_brackets_combo[]  = { TH_8_DOT, TH_9_RBRC, COMBO_END };
 
@@ -403,6 +405,7 @@ combo_t key_combos[] = {
     [COMBO_BRACKETS]      = COMBO(brackets_combo, OSL(_BRACKETS)),
     [COMBO_SYMBOLS]       = COMBO(symbols_combo, OSL(_SYMBOLS)),
     [COMBO_FUNCTION_KEYS] = COMBO(function_keys_combo, OSL(_FUNCTION_KEYS)),
+    [COMBO_SYMBOLS_GC]    = COMBO(symbols_gc_combo, OSL(_SYMBOLS)),
     [COMBO_ARROWS]        = COMBO(arrows_combo, TG(_ARROWS)),
     [COMBO_ARROWS_OFF]    = COMBO(arrows_off_combo, TG(_ARROWS)),
     [COMBO_NUMPAD]        = COMBO(numpad_combo, OSL(_NUMPAD)),
@@ -428,6 +431,17 @@ bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
     last_press_time = now;
   }
   return true;
+}
+
+// Ordered combos: these only fire when their keys are pressed in the order
+// they're listed in the combo's key array. All others fire in any order.
+bool get_combo_must_press_in_order(uint16_t combo_index, combo_t *combo) {
+  switch (combo_index) {
+    case COMBO_BRACKETS:
+      return true;
+    default:
+      return false;
+  }
 }
 
 // Combos only fire on the layer they were designed for, so fast key-mashing on

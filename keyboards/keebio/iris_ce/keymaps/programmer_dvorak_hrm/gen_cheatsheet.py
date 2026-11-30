@@ -438,11 +438,11 @@ LAYER_INFO = {
             "Combo: 8 + 9 (right) = one-shot Brackets.",
         ]),
     "_ARROWS": dict(
-        reach="Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the Num key (right hand, row 4, first key) (→Arrows) or use combo `G`+`C` to make it stick.",
+        reach="Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the Num key (right hand, row 4, first key) (→Arrows) or use combo `G`+`L` to make it stick.",
         notes=[
             "Arrows on both hands under ring/middle/index; Home/End above, PgUp/PgDn on the inner column.",
             "Inner row-3 key: tap → Shifted Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.",
-            "Turn a toggled Arrows layer off with combo Home+↑, or tap a **→Base** key.",
+            "Turn a toggled Arrows layer off with combo Home+🔒 (same keys as `G`+`L`), or tap a **→Base** key.",
             "Thumbs give modifier combos for word/line jumps: ⌥⇧, ⇧⌘, ⇧⌥ + Enter.",
         ]),
     "_SHIFTED_ARROWS": dict(
@@ -452,14 +452,14 @@ LAYER_INFO = {
             "Inner row-3 key: tap → Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.",
         ]),
     "_SYMBOLS": dict(
-        reach="One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`R`.",
+        reach="One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`C` or `G`+`R`.",
         notes=[
             "One-shot: it turns off after the next key. Tap the one-shot key 3× to lock it.",
             "Inner keys: `?` hold Tab, `/` hold Esc (double-tap `\\`), `\\` hold Esc, `#` hold Tab.",
             "Thumbs: Enter keys (hold ⇧Enter, double-tap ⌘Enter) and Space (hold Tab).",
         ]),
     "_BRACKETS": dict(
-        reach="One-shot: row 4 ring key on the left, or row 4 2nd-from-right. Combo `C`+`R`, or 8+9 on Numpad.",
+        reach="One-shot: row 4 ring key on the left, or row 4 2nd-from-right. Combo `R` then `C` (in that order), or 8+9 on Numpad.",
         notes=[
             "Pairs read left→right: `< >`, `( )`, `{ }`, `[ ]`.",
             "Hold `{ }` for `< >`; on the right, hold `( )` for `{ }`.",
@@ -498,11 +498,12 @@ GLOBAL_NOTES = [
 COMBO_INFO = {
     "COMBO_GUI_SLASH": dict(layer="_DVORAK", what="⌘/", desc="Cmd+/ (toggle comment in most editors)"),
     "COMBO_CAPS_WORD": dict(layer="_DVORAK", what="Caps Word", desc="Types CAPITALS until the next space or non-word key. Uses both hands."),
-    "COMBO_BRACKETS": dict(layer="_DVORAK", what="Brkt (one-shot)", desc="One-shot [[_BRACKETS]] layer"),
+    "COMBO_BRACKETS": dict(layer="_DVORAK", what="Brkt (one-shot)", desc="One-shot [[_BRACKETS]] layer. Order matters: press R first, then C."),
     "COMBO_SYMBOLS": dict(layer="_DVORAK", what="Sym (one-shot)", desc="One-shot [[_SYMBOLS]] layer (skips over C)"),
+    "COMBO_SYMBOLS_GC": dict(layer="_DVORAK", what="Sym (one-shot)", desc="One-shot [[_SYMBOLS]] layer"),
     "COMBO_FUNCTION_KEYS": dict(layer="_DVORAK", what="Fn (one-shot)", desc="One-shot [[_FUNCTION_KEYS]] layer"),
     "COMBO_ARROWS": dict(layer="_DVORAK", what="Arrows on", desc="Toggles [[_ARROWS]] on until you turn it off"),
-    "COMBO_ARROWS_OFF": dict(layer="_ARROWS", what="Arrows off", desc="Same physical keys as G+C; turns toggled [[_ARROWS]] back off. The left-hand Home+↑ pair works too."),
+    "COMBO_ARROWS_OFF": dict(layer="_ARROWS", what="Arrows off", desc="Same physical keys as G+L; turns toggled [[_ARROWS]] back off. The left-hand Home+🔒 pair works too."),
     "COMBO_NUMPAD": dict(layer="_DVORAK", what="Num (one-shot)", desc="One-shot [[_NUMPAD]] layer"),
     "COMBO_NUM_BRACKETS": dict(layer="_NUMPAD", what="Brkt (one-shot)", desc="One-shot [[_BRACKETS]] from the numpad. Uses the right-hand 8 and 9 (left 8 + right 9 also counts)."),
 }
@@ -514,10 +515,10 @@ LAYER_HOW = {
     "_GAMING_QWERTY": "Media → →Game",
     "_MEDIA": "Hold bottom-left (3× lock) · 2×▾ Space",
     "_NUMPAD": "Hold far-left row 3 / right Num key (row 4) · W+Z",
-    "_ARROWS": "Hold / (row 4) or far-right row 3 · G+C",
+    "_ARROWS": "Hold / (row 4) or far-right row 3 · G+L",
     "_SHIFTED_ARROWS": "2×▾ an Arrows key",
-    "_SYMBOLS": "One-shot Sym key · G+R",
-    "_BRACKETS": "One-shot Brkt key · C+R",
+    "_SYMBOLS": "One-shot Sym key · G+C / G+R",
+    "_BRACKETS": "One-shot Brkt key · R→C",
     "_FUNCTION_KEYS": "2×▾ a Num key · ;+P",
     "_SHORTCUTS": "2×▾ left middle thumb (Enter)",
 }
@@ -525,6 +526,7 @@ LAYER_HOW = {
 COMBO_RULES = [
     f"Press the keys together: all within **{COMBO_TERM} ms** of the first one.",
     f"Base-layer combos only fire after a short pause (**{COMBO_IDLE} ms**) since your last key, so rolls like *cr* in “create” stay letters. Pause a beat, then chord.",
+    "Combos fire in any order unless the description says otherwise.",
     "Each combo only works on its own layer (Base unless listed), never on Qwerty or Gaming.",
 ]
 

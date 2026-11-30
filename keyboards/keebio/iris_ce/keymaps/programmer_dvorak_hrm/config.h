@@ -41,6 +41,10 @@
 // keys, so the whole chord really has to land within COMBO_TERM.
 // https://docs.qmk.fm/features/combo#combo-strict-timer
 #define COMBO_STRICT_TIMER
+// Lets get_combo_must_press_in_order() in keymap.c pick combos that only fire
+// when their keys are pressed in the order listed (e.g. R then C).
+// https://docs.qmk.fm/features/combo#per-combo-timing-holding-tapping-and-key-press-order
+#define COMBO_MUST_PRESS_IN_ORDER_PER_COMBO
 // Not a QMK option: used by the typing-streak guard in keymap.c. Dvorak-layer
 // combos only fire after a pause of at least this many ms since the last key.
 // Watch for: a combo started right after typing (e.g. Caps Word straight after
