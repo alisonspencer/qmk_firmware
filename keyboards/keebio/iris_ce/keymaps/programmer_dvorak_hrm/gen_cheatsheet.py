@@ -451,7 +451,7 @@ LAYER_INFO = {
             "Inner row-3 key: tap → Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.",
         ]),
     "_SYMBOLS": dict(
-        reach="One-shot: row 4 index key on the left, or the far-right key of row 4. Combo `G`+`R`.",
+        reach="One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`R`.",
         notes=[
             "One-shot: it turns off after the next key. Tap the one-shot key 3× to lock it.",
             "Inner keys: `?` hold Tab, `/` hold Esc (double-tap `\\`), `\\` hold Esc, `#` hold Tab.",

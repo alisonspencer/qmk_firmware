@@ -175,7 +175,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├───────────────┼───────────────┼───────────────┼─────────────┼──────────────┼─────────────────┤                              ├──────────────┼─────────────┼─────────────┼─────────────┼───────────────┼──────────────┤
      TD_NUM_FN,      KC_SCLN,        TH_Q_ESC,       KC_J,         TH_K_TAB,      TH_X_ESC,                                        TH_B_ESC,      TH_M_TAB,     KC_W,         TH_V_ESC,     KC_Z,           TD_ARROWS,
   //├───────────────┼───────────────┼───────────────┼─────────────┼──────────────┼─────────────────┼─────────────┤       ├────────┼──────────────┼─────────────┼─────────────┼─────────────┼───────────────┼──────────────┤
-     TT(_MEDIA),     TD_SLSH_ARROWS, OSL(_BRACKETS), LGUI(KC_H),   OSL(_SYMBOLS), TD_CLIPBOARD,     TD_SAVE_UNDO,         XXXXXXX, TD_NUM_ARROWS, XXXXXXX,      KC_ESCAPE,    XXXXXXX,      OSL(_BRACKETS), OSL(_SYMBOLS),
+     TT(_MEDIA),     TD_SLSH_ARROWS, OSL(_BRACKETS), LGUI(KC_H),   TD_SAVE_UNDO,  TD_CLIPBOARD,     OSL(_SYMBOLS),        XXXXXXX, TD_NUM_ARROWS, XXXXXXX,      KC_ESCAPE,    XXXXXXX,      OSL(_BRACKETS), OSL(_SYMBOLS),
   //└───────────────┴───────────────┴───────────────┴─────────────┴──────────────┴─────────────────┴─────────────┘       └────────┴──────────────┴─────────────┴─────────────┴─────────────┴───────────────┴──────────────┘
   //                                                ┌─────────────┬──────────────┬─────────────────┐                              ┌──────────────┬─────────────┬─────────────┐
                                                      TH_ESC_TAB,   TD_ENT_SHORTCUTS, TD_SPC_SHIFT,                                TD_ENT_SHIFT, OSL(_SHIFT),   XXXXXXX
