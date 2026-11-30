@@ -1,0 +1,21 @@
+# Pre-commit hooks for this keymap only. Lives here (not the repo root) so it
+# never touches the rest of the QMK tree. Install from the qmk_firmware root:
+#   pre-commit install -c keyboards/keebio/iris_ce/keymaps/programmer_dvorak_hrm/.pre-commit-config.yaml
+# Run by hand:
+#   pre-commit run -c keyboards/keebio/iris_ce/keymaps/programmer_dvorak_hrm/.pre-commit-config.yaml --all-files
+repos:
+  - repo: local
+    hooks:
+      - id: cheatsheet
+        name: regenerate cheatsheet
+        entry: python3 keyboards/keebio/iris_ce/keymaps/programmer_dvorak_hrm/gen_cheatsheet.py
+        language: system
+        files: ^keyboards/keebio/iris_ce/keymaps/programmer_dvorak_hrm/(keymap\.c|config\.h|gen_cheatsheet\.py|cheatsheet_template\.html)$
+        pass_filenames: false
+
+      - id: qmk-compile
+        name: qmk compile iris_ce programmer_dvorak_hrm
+        entry: qmk compile -kb keebio/iris_ce/rev1 -km programmer_dvorak_hrm
+        language: system
+        files: ^keyboards/keebio/iris_ce/keymaps/programmer_dvorak_hrm/
+        pass_filenames: false

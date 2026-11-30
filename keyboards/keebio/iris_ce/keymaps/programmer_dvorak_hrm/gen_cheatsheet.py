@@ -382,17 +382,17 @@ LAYER_INFO = {
         reach="Default layer. Most other layers have a **→Base** key (often bottom-left) to come back.",
         notes=[
             "Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. They only act as mods together with a key on the **other** hand.",
-            "Space (left thumb): hold = [[_SHIFT]] layer, double-tap & hold = [[_MEDIA]].",
-            "Enter (left inner thumb): hold = ⇧Enter, double-tap = →Media, double-tap & hold = [[_SHORTCUTS]].",
-            "Right inner thumb: hold = [[_NUMPAD]], double-tap = →Arrows, double-tap & hold = [[_FUNCTION_KEYS]].",
-            "Right middle thumb: hold = [[_SHIFT]] layer, double-tap = ⌘Enter.",
+            "Space (left inner thumb): hold = [[_SHIFT]] layer, double-tap & hold = [[_MEDIA]].",
+            "Enter (left middle thumb): hold = ⇧Enter, double-tap = →Media, double-tap & hold = [[_SHORTCUTS]].",
+            "Num key (right hand, row 4, first key): hold = [[_NUMPAD]], double-tap = →Arrows, double-tap & hold = [[_FUNCTION_KEYS]].",
+            "Right inner thumb (Enter): hold = [[_SHIFT]] layer, double-tap = ⌘Enter.",
             "Bottom-left pair: `/` key hold = [[_ARROWS]] (double-tap & hold = [[_SHIFTED_ARROWS]]); far-left of row 3 is the Numpad/Fn hold key.",
             "Clipboard key: tap Copy, hold Cut, double-tap Paste, double-tap & hold Undo.",
             "Save key: tap Save, hold ⌘H, double-tap Undo, double-tap & hold Redo.",
             "This is the only layer where most combos work — see the Combos sheet.",
         ]),
     "_SHIFT": dict(
-        reach="Hold Space (left thumb) or the right middle thumb, or tap the one-shot **Shift** key on the right of row 4.",
+        reach="Hold Space (left inner thumb) or Enter (right inner thumb), or tap the one-shot **Shift** key on the right middle thumb.",
         notes=[
             "Letters come out capitalised; home row still holds mods (tap = capital, hold = mod).",
             "Top row gives `\" < >` and `\\`; `;` becomes `:`.",
@@ -416,7 +416,7 @@ LAYER_INFO = {
         reach="Media layer → left column, 3rd key (**→Game**).",
         notes=[
             "No home row mods, no combos — every key is instant.",
-            "Left inner thumb: tap Enter, double-tap & hold = [[_NUMPAD]].",
+            "Left middle thumb: tap Enter, double-tap & hold = [[_NUMPAD]].",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
     "_MEDIA": dict(
@@ -427,7 +427,7 @@ LAYER_INFO = {
             "LED+/LED− change backlight brightness.",
         ]),
     "_NUMPAD": dict(
-        reach="Hold the far-left key of row 3 or the right inner thumb. Combo `W`+`Z` = one-shot. Press 🔒 to keep it on.",
+        reach="Hold the far-left key of row 3 or the Num key (right hand, row 4, first key). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on.",
         notes=[
             "Same digits on both hands: 7 8 9 / 4 5 6 / 1 2 3 / 0.",
             "Hold a digit for its operator: hold 4 5 6 for `/ - *` (left) or `* - /` (right), hold 8 / 0 / 1 for `.`, 2 for `+`.",
@@ -437,7 +437,7 @@ LAYER_INFO = {
             "Combo: 8 + 9 (right) = one-shot Brackets.",
         ]),
     "_ARROWS": dict(
-        reach="Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the right inner thumb (→Arrows) or use combo `G`+`C` to make it stick.",
+        reach="Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the Num key (right hand, row 4, first key) (→Arrows) or use combo `G`+`C` to make it stick.",
         notes=[
             "Arrows on both hands under ring/middle/index; Home/End above, PgUp/PgDn on the inner column.",
             "Inner row-3 key: tap → Shifted Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.",
@@ -465,14 +465,14 @@ LAYER_INFO = {
             "Inner keys: `+`, `-`, `#` (hold Esc).",
         ]),
     "_FUNCTION_KEYS": dict(
-        reach="Double-tap & hold the far-left row-3 key or the right inner thumb. One-shot from Shift (far left, row 3). Combo `;`+`P`.",
+        reach="Double-tap & hold the far-left row-3 key or the Num key (right hand, row 4, first key). One-shot from Shift (far left, row 3). Combo `;`+`P`.",
         notes=[
             "Left: F1–F12 (home row holds mods); right: F13–F24.",
             "F6 key: hold ⌘, double-tap & hold ⌘F6. F12 (inner): hold Esc.",
             "Left thumbs: ⌥, and a key that is ⇧ on hold / ⌃ on double-tap & hold.",
         ]),
     "_SHORTCUTS": dict(
-        reach="Double-tap & hold the left inner thumb (Enter).",
+        reach="Double-tap & hold the left middle thumb (Enter).",
         notes=[
             "macOS shortcuts. New tab key: hold to reopen a closed tab. Undo key: hold to redo.",
             "**Sel** keys come from the Select Word module: press again to extend the selection.",
@@ -506,18 +506,18 @@ COMBO_INFO = {
 }
 LAYER_HOW = {
     "_DVORAK": "Default layer",
-    "_SHIFT": "Hold Space or right middle thumb",
+    "_SHIFT": "Hold Space or right inner thumb",
     "_LEFT_HAND": "Tap top-left key",
     "_QWERTY": "Media → →Qwerty",
     "_GAMING_QWERTY": "Media → →Game",
     "_MEDIA": "Hold bottom-left (3× lock) · 2×▾ Space",
-    "_NUMPAD": "Hold far-left row 3 / right inner thumb · W+Z",
+    "_NUMPAD": "Hold far-left row 3 / right Num key (row 4) · W+Z",
     "_ARROWS": "Hold / (row 4) or far-right row 3 · G+C",
     "_SHIFTED_ARROWS": "2×▾ an Arrows key",
     "_SYMBOLS": "One-shot Sym key · G+R",
     "_BRACKETS": "One-shot Brkt key · C+R",
     "_FUNCTION_KEYS": "2×▾ a Num key · ;+P",
-    "_SHORTCUTS": "2×▾ left inner thumb (Enter)",
+    "_SHORTCUTS": "2×▾ left middle thumb (Enter)",
 }
 
 COMBO_RULES = [
