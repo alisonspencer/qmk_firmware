@@ -383,7 +383,7 @@ LAYER_INFO = {
         reach="Default layer. Most other layers have a **→Base** key (often bottom-left) to come back.",
         notes=[
             "Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. They only act as mods together with a key on the **other** hand.",
-            "Space (left inner thumb): hold = [[_SHIFT]] layer, double-tap & hold = [[_MEDIA]].",
+            "Space (left inner thumb): hold = [[_SHIFT]] layer, double-tap & hold = [[_SHORTCUTS]].",
             "Enter (left middle thumb): double-tap = →Media, double-tap & hold = [[_SHORTCUTS]].",
             "Num key (right hand, row 4, first key): hold = [[_NUMPAD]], double-tap = →Arrows, double-tap & hold = [[_FUNCTION_KEYS]].",
             "Right inner thumb (Enter): hold = [[_SHIFT]] layer.",
@@ -421,7 +421,7 @@ LAYER_INFO = {
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
     "_MEDIA": dict(
-        reach="Hold the bottom-left key on Base (tap it 3× to lock), double-tap & hold Space, double-tap the left inner Enter, or hold the **→Base** key on most layers.",
+        reach="Hold the bottom-left key on Base (tap it 3× to lock), double-tap the left inner Enter, or hold the **→Base** key on most layers.",
         notes=[
             "Left column switches layouts: Left Hand, Qwerty, Gaming.",
             "**BOOT** (top-right) puts the board in flashing mode — it will stop typing until reflashed or unplugged.",
@@ -473,7 +473,7 @@ LAYER_INFO = {
             "Left thumbs: ⌥, and a key that is ⇧ on hold / ⌃ on double-tap & hold.",
         ]),
     "_SHORTCUTS": dict(
-        reach="Double-tap & hold the left middle thumb (Enter).",
+        reach="Double-tap & hold the left middle thumb (Enter) or Space.",
         notes=[
             "macOS shortcuts. New tab key: hold to reopen a closed tab. Undo key: hold to redo.",
             "**Sel** keys come from the Select Word module: press again to extend the selection.",
@@ -513,14 +513,14 @@ LAYER_HOW = {
     "_LEFT_HAND": "Tap top-left key",
     "_QWERTY": "Media → →Qwerty",
     "_GAMING_QWERTY": "Media → →Game",
-    "_MEDIA": "Hold bottom-left (3× lock) · 2×▾ Space",
+    "_MEDIA": "Hold bottom-left (3× lock)",
     "_NUMPAD": "Hold far-left row 3 / right Num key (row 4) · W+Z",
     "_ARROWS": "Hold / (row 4) or far-right row 3 · G+L",
     "_SHIFTED_ARROWS": "2×▾ an Arrows key",
     "_SYMBOLS": "One-shot Sym key · G+C / G+R",
     "_BRACKETS": "One-shot Brkt key · R→C",
     "_FUNCTION_KEYS": "2×▾ a Num key · ;+P",
-    "_SHORTCUTS": "2×▾ left middle thumb (Enter)",
+    "_SHORTCUTS": "2×▾ left middle thumb (Enter) · 2×▾ Space",
 }
 
 COMBO_RULES = [

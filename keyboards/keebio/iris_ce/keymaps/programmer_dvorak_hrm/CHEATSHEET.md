@@ -44,14 +44,14 @@ Thumb row: left keys are outer → inner, right keys are inner → outer. The ex
 | [Left Hand](#left-hand) | 🟦 teal | Tap the top-left key on Base (or Media). |
 | [QWERTY](#qwerty) | RGB effect | Media layer → left column, 2nd key (**→Qwerty**). |
 | [Gaming QWERTY](#gaming-qwerty) | RGB effect | Media layer → left column, 3rd key (**→Game**). |
-| [Media](#media) | 🟦 blue | Hold the bottom-left key on Base (tap it 3× to lock), double-tap & hold Space, double-tap the left inner Enter, or hold the **→Base** key on most layers. |
+| [Media](#media) | 🟦 blue | Hold the bottom-left key on Base (tap it 3× to lock), double-tap the left inner Enter, or hold the **→Base** key on most layers. |
 | [Numpad](#numpad) | 🟪 purple | Hold the far-left key of row 3 or the Num key (right hand, row 4, first key). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on. |
 | [Arrows](#arrows) | 🟩 pale lime | Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the Num key (right hand, row 4, first key) (→Arrows) or use combo `G`+`L` to make it stick. |
 | [Shifted Arrows](#shifted-arrows) | 🟩 pale lime | Double-tap & hold an Arrows key, hold the ⇧Arrows key on Shift, or tap the inner row-3 key on Arrows. |
 | [Symbols](#symbols) | 🟦 teal | One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`C` or `G`+`R`. |
 | [Brackets](#brackets) | 🟦 teal | One-shot: row 4 ring key on the left, or row 4 2nd-from-right. Combo `R` then `C` (in that order), or 8+9 on Numpad. |
 | [Function Keys](#function-keys) | 🟦 teal | Double-tap & hold the far-left row-3 key or the Num key (right hand, row 4, first key). One-shot from Shift (far left, row 3). Combo `;`+`P`. |
-| [Shortcuts](#shortcuts) | 🟥 pink | Double-tap & hold the left middle thumb (Enter). |
+| [Shortcuts](#shortcuts) | 🟥 pink | Double-tap & hold the left middle thumb (Enter) or Space. |
 
 ---
 
@@ -109,7 +109,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
                           ▽   Enter Space     ▽     ▽   Enter
 ```
 
-**5. [Media](#media)** — Hold bottom-left (3× lock) · 2×▾ Space
+**5. [Media](#media)** — Hold bottom-left (3× lock)
 
 ```
 →Left   ·    Vol−  Mute  Vol+  LED+                 ·     ·     ·     ·     ·    BOOT
@@ -179,7 +179,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
                           ⌥     ▽     ▾⇧      ▽     ▽     ·
 ```
 
-**12. [Shortcuts](#shortcuts)** — 2×▾ left middle thumb (Enter)
+**12. [Shortcuts](#shortcuts)** — 2×▾ left middle thumb (Enter) · 2×▾ Space
 
 ```
   ·     ·     ⌘T    ⌘P    ⌘R    ⌘H                  ·     ·     ·     ·     ·     ·
@@ -205,14 +205,14 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
 | **⌫** | **A**<br>▾⇧ | **O**<br>▾⌃ | **E**<br>▾⌥ | **U**<br>▾⌘ | **I**<br>▾Hyper |  |  |  | **D**<br>▾Meh | **H**<br>▾⌘ | **T**<br>▾⌥ | **N**<br>▾⌃ | **S**<br>▾⇧ | **-**<br>▾\_ |
 | **▾Num**<br>²▾Fn | **;** | **Q**<br>▾Esc | **J** | **K**<br>▾Tab | **X** |  |  |  | **B** | **M**<br>▾Tab | **W** | **V**<br>▾Esc | **Z** | **▾Arrows**<br>²▾⇧Arrows |
 | **Media**<br><sub>3× lock</sub> | **/**<br>▾Arrows<br>²▾⇧Arrows | **Brkt**<br><sub>one-shot</sub> | **⌘C**<br>▾⌘X<br>²⌘V<br>²▾⌘Z | · | **⌘S**<br>▾⌘H<br>²⌘Z<br>²▾⇧⌘Z | **Enter**<br>▾Enter<br>²→Media<br>²▾Shortcut |  | · | **▾Num**<br>²→Arrows<br>²▾Fn | · | · | · | **Brkt**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> |
-|  |  |  |  | **Fn**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> | **Space**<br>▾Shift<br>²▾Media |  | **Enter**<br>▾Shift<br>²▾Space | **Shift**<br><sub>one-shot</sub> | · |  |  |  |  |
+|  |  |  |  | **Fn**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> | **Space**<br>▾Shift<br>²▾Shortcut |  | **Enter**<br>▾Shift<br>²▾Space | **Shift**<br><sub>one-shot</sub> | · |  |  |  |  |
 
 _LEDs: normal RGB effect (no per-key colours)._
 
 **Notes**
 
 - Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. They only act as mods together with a key on the **other** hand.
-- Space (left inner thumb): hold = [Shift](#shift) layer, double-tap & hold = [Media](#media).
+- Space (left inner thumb): hold = [Shift](#shift) layer, double-tap & hold = [Shortcuts](#shortcuts).
 - Enter (left middle thumb): double-tap = →Media, double-tap & hold = [Shortcuts](#shortcuts).
 - Num key (right hand, row 4, first key): hold = [Numpad](#numpad), double-tap = →Arrows, double-tap & hold = [Function Keys](#function-keys).
 - Right inner thumb (Enter): hold = [Shift](#shift) layer.
@@ -336,7 +336,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 5. Media
 
-**Get here:** Hold the bottom-left key on Base (tap it 3× to lock), double-tap & hold Space, double-tap the left inner Enter, or hold the **→Base** key on most layers.
+**Get here:** Hold the bottom-left key on Base (tap it 3× to lock), double-tap the left inner Enter, or hold the **→Base** key on most layers.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -563,7 +563,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 12. Shortcuts
 
-**Get here:** Double-tap & hold the left middle thumb (Enter).
+**Get here:** Double-tap & hold the left middle thumb (Enter) or Space.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
