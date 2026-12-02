@@ -66,7 +66,7 @@ Tap labels only (▾ = hold-only key, ▽ = same as Base, · = nothing). Full de
   ⌫     A     O     E     U     I                   D     H     T     N     S     -
  ▾Num   ;     Q     J     K     X                   B     M     W     V     Z   ▾Arro
 Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     ·    Brkt  Sym
-                          ·    Sym  Space   Enter Shift   ·
+                          Fn   Sym  Space   Enter Shift   ·
 ```
 
 **1. [Shift](#shift)** — Hold Space or right inner thumb
@@ -76,7 +76,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
  Del    A     O     E     U     I                   D     H     T     N     S     ▽
   Fn    :     Q     J     K     X                   B     M     W     V     Z     ▽
 →Base ▾⇧Arr   ▽     ▽     ·     ▽     ▽       ·     ▽     ·     ·     ·     ▽     ▽
-                          ·     ▽     ▽       ▽     ▽     ·
+                          ▽     ▽     ▽       ▽     ▽     ·
 ```
 
 **2. [Left Hand](#left-hand)** — Tap top-left key
@@ -86,7 +86,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
   ⌫     A     O     E     U     I                  Sel    ←     ↓     →     ⌥⇧    ⌫
   ▽     ;     Q     J     K     X                   ·     ⌘     ⌥     ⌃     ⇧     ·
 →Base   ▽     ▽     ▽     ·     ▽     ▽       ·     ·     ·     ·     ·     ·     ·
-                          ·     ▽   Space     ▽     ⌘     ·
+                          ▽     ▽   Space     ▽     ⌘     ·
 ```
 
 **3. [QWERTY](#qwerty)** — Media → →Qwerty
@@ -96,7 +96,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
   ⌫     A     S     D     F     G                   H     J     K     L     ;     '
   ⇧     Z     X     C     V     B                   N     M     ,     .     /     ⇧
 →Base ▾Arro   ▽     ▽     ·     ▽     ▽       ·     ▽     ·     ·     ·     ▽     ▽
-                          ·   Enter Space   Enter   ▽     ·
+                          ▽   Enter Space   Enter   ▽     ·
 ```
 
 **4. [Gaming QWERTY](#gaming-qwerty)** — Media → →Game
@@ -106,7 +106,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
   ⌫     A     S     D     F     G                   H     J     K     L     ;     '
   ⇧     Z     X     C     V     B                   N     M     ,     .     /     ▽
 →Base   ▽     ▽     ⌥     ⌘     ▽     ▽       ·     ▽     ⇧     ·     ·     ▽     ▽
-                          ·   Enter Space     ▽     ▽   Enter
+                          ▽   Enter Space     ▽     ▽   Enter
 ```
 
 **5. [Media](#media)** — Hold bottom-left (3× lock) · 2×▾ Space
@@ -116,7 +116,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
 →Qwer   ·     ⏮     ⏯     ⏭     ·                   ·     ·     ·     ·     ·     ·
 →Game   ·     ⌘-    ·    ⇧⌘=   LED−                 ·     ·     ·     ·     ·     ·
   ▽   →Base   ·     ·     ·     ·     ·       ·     ·     ·     ·     ·     ·     ·
-                          ·     ·     ▽       ·     ·     ·
+                          ▽     ·     ▽       ·     ·     ·
 ```
 
 **6. [Numpad](#numpad)** — Hold far-left row 3 / right Num key (row 4) · W+Z
@@ -126,7 +126,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
   ·     0     4     5     6    Sym                 Sym    4     5     6     0     ⌫
   ▽     ,     1     2     3     #                   #     1     2     3     ,     ·
 →Base   ·    Brkt   ,     0     ▽     ▽       ·     ▽     0     ,    Brkt   ·     ·
-                          ·     ▽     ▽       ▽     ▽     ·
+                          ▽     ▽     ▽       ▽     ▽     ·
 ```
 
 **7. [Arrows](#arrows)** — Hold / (row 4) or far-right row 3 · G+L
@@ -136,7 +136,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
   ⌫     ⌘     ←     ↓     →    PgDn                PgDn   ←     ↓     →     ⌥     ⌥⇧
   ⌥     ▽     ⌃    Sel    ⇧⌘  →⇧Arr               →⇧Arr   ·    Sel    ·     ⇧     ▽
 →Base   ▽     ·     ▽     ·   →Base   ▽       ·   →Base   ·     ·     ·     ·     ▽
-                          ·     ⌥⇧  Space   Enter   ⇧⌘    ·
+                          ▽     ⌥⇧  Space   Enter   ⇧⌘    ·
 ```
 
 **8. [Shifted Arrows](#shifted-arrows)** — 2×▾ an Arrows key
@@ -146,7 +146,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
   ⌫     ⌘     ⇧←    ⇧↓    ⇧→   PgDn                PgDn   ⇧←    ⇧↓    ⇧→    ⌘     ⌫
   ⌥     ·     ·    Sel    ·   →Arro               →Arro   ·    Sel    ·     ⌥     ▽
 →Base   ▽     ·     ·     ·   →Base   ▽       ·   →Base   ·     ·     ·     ·     ▽
-                          ·     ▽   Space     ▽     ·     ·
+                          ▽     ▽   Space     ▽     ·     ·
 ```
 
 **9. [Symbols](#symbols)** — One-shot Sym key · G+C / G+R
@@ -156,7 +156,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
   |     &     @     !     =     $                   $     ?     !     =     ~     ▽
   _     +     -     `     ?     /                   \     #     `     @     /     ?
 →Base   ·     ·     ·     ·     ·     ▽       ·     `     ·     +     -     ·     ·
-                          ·   Enter   ▽     Enter Space   ·
+                          ▽   Enter   ▽     Enter Space   ·
 ```
 
 **10. [Brackets](#brackets)** — One-shot Brkt key · R→C
@@ -166,7 +166,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
   ⌫     <     >     (     )     -                   -     (     )     <     >     ⌫
   ·     {     }     [     ]     #                   #     [     ]     {     }     ·
 →Base   ·     ·     ·     ·     ·     ·       ·   →Base   ·     >     ·     ·     ·
-                          ·     ▽   Space     ▽     ▽     ·
+                          ▽     ▽   Space     ▽     ▽     ·
 ```
 
 **11. [Function Keys](#function-keys)** — 2×▾ a Num key · ;+P
@@ -205,7 +205,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
 | **⌫** | **A**<br>▾⇧ | **O**<br>▾⌃ | **E**<br>▾⌥ | **U**<br>▾⌘ | **I**<br>▾Hyper |  |  |  | **D**<br>▾Meh | **H**<br>▾⌘ | **T**<br>▾⌥ | **N**<br>▾⌃ | **S**<br>▾⇧ | **-**<br>▾\_ |
 | **▾Num**<br>²▾Fn | **;** | **Q**<br>▾Esc | **J** | **K**<br>▾Tab | **X** |  |  |  | **B** | **M**<br>▾Tab | **W** | **V**<br>▾Esc | **Z** | **▾Arrows**<br>²▾⇧Arrows |
 | **Media**<br><sub>3× lock</sub> | **/**<br>▾Arrows<br>²▾⇧Arrows | **Brkt**<br><sub>one-shot</sub> | **⌘C**<br>▾⌘X<br>²⌘V<br>²▾⌘Z | · | **⌘S**<br>▾⌘H<br>²⌘Z<br>²▾⇧⌘Z | **Enter**<br>▾Enter<br>²→Media<br>²▾Shortcut |  | · | **▾Num**<br>²→Arrows<br>²▾Fn | · | · | · | **Brkt**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> |
-|  |  |  |  | · | **Sym**<br><sub>one-shot</sub> | **Space**<br>▾Shift<br>²▾Media |  | **Enter**<br>▾Shift<br>²▾Space | **Shift**<br><sub>one-shot</sub> | · |  |  |  |  |
+|  |  |  |  | **Fn**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> | **Space**<br>▾Shift<br>²▾Media |  | **Enter**<br>▾Shift<br>²▾Space | **Shift**<br><sub>one-shot</sub> | · |  |  |  |  |
 
 _LEDs: normal RGB effect (no per-key colours)._
 
@@ -237,7 +237,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **Del** | **A**<br>▾⇧ | **O**<br>▾⌃ | **E**<br>▾⌥ | **U**<br>▾⌘ | **I** |  |  |  | **D** | **H**<br>▾⌘ | **T**<br>▾⌥ | **N**<br>▾⌃ | **S**<br>▾⇧ | ▽ - |
 | **Fn**<br><sub>one-shot</sub> | **:** | **Q** | **J** | **K** | **X** |  |  |  | **B** | **M** | **W** | **V** | **Z** | ▽ ▾Arrows |
 | **→Base** | **▾⇧Arrows** | ▽ Brkt | ▽ ⌘C | · | ▽ ⌘S | ▽ Enter |  | · | ▽ ▾Num | · | · | · | ▽ Brkt | ▽ Sym |
-|  |  |  |  | · | ▽ Sym | ▽ Space |  | ▽ Enter | ▽ Shift | · |  |  |  |  |
+|  |  |  |  | ▽ Fn | ▽ Sym | ▽ Space |  | ▽ Enter | ▽ Shift | · |  |  |  |  |
 
 _LEDs: normal RGB effect (no per-key colours)._
 
@@ -263,7 +263,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **⌫** | **A**<br>▾S<br>²▾⇧ | **O**<br>▾N<br>²▾⌃ | **E**<br>▾T<br>²▾⌥ | **U**<br>▾H<br>²▾⌘ | **I**<br>▾D |  |  |  | **Sel**<br><sub>word</sub> | **←** | **↓** | **→** | **⌥⇧** | **⌫** |
 | ▽ ▾Num | **;**<br>▾Z<br>²: | **Q**<br>▾V | **J**<br>▾W | **K**<br>▾M<br>²▾Tab | **X**<br>▾B<br>²▾Esc |  |  |  | · | **⌘**<br><sub>one-shot</sub> | **⌥**<br><sub>one-shot</sub> | **⌃**<br><sub>one-shot</sub> | **⇧**<br><sub>one-shot</sub> | · |
 | **→Base**<br>▾→Media | ▽ / | ▽ Brkt | ▽ ⌘C | · | ▽ ⌘S | ▽ Enter |  | · | · | · | · | · | · | · |
-|  |  |  |  | · | ▽ Sym | **Space**<br>▾⇧ |  | ▽ Enter | **⌘** | · |  |  |  |  |
+|  |  |  |  | ▽ Fn | ▽ Sym | **Space**<br>▾⇧ |  | ▽ Enter | **⌘** | · |  |  |  |  |
 
 **LEDs**
 
@@ -293,7 +293,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **⌫** | **A**<br>²▾⇧ | **S**<br>²▾⌃ | **D**<br>²▾⌥ | **F**<br>²▾⌘ | **G** |  |  |  | **H** | **J**<br>▾⌘ | **K**<br>▾⌥ | **L**<br>▾⌃ | **;**<br>▾⇧ | **'** |
 | **⇧** | **Z** | **X** | **C** | **V** | **B** |  |  |  | **N** | **M** | **,** | **.** | **/** | **⇧** |
 | **→Base**<br>▾→Media | **▾Arrows**<br>²▾⇧Arrows | ▽ Brkt | ▽ ⌘C | · | ▽ ⌘S | ▽ Enter |  | · | ▽ ▾Num | · | · | · | ▽ Brkt | ▽ Sym |
-|  |  |  |  | · | **Enter**<br>▾Tab | **Space**<br>▾⇧ |  | **Enter**<br>▾⇧ | ▽ Shift | · |  |  |  |  |
+|  |  |  |  | ▽ Fn | **Enter**<br>▾Tab | **Space**<br>▾⇧ |  | **Enter**<br>▾⇧ | ▽ Shift | · |  |  |  |  |
 
 _LEDs: normal RGB effect (no per-key colours)._
 
@@ -318,7 +318,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **⌫** | **A** | **S** | **D** | **F** | **G** |  |  |  | **H** | **J** | **K** | **L** | **;** | **'** |
 | **⇧** | **Z** | **X** | **C** | **V** | **B** |  |  |  | **N** | **M** | **,** | **.** | **/** | ▽ ▾Arrows |
 | **→Base**<br>▾→Media | ▽ / | ▽ Brkt | **⌥**<br><sub>one-shot</sub> | **⌘**<br><sub>one-shot</sub> | ▽ ⌘S | ▽ Enter |  | · | ▽ ▾Num | **⇧** | · | · | ▽ Brkt | ▽ Sym |
-|  |  |  |  | · | **Enter**<br>²▾Num | **Space** |  | ▽ Enter | ▽ Shift | **Enter** |  |  |  |  |
+|  |  |  |  | ▽ Fn | **Enter**<br>²▾Num | **Space** |  | ▽ Enter | ▽ Shift | **Enter** |  |  |  |  |
 
 _LEDs: normal RGB effect (no per-key colours)._
 
@@ -344,7 +344,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **→Qwerty** | · | **⏮** | **⏯** | **⏭** | · |  |  |  | · | · | · | · | · | · |
 | **→Game** | · | **⌘-**<br><sub>Zoom out</sub> | · | **⇧⌘=**<br><sub>Zoom in</sub> | **LED−** |  |  |  | · | · | · | · | · | · |
 | ▽ Media | **→Base** | · | · | · | · | · |  | · | · | · | · | · | · | · |
-|  |  |  |  | · | · | ▽ Space |  | · | · | · |  |  |  |  |
+|  |  |  |  | ▽ Fn | · | ▽ Space |  | · | · | · |  |  |  |  |
 
 **LEDs**
 
@@ -379,7 +379,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | · | **0**<br>▾.<br>²\_<br>²▾⇧ | **4**<br>▾/<br>²▾⌃ | **5**<br>▾-<br>²▾⌥ | **6**<br>▾\*<br>²▾⌘ | **Sym**<br><sub>one-shot</sub> |  |  |  | **Sym**<br><sub>one-shot</sub> | **4**<br>▾\*<br>²▾⌘ | **5**<br>▾-<br>²▾⌥ | **6**<br>▾/<br>²▾⌃ | **0**<br>▾.<br>²\_<br>²▾⇧ | **⌫** |
 | ▽ ▾Num | **,**<br>▾: | **1**<br>▾. | **2**<br>▾+ | **3**<br>▾Tab | **#**<br>▾Esc<br>²▾→Base |  |  |  | **#**<br>▾Esc<br>²▾→Base | **1**<br>▾Tab | **2**<br>▾+ | **3** | **,**<br>▾: | · |
 | **→Base**<br>▾→Media | · | **Brkt**<br><sub>one-shot</sub> | **,**<br>▾Space | **0**<br>▾. | ▽ ⌘S | ▽ Enter |  | · | ▽ ▾Num | **0**<br>▾. | **,**<br>▾Space | **Brkt**<br><sub>one-shot</sub> | · | · |
-|  |  |  |  | · | ▽ Sym | ▽ Space |  | ▽ Enter | ▽ Shift | · |  |  |  |  |
+|  |  |  |  | ▽ Fn | ▽ Sym | ▽ Space |  | ▽ Enter | ▽ Shift | · |  |  |  |  |
 
 **LEDs**
 
@@ -415,7 +415,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **⌫** | **⌘** | **←** | **↓** | **→** | **PgDn** |  |  |  | **PgDn** | **←** | **↓** | **→** | **⌥** | **⌥⇧** |
 | **⌥** | ▽ ; | **⌃** | **Sel**<br><sub>word</sub> | **⇧⌘** | **→⇧Arrows**<br>▾Esc |  |  |  | **→⇧Arrows**<br>▾Esc | · | **Sel**<br><sub>word</sub> | · | **⇧** | ▽ ▾Arrows |
 | **→Base**<br>▾→Media | ▽ / | · | ▽ ⌘C | · | **→Base**<br>▾⌘<br>²▾⇧ | ▽ Enter |  | · | **→Base**<br>▾⌘<br>²▾⇧ | · | · | · | · | ▽ Sym |
-|  |  |  |  | · | **⌥⇧** | **Space**<br>▾⇧ |  | **Enter**<br>▾⌥⇧ | **⇧⌘** | · |  |  |  |  |
+|  |  |  |  | ▽ Fn | **⌥⇧** | **Space**<br>▾⇧ |  | **Enter**<br>▾⌥⇧ | **⇧⌘** | · |  |  |  |  |
 
 **LEDs**
 
@@ -449,7 +449,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **⌫** | **⌘** | **⇧←** | **⇧↓** | **⇧→** | **PgDn** |  |  |  | **PgDn** | **⇧←** | **⇧↓** | **⇧→** | **⌘** | **⌫** |
 | **⌥** | · | · | **Sel**<br><sub>word</sub> | · | **→Arrows**<br>▾Esc |  |  |  | **→Arrows**<br>▾Esc | · | **Sel**<br><sub>word</sub> | · | **⌥** | ▽ ▾Arrows |
 | **→Base**<br>▾→Media | ▽ / | · | · | · | **→Base**<br>▾⌘ | ▽ Enter |  | · | **→Base**<br>▾⌘ | · | · | · | · | ▽ Sym |
-|  |  |  |  | · | ▽ Sym | **Space**<br>▾⌥ |  | ▽ Enter | · | · |  |  |  |  |
+|  |  |  |  | ▽ Fn | ▽ Sym | **Space**<br>▾⌥ |  | ▽ Enter | · | · |  |  |  |  |
 
 **LEDs**
 
@@ -481,7 +481,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **\|** | **&** | **@** | **!** | **=** | **$** |  |  |  | **$** | **?** | **!** | **=** | **\~** | ▽ - |
 | **\_** | **+** | **-** | **&#96;** | **?**<br>▾Tab | **/**<br>▾Esc<br>²\\ |  |  |  | **\\**<br>▾Esc | **#**<br>▾Tab | **&#96;** | **@** | **/** | **?** |
 | **→Base**<br>▾→Media | · | · | · | · | · | ▽ Enter |  | · | **&#96;**<br>▾→Base | · | **+** | **-** | · | · |
-|  |  |  |  | · | **Enter**<br>▾⇧Enter<br>²⌘Enter | ▽ Space |  | **Enter**<br>▾⇧Enter<br>²⌘Enter | **Space**<br>▾Tab | · |  |  |  |  |
+|  |  |  |  | ▽ Fn | **Enter**<br>▾⇧Enter<br>²⌘Enter | ▽ Space |  | **Enter**<br>▾⇧Enter<br>²⌘Enter | **Space**<br>▾Tab | · |  |  |  |  |
 
 **LEDs**
 
@@ -510,7 +510,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **⌫** | **&lt;** | **&gt;** | **(** | **)** | **-** |  |  |  | **-** | **(**<br>▾{ | **)**<br>▾} | **&lt;** | **&gt;** | **⌫** |
 | · | **{** | **}** | **\[** | **\]** | **#**<br>▾Esc |  |  |  | **#**<br>▾Esc | **\[** | **\]** | **{** | **}** | · |
 | **→Base** | · | · | · | · | · | · |  | · | **→Base** | · | **&gt;**<br>▾&lt; | · | · | · |
-|  |  |  |  | · | ▽ Sym | **Space**<br>▾⌘ |  | ▽ Enter | ▽ Shift | · |  |  |  |  |
+|  |  |  |  | ▽ Fn | ▽ Sym | **Space**<br>▾⌘ |  | ▽ Enter | ▽ Shift | · |  |  |  |  |
 
 **LEDs**
 
