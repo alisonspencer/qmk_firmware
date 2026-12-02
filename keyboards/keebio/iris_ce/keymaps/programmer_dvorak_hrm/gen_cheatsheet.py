@@ -384,9 +384,9 @@ LAYER_INFO = {
         notes=[
             "Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. They only act as mods together with a key on the **other** hand.",
             "Space (left inner thumb): hold = [[_SHIFT]] layer, double-tap & hold = [[_MEDIA]].",
-            "Enter (left middle thumb): hold = ⇧Enter, double-tap = →Media, double-tap & hold = [[_SHORTCUTS]].",
+            "Enter (left middle thumb): double-tap = →Media, double-tap & hold = [[_SHORTCUTS]].",
             "Num key (right hand, row 4, first key): hold = [[_NUMPAD]], double-tap = →Arrows, double-tap & hold = [[_FUNCTION_KEYS]].",
-            "Right inner thumb (Enter): hold = [[_SHIFT]] layer, double-tap = ⌘Enter.",
+            "Right inner thumb (Enter): hold = [[_SHIFT]] layer.",
             "Bottom-left pair: `/` key hold = [[_ARROWS]] (double-tap & hold = [[_SHIFTED_ARROWS]]); far-left of row 3 is the Numpad/Fn hold key.",
             "Clipboard key: tap Copy, hold Cut, double-tap Paste, double-tap & hold Undo.",
             "Save key: tap Save, hold ⌘H, double-tap Undo, double-tap & hold Redo.",
