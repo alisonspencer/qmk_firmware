@@ -26,6 +26,7 @@ enum tap_dance_codes {
   DANCE_CLIPBOARD,
   DANCE_SAVE_UNDO,
   DANCE_SPC_SHIFT,
+  DANCE_OSSFT_SPC,
   DANCE_ENT_SHORTCUTS,
   DANCE_ARROWS,
   DANCE_NUM_ARROWS,
@@ -79,6 +80,7 @@ static void layer_timeout_init(void);
 #define TD_CLIPBOARD      TD(DANCE_CLIPBOARD)
 #define TD_SAVE_UNDO      TD(DANCE_SAVE_UNDO)
 #define TD_SPC_SHIFT      TD(DANCE_SPC_SHIFT)
+#define TD_OSSFT_SPC      TD(DANCE_OSSFT_SPC)
 #define TD_ENT_SHORTCUTS  TD(DANCE_ENT_SHORTCUTS)
 #define TD_ARROWS         TD(DANCE_ARROWS)
 #define TD_NUM_ARROWS     TD(DANCE_NUM_ARROWS)
@@ -116,12 +118,14 @@ static void layer_timeout_init(void);
 #define TD_F6_GUI         TD(DANCE_F6_GUI)
 #define TD_SFT_CTL        TD(DANCE_SFT_CTL)
 
-// Right thumb: tap Enter, hold Shift layer. A real layer-tap rather than a tap
+// Inner right thumb: tap Enter, hold Shift layer. A real layer-tap rather than a tap
 // dance, so core's Permissive Hold applies: press it, tap a letter, release ->
 // Shift+letter, even if done faster than the tapping term. (A tap dance
 // settles as a tap whenever another key interrupts it, so a quick shift sent
 // Enter.) Rolling off it (release it before the letter) still sends Enter.
 #define LT_ENT_SHIFT      LT(_SHIFT, KC_ENTER)
+// Middle right thumb (TD_OSSFT_SPC, a tap dance): tap one-shot Shift layer,
+// hold Shift layer, double tap Space (double tap and hold to repeat Space).
 
 // Tap/hold keys: TH_<tap>_<hold>. The LT() layer number is only a unique tag,
 // it is not a layer -- the real tap/hold behaviour lives in the tap_holds table.
@@ -191,7 +195,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      TT(_MEDIA),     TD_SLSH_ARROWS, OSL(_BRACKETS), TD_CLIPBOARD,  XXXXXXX,     TD_SAVE_UNDO,     TD_ENT_SHORTCUTS,      TD_NUM_ARROWS, XXXXXXX, XXXXXXX,      XXXXXXX,     XXXXXXX,      OSL(_BRACKETS), OSL(_SYMBOLS),
   //└───────────────┴───────────────┴───────────────┴─────────────┴──────────────┴─────────────────┴─────────────┘       └────────┴──────────────┴─────────────┴─────────────┴─────────────┴───────────────┴──────────────┘
   //                                      ┌───────────────────────┬──────────────┬─────────────────┐                              ┌──────────────┬─────────────┬─────────────┐
-                                            OSL(_FUNCTION_KEYS),   OSL(_SYMBOLS),  TD_SPC_SHIFT,                                   OSL(_SHIFT),   LT_ENT_SHIFT,   XXXXXXX
+                                            OSL(_FUNCTION_KEYS),   OSL(_SYMBOLS),  TD_SPC_SHIFT,                                   LT_ENT_SHIFT,  TD_OSSFT_SPC,   XXXXXXX
   //                                      └───────────────────────┴──────────────┴─────────────────┘                              └──────────────┴─────────────┴─────────────┘
   ),
 
@@ -692,10 +696,17 @@ void housekeeping_task_user(void) {
 //   KC_X, LGUI(KC_C), ...  send that key (held while the dance key is held)
 //   MO(layer)              layer on while held (unless Layer Lock locked it)
 //   TO(layer)              move to that layer (locked, see move_to_layer())
+//   OSL(layer)             one-shot layer, as core OSL() does: the next key
+//                          press uses that layer (stays on while held). Unlike
+//                          core OSL(), tapping it ONESHOT_TAP_TOGGLE times
+//                          does not lock it.
 //   KC_NO                  do nothing
 // When tap is a key: double tap then pause with double tap == tap sends it
 // twice, tapping it 3+ times quickly repeats it, and two taps interrupted by
 // another key send it twice.
+// When tap is OSL(): two taps interrupted by another key count as a double
+// tap, so a quick double-tap Space followed by a letter types a space, not a
+// shifted letter.
 enum {
   SINGLE_TAP = 1,
   SINGLE_HOLD,
@@ -726,7 +737,8 @@ static uint8_t dance_step(tap_dance_state_t *state) {
 }
 
 static bool is_plain_key(uint16_t action) {
-  return action != KC_NO && !IS_QK_MOMENTARY(action) && !IS_QK_TO(action);
+  return action != KC_NO && !IS_QK_MOMENTARY(action) && !IS_QK_TO(action) &&
+         !IS_QK_ONE_SHOT_LAYER(action);
 }
 
 static void dance_press(uint16_t action) {
@@ -736,6 +748,10 @@ static void dance_press(uint16_t action) {
     layer_on(QK_MOMENTARY_GET_LAYER(action));
   } else if (IS_QK_TO(action)) {
     move_to_layer(QK_TO_GET_LAYER(action));
+  } else if (IS_QK_ONE_SHOT_LAYER(action)) {
+    // Same calls core makes for an OSL() press: layer on until the next key,
+    // and kept on while the dance key is held (cleared in dance_release()).
+    set_oneshot_layer(QK_ONE_SHOT_LAYER_GET_LAYER(action), ONESHOT_START);
   } else {
     register_code16(action);
   }
@@ -744,6 +760,9 @@ static void dance_press(uint16_t action) {
 static void dance_release(uint16_t action) {
   if (action == KC_NO || IS_QK_TO(action)) {
     return;
+  } else if (IS_QK_ONE_SHOT_LAYER(action)) {
+    // Dance key released: the one-shot layer now waits for the next key.
+    clear_oneshot_layer_state(ONESHOT_PRESSED);
   } else if (IS_QK_MOMENTARY(action)) {
     if (!is_layer_locked(QK_MOMENTARY_GET_LAYER(action))) {
       layer_off(QK_MOMENTARY_GET_LAYER(action));
@@ -773,7 +792,8 @@ static uint16_t dance_action(dance_t *dance) {
     case SINGLE_HOLD:       return dance->hold;
     case DOUBLE_TAP:        return dance->double_tap;
     case DOUBLE_HOLD:       return dance->double_hold;
-    case DOUBLE_SINGLE_TAP: return dance->tap;
+    case DOUBLE_SINGLE_TAP: // see "When tap is OSL()" above
+      return IS_QK_ONE_SHOT_LAYER(dance->tap) ? dance->double_tap : dance->tap;
     default:                return KC_NO;
   }
 }
@@ -807,6 +827,7 @@ tap_dance_action_t tap_dance_actions[] = {
   [DANCE_CLIPBOARD]     = DANCE(LGUI(KC_C),  LGUI(KC_X),     LGUI(KC_V),     LGUI(KC_Z)),
   [DANCE_SAVE_UNDO]     = DANCE(LGUI(KC_S),  LGUI(KC_H),     LGUI(KC_Z),     LGUI(LSFT(KC_Z))),
   [DANCE_SPC_SHIFT]     = DANCE(KC_SPACE,    MO(_SHIFT),     KC_SPACE,       MO(_SHORTCUTS)),
+  [DANCE_OSSFT_SPC]     = DANCE(OSL(_SHIFT), MO(_SHIFT),     KC_SPACE,       KC_SPACE),
   [DANCE_ENT_SHORTCUTS] = DANCE(KC_ENTER,    KC_ENTER,       TO(_MEDIA),     MO(_SHORTCUTS)),
   [DANCE_ARROWS]        = DANCE(KC_NO,       MO(_ARROWS),    KC_NO,          MO(_SHIFTED_ARROWS)),
   [DANCE_NUM_ARROWS]    = DANCE(KC_NO,       MO(_NUMPAD),    TO(_ARROWS),    MO(_FUNCTION_KEYS)),
@@ -954,13 +975,15 @@ bool is_flow_tap_key(uint16_t keycode) {
   return false;
 }
 
-// Shorter tapping term for the Enter/Space tap dances, so a lone tap is sent
-// sooner (a tap dance waits the full term before sending a lone tap). This also
+// Shorter tapping term for the Enter/Space tap dances (and the one-shot
+// Shift/Space one), so a lone tap is sent sooner (a tap dance waits the full
+// term before sending a lone tap). This also
 // means holds and double taps on these keys have to be quicker.
 // https://docs.qmk.fm/tap_hold#tapping-term
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
   switch (keycode) {
     case TD_SPC_SHIFT:
+    case TD_OSSFT_SPC:
     case TD_ENT_SHORTCUTS:
     case TD_ENT_NUM:
     case TD_ENT_L:

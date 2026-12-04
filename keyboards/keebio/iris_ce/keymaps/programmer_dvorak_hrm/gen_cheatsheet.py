@@ -253,11 +253,13 @@ def action(code):
     """One tap-dance / tap-hold slot -> (label, description, is_layer) or None."""
     if code == "KC_NO":
         return None
-    m = re.fullmatch(r"(MO|TO)\((_\w+)\)", code)
+    m = re.fullmatch(r"(MO|TO|OSL)\((_\w+)\)", code)
     if m:
         L = m.group(2)
         if m.group(1) == "MO":
             return LAYER_SHORT[L], f"{LAYER_FULL[L]} layer while held", True
+        if m.group(1) == "OSL":
+            return LAYER_SHORT[L], f"one-shot {LAYER_FULL[L]}: next key only", True
         return "→" + LAYER_SHORT[L], f"switch to {LAYER_FULL[L]}", True
     lab, desc = chord_label(code)
     return lab, desc or lab, False
