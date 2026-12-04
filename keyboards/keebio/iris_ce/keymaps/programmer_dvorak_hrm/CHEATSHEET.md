@@ -116,7 +116,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
 →Left   ·    Vol−  Mute  Vol+  LED+                 ·     ·     ·     ·     ·    BOOT
 →Qwer   ·     ⏮     ⏯     ⏭     ·                   ·     ·     ·     ·     ·     ·
 →Game   ·     ⌘-    ·    ⇧⌘=   LED−                 ·     ·     ·     ·     ·     ⏱
-  ▽   →Base   ·     ·     ·     ·     ·       ·     ·     ·     ·     ·     ·     ·
+  ▽     ·     ·     ·     ·     ·     ·       ·     ·     ·     ·     ·     ·     ·
                           ▽     ·     ▽       ·     ·     ·
 ```
 
@@ -344,12 +344,12 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **→Left** | · | **Vol−** | **Mute** | **Vol+** | **LED+** |  |  |  | · | · | · | · | · | ⚠️ **BOOT**<br><sub>bootloader</sub> |
 | **→Qwerty** | · | **⏮** | **⏯** | **⏭** | · |  |  |  | · | · | · | · | · | · |
 | **→Game** | · | **⌘-**<br><sub>Zoom out</sub> | · | **⇧⌘=**<br><sub>Zoom in</sub> | **LED−** |  |  |  | · | · | · | · | · | **⏱**<br><sub>on/off</sub> |
-| ▽ Media | **→Base** | · | · | · | · | · |  | · | · | · | · | · | · | · |
+| ▽ Media | · | · | · | · | · | · |  | · | · | · | · | · | · | · |
 |  |  |  |  | ▽ Fn | · | ▽ Space |  | · | · | · |  |  |  |  |
 
 **LEDs**
 
-- 🟦 **blue** `#006cff` — `→Left` `→Qwerty` `→Game` `→Base`
+- 🟦 **blue** `#006cff` — `→Left` `→Qwerty` `→Game`
 - 🟪 **purple** `#4800ff` — `Vol−`
 - 🟪 **dim purple** `#1e008d` — `Mute`
 - 🟦 **blue** `#004eff` — `Vol+`
@@ -360,6 +360,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 **Notes**
 
+- Leave with the bottom-left Media key (it unlocks Media and drops you back on Base), or wait out the idle timeout.
 - Left column switches layouts: Left Hand, Qwerty, Gaming.
 - **BOOT** (top-right) puts the board in flashing mode — it will stop typing until reflashed or unplugged.
 - LED+/LED− change backlight brightness.

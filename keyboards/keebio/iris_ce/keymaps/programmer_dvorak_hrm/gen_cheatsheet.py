@@ -429,6 +429,7 @@ LAYER_INFO = {
     "_MEDIA": dict(
         reach="Hold the bottom-left key on Base (tap it 3× to lock), double-tap the left inner Enter, or hold the **→Base** key on most layers.",
         notes=[
+            "Leave with the bottom-left Media key (it unlocks Media and drops you back on Base), or wait out the idle timeout.",
             "Left column switches layouts: Left Hand, Qwerty, Gaming.",
             "**BOOT** (top-right) puts the board in flashing mode — it will stop typing until reflashed or unplugged.",
             "LED+/LED− change backlight brightness.",
@@ -640,8 +641,7 @@ def build_md():
     out += ["", "## Layer map", "", "| Layer | LEDs | How to get there |", "|---|---|---|"]
     for L in ORDER:
         if L in LEDS:
-            lit = [l for l in LEDS[L] if l != (0, 0, 0)]
-            top = max(set(lit), key=lit.count)
+            top = layer_accent(L)
             colour = f"{led_name(top)[1]} {led_name(top)[0]}"
         else:
             colour = "RGB effect"
@@ -800,10 +800,19 @@ def h_board(layer, mini=False, marks=None, dim_unmarked=False, extra=""):
             f'<div class="half">{"".join(halves["R"])}</div></div>')
 
 def layer_accent(L):
+    """The colour that stands for layer L (Layer map table, HTML accents).
+
+    It is the colour lit on the most keys. If colours are tied, the one whose
+    first key comes earliest in LED order (see ledmap in keymap.c) wins, e.g.
+    Media has 3 blue and 3 pink keys, and blue wins through LED 0 (→Left).
+    max() keeps the first of equal items, so that is the order of the list.
+    Don't make it a set(): a set's order is arbitrary, so a tie could change
+    colour whenever an unrelated LED is edited. Returns None for unlit layers.
+    """
     if L not in LEDS:
         return None
     lit = [l for l in LEDS[L] if l != (0, 0, 0)]
-    return max(set(lit), key=lit.count)
+    return max(lit, key=lit.count)
 
 def h_leds(L):
     if L not in LEDS:
