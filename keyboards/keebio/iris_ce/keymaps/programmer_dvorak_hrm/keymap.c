@@ -125,7 +125,9 @@ static void layer_timeout_init(void);
 // Enter.) Rolling off it (release it before the letter) still sends Enter.
 #define LT_ENT_SHIFT      LT(_SHIFT, KC_ENTER)
 // Middle right thumb (TD_OSSFT_SPC, a tap dance): tap one-shot Shift layer,
-// hold Shift layer, double tap Space (double tap and hold to repeat Space).
+// hold Shift layer, double tap Space (double tap and hold to repeat Space),
+// triple tap Space then one-shot Shift (". The"), tap OSL_DANCE_LOCK_TAPS (4)
+// times to lock Shift, tap once to unlock.
 
 // Tap/hold keys: TH_<tap>_<hold>. The LT() layer number is only a unique tag,
 // it is not a layer -- the real tap/hold behaviour lives in the tap_holds table.
@@ -697,9 +699,11 @@ void housekeeping_task_user(void) {
 //   MO(layer)              layer on while held (unless Layer Lock locked it)
 //   TO(layer)              move to that layer (locked, see move_to_layer())
 //   OSL(layer)             one-shot layer, as core OSL() does: the next key
-//                          press uses that layer (stays on while held). Unlike
-//                          core OSL(), tapping it ONESHOT_TAP_TOGGLE times
-//                          does not lock it.
+//                          press uses that layer (stays on while held).
+//                          Tapping it 3 times sends double tap and then the
+//                          one-shot; OSL_DANCE_LOCK_TAPS times locks the
+//                          layer (Layer Lock); a single tap unlocks it. See
+//                          dance_osl_taps().
 //   KC_NO                  do nothing
 // When tap is a key: double tap then pause with double tap == tap sends it
 // twice, tapping it 3+ times quickly repeats it, and two taps interrupted by
@@ -798,9 +802,42 @@ static uint16_t dance_action(dance_t *dance) {
   }
 }
 
+// Extra tap counts for dances whose tap is OSL(layer), e.g. TD_OSSFT_SPC:
+//   3 taps: the double tap, then the one-shot. Typing a fast double-tap Space
+//           and then tapping again for a capital (". The") gives exactly that.
+//   OSL_DANCE_LOCK_TAPS taps (config.h): lock the layer, standing in for core
+//           OSL()'s ONESHOT_TAP_TOGGLE lock (a Caps Lock-like Shift layer).
+//           Uses Layer Lock, so a layer with a LAYER_TIMEOUT_* still times out
+//           (Shift has none).
+//   1 tap while locked: unlock only. Holds and double taps (Space) work as
+//           normal while locked.
+// Returns true if it handled this dance.
+static bool dance_osl_taps(dance_t *dance, tap_dance_state_t *state) {
+  uint8_t layer = QK_ONE_SHOT_LAYER_GET_LAYER(dance->tap);
+  if (dance->step == SINGLE_TAP && is_layer_locked(layer)) {
+    layer_lock_off(layer);
+  } else if (state->count == OSL_DANCE_LOCK_TAPS) {
+    layer_lock_on(layer);
+  } else if (state->count == 3) {
+    if (is_plain_key(dance->double_tap)) {
+      tap_code16(dance->double_tap);
+    }
+    dance->step = SINGLE_TAP; // one-shot now; dance_reset() releases it
+    dance_press(dance->tap);
+    return true;
+  } else {
+    return false;
+  }
+  dance->step = 0; // so dance_reset() has nothing to release
+  return true;
+}
+
 static void dance_finished(tap_dance_state_t *state, void *user_data) {
   dance_t *dance = (dance_t *)user_data;
   dance->step = dance_step(state);
+  if (IS_QK_ONE_SHOT_LAYER(dance->tap) && dance_osl_taps(dance, state)) {
+    return;
+  }
   bool tap_twice = (dance->step == DOUBLE_SINGLE_TAP) ||
                    (dance->step == DOUBLE_TAP && dance->double_tap == dance->tap);
   if (tap_twice && is_plain_key(dance->tap)) {

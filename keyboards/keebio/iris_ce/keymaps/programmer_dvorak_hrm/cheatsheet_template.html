@@ -132,6 +132,10 @@
     box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent);
     overflow: hidden; text-align: center;
   }
+  /* Thumb keys stack the most actions (tap, hold, 2x, 3x, 4x lock), so their
+     caps are taller and slightly wider; the halves grow to fit them. */
+  .board:not(.mini) .half { height: calc(6.5 * var(--u)); }
+  .key.thumb { height: calc(var(--u) * 1.55); width: calc(var(--u) * 1.06); }
   .key:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .key.sel { outline: 2px solid var(--text); outline-offset: 1px; }
   .key .m { font-weight: 700; font-size: max(11px, calc(var(--u) * 0.25)); white-space: nowrap; }
@@ -262,6 +266,8 @@
         <li><b>▾</b> hold</li>
         <li><b>²</b> double-tap</li>
         <li><b>²▾</b> double-tap, then hold</li>
+        <li><b>³</b> triple-tap</li>
+        <li><b>4×🔒</b> tap 4× to lock that layer</li>
         <li><b>→X</b> switch to layer X</li>
         <li><b>▾X</b> layer X while held</li>
         <li><b>▽</b> transparent: same as Base</li>

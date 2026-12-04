@@ -100,6 +100,7 @@ FLOW = define("FLOW_TAP_TERM")
 COMBO_TERM = define("COMBO_TERM")
 COMBO_IDLE = define("COMBO_IDLE_MS")
 OS_TOGGLE = define("ONESHOT_TAP_TOGGLE")
+OSL_DANCE_LOCK = define("OSL_DANCE_LOCK_TAPS")
 OS_TIMEOUT = define("ONESHOT_TIMEOUT")
 HRM_STICKY_MAX = define("HRM_STICKY_MAX_MS")
 TT_TOGGLE = define("TAPPING_TOGGLE")
@@ -303,6 +304,13 @@ def multi(tap, hold, dtap=None, dhold=None, repeat_ok=True):
     if dh:
         k.sub.append(("²▾", dh[0]))
         parts.append("Double-tap & hold: " + fmt(dh))
+    if tap and tap.startswith("OSL(") and t:
+        # Extra tap counts of one-shot-layer dances: dance_osl_taps() in keymap.c.
+        if d:
+            k.sub.append(("³", f"{d[0]}+{t[0]}"))
+            parts.append(f"Triple-tap: {d[0]}, then one-shot {t[0]}")
+        k.sub.append((f"{OSL_DANCE_LOCK}×", "🔒"))
+        parts.append(f"Tap {OSL_DANCE_LOCK}×: lock {t[0]} (tap once to unlock)")
     k.desc = " · ".join(parts)
     if k.sub:
         k.hint = ""
@@ -399,6 +407,7 @@ LAYER_INFO = {
             "Enter (left middle thumb): double-tap = →Media, double-tap & hold = [[_SHORTCUTS]].",
             "Num key (right hand, row 4, first key): hold = [[_NUMPAD]], double-tap = →Arrows, double-tap & hold = [[_FUNCTION_KEYS]].",
             "Right inner thumb (Enter): hold = [[_SHIFT]] layer.",
+            f"Right middle thumb (one-shot Shift): tap = one-shot [[_SHIFT]] for the next key, hold = [[_SHIFT]] layer, double-tap = Space, triple-tap = Space then one-shot Shift (for `. The`), tap **{OSL_DANCE_LOCK}×** = lock [[_SHIFT]] like Caps Lock (tap once to unlock).",
             "Bottom-left pair: `/` key hold = [[_ARROWS]] (double-tap & hold = [[_SHIFTED_ARROWS]]); far-left of row 3 is the Numpad/Fn hold key.",
             "Clipboard key: tap Copy, hold Cut, double-tap Paste, double-tap & hold Undo.",
             "Save key: tap Save, hold ⌘H, double-tap Undo, double-tap & hold Redo.",
@@ -499,7 +508,7 @@ GLOBAL_NOTES = [
     ("Sticky home row mods", f"Hold a home-row mod on its own for longer than **{TAPPING_TERM} ms** (but under **{int(HRM_STICKY_MAX) / 1000:g} s**), let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H. Pressing another key while holding works as a normal mod and arms nothing. Times out after **{int(OS_TIMEOUT) // 1000} s** like other one-shots."),
     ("Hold-for-Esc/Tab keys", "Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key."),
     ("Hyper / Meh", "Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts."),
-    ("One-shot keys", f"One-shot layers and mods affect only the next key. Unused one-shots time out after **{int(OS_TIMEOUT) // 1000} s**. Tap **{OS_TOGGLE}×** to lock (tap once more to unlock); a locked one-shot layer then times out like a locked layer (see Layer timeouts), except Shift."),
+    ("One-shot keys", f"One-shot layers and mods affect only the next key. Unused one-shots time out after **{int(OS_TIMEOUT) // 1000} s**. Tap **{OS_TOGGLE}×** to lock (tap once more to unlock); a locked one-shot layer then times out like a locked layer (see Layer timeouts), except Shift. The right middle thumb Shift key is the exception: it locks on **{OSL_DANCE_LOCK}×**, because 3× there means Space then one-shot Shift."),
     ("Media key", f"The bottom-left Media key is momentary on hold; tap it **{TT_TOGGLE}×** to toggle Media on."),
     ("Layer Lock 🔒", f"Press while a held layer is on to keep it on after you let go. Press again to unlock."),
     ("Layer timeouts", f"A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped {OS_TOGGLE}×) turns off after this long with no key pressed: {fmt_timeouts()}. Holds and single one-shot taps work as normal. Base, Shift, Left Hand, Qwerty and Gaming never time out. **⏱ on/off** (Media layer, right outer column, two below BOOT) turns them off for every layer but Media; its LED shows green for on, red for off."),
@@ -523,7 +532,7 @@ COMBO_INFO = {
 }
 LAYER_HOW = {
     "_DVORAK": "Default layer",
-    "_SHIFT": "Hold Space or right inner thumb",
+    "_SHIFT": f"Hold Space or right inner thumb; tap right middle thumb ({OSL_DANCE_LOCK}× locks)",
     "_LEFT_HAND": "Tap top-left key",
     "_QWERTY": "Media → →Qwerty",
     "_GAMING_QWERTY": "Media → →Game",
@@ -635,7 +644,7 @@ def build_md():
            "Generated from `keymap.c`. Two sheets: **[Layers](#layers)** and **[Combos](#combos)**.", "",
            "## How to read a key", "",
            "| Mark | Meaning |", "|---|---|",
-           "| **bold** | tap |", "| ▾X | hold |", "| ²X | double-tap |", "| ²▾X | double-tap, then hold |",
+           "| **bold** | tap |", "| ▾X | hold |", "| ²X | double-tap |", "| ²▾X | double-tap, then hold |", "| ³X | triple-tap |", f"| {OSL_DANCE_LOCK}×🔒 | tap {OSL_DANCE_LOCK}× to lock that layer (tap once to unlock) |",
            "| →Layer | switch to that layer (stays) |", "| ▾Layer | layer while held |",
            "| <sub>one-shot</sub> | applies to the next key only |", "| ▽ | transparent — same as the Base key |",
            "| · | does nothing |", "| 🔒 | Layer Lock |",
@@ -778,6 +787,8 @@ def h_key(slot, k, led, mini=False, mark=None, dim_unmarked=False):
         if mark:
             inner += f'<span class="tag">{mark}</span>'
         return f'<div class="{" ".join(cls)}" style="{style}">{inner}</div>'
+    if r == 4:
+        cls.append("thumb")  # taller cap: thumb keys carry the most actions
     parts = []
     main = k.main
     if k.kind == "trans":

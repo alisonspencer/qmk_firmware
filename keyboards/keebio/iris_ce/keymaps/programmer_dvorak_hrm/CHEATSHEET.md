@@ -10,6 +10,8 @@ Generated from `keymap.c`. Two sheets: **[Layers](#layers)** and **[Combos](#com
 | ▾X | hold |
 | ²X | double-tap |
 | ²▾X | double-tap, then hold |
+| ³X | triple-tap |
+| 4×🔒 | tap 4× to lock that layer (tap once to unlock) |
 | →Layer | switch to that layer (stays) |
 | ▾Layer | layer while held |
 | <sub>one-shot</sub> | applies to the next key only |
@@ -27,7 +29,7 @@ Thumb row: left keys are outer → inner, right keys are inner → outer. The ex
 3. **Sticky home row mods** — Hold a home-row mod on its own for longer than **224 ms** (but under **1.5 s**), let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H. Pressing another key while holding works as a normal mod and arms nothing. Times out after **3 s** like other one-shots.
 4. **Hold-for-Esc/Tab keys** — Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key.
 5. **Hyper / Meh** — Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts.
-6. **One-shot keys** — One-shot layers and mods affect only the next key. Unused one-shots time out after **3 s**. Tap **3×** to lock (tap once more to unlock); a locked one-shot layer then times out like a locked layer (see Layer timeouts), except Shift.
+6. **One-shot keys** — One-shot layers and mods affect only the next key. Unused one-shots time out after **3 s**. Tap **3×** to lock (tap once more to unlock); a locked one-shot layer then times out like a locked layer (see Layer timeouts), except Shift. The right middle thumb Shift key is the exception: it locks on **4×**, because 3× there means Space then one-shot Shift.
 7. **Media key** — The bottom-left Media key is momentary on hold; tap it **3×** to toggle Media on.
 8. **Layer Lock 🔒** — Press while a held layer is on to keep it on after you let go. Press again to unlock.
 9. **Layer timeouts** — A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped 3×) turns off after this long with no key pressed: Media 60 s, Numpad 60 s, Arrows 60 s, Shifted Arrows 60 s, Symbols 60 s, Brackets 60 s, Function Keys 60 s, Shortcuts 60 s. Holds and single one-shot taps work as normal. Base, Shift, Left Hand, Qwerty and Gaming never time out. **⏱ on/off** (Media layer, right outer column, two below BOOT) turns them off for every layer but Media; its LED shows green for on, red for off.
@@ -70,7 +72,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
                           Fn   Sym  Space   Enter Shift   ·
 ```
 
-**1. [Shift](#shift)** — Hold Space or right inner thumb
+**1. [Shift](#shift)** — Hold Space or right inner thumb; tap right middle thumb (4× locks)
 
 ```
  ⇧Tab   "     <     >     P     Y                   F     G     C     R     L     \
@@ -206,7 +208,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
 | **⌫** | **A**<br>▾⇧ | **O**<br>▾⌃ | **E**<br>▾⌥ | **U**<br>▾⌘ | **I**<br>▾Hyper |  |  |  | **D**<br>▾Meh | **H**<br>▾⌘ | **T**<br>▾⌥ | **N**<br>▾⌃ | **S**<br>▾⇧ | **-**<br>▾\_ |
 | **▾Num**<br>²▾Fn | **;** | **Q**<br>▾Esc | **J** | **K**<br>▾Tab | **X** |  |  |  | **B** | **M**<br>▾Tab | **W** | **V**<br>▾Esc | **Z** | **▾Arrows**<br>²▾⇧Arrows |
 | **Media**<br><sub>3× lock</sub> | **/**<br>▾Arrows<br>²▾⇧Arrows | **Brkt**<br><sub>one-shot</sub> | **⌘C**<br>▾⌘X<br>²⌘V<br>²▾⌘Z | · | **⌘S**<br>▾⌘H<br>²⌘Z<br>²▾⇧⌘Z | **Enter**<br>▾Enter<br>²→Media<br>²▾Shortcut |  | **▾Num**<br>²→Arrows<br>²▾Fn | · | · | · | · | **Brkt**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> |
-|  |  |  |  | **Fn**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> | **Space**<br>▾Shift<br>²▾Shortcut |  | **Enter**<br>▾Shift | **Shift**<br>▾Shift<br>²Space<br>²▾Space | · |  |  |  |  |
+|  |  |  |  | **Fn**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> | **Space**<br>▾Shift<br>²▾Shortcut |  | **Enter**<br>▾Shift | **Shift**<br>▾Shift<br>²Space<br>²▾Space<br>³Space+Shift<br>4×🔒 | · |  |  |  |  |
 
 _LEDs: normal RGB effect (no per-key colours)._
 
@@ -217,6 +219,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 - Enter (left middle thumb): double-tap = →Media, double-tap & hold = [Shortcuts](#shortcuts).
 - Num key (right hand, row 4, first key): hold = [Numpad](#numpad), double-tap = →Arrows, double-tap & hold = [Function Keys](#function-keys).
 - Right inner thumb (Enter): hold = [Shift](#shift) layer.
+- Right middle thumb (one-shot Shift): tap = one-shot [Shift](#shift) for the next key, hold = [Shift](#shift) layer, double-tap = Space, triple-tap = Space then one-shot Shift (for `. The`), tap **4×** = lock [Shift](#shift) like Caps Lock (tap once to unlock).
 - Bottom-left pair: `/` key hold = [Arrows](#arrows) (double-tap & hold = [Shifted Arrows](#shifted-arrows)); far-left of row 3 is the Numpad/Fn hold key.
 - Clipboard key: tap Copy, hold Cut, double-tap Paste, double-tap & hold Undo.
 - Save key: tap Save, hold ⌘H, double-tap Undo, double-tap & hold Redo.

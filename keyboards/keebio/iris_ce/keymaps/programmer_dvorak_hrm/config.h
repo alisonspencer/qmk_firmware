@@ -54,6 +54,11 @@
 
 // Tap a one-shot key (OSL/OSM) this many times to lock it on.
 #define ONESHOT_TAP_TOGGLE 3
+// Not a QMK option: tap dances whose tap is a one-shot layer (TD_OSSFT_SPC)
+// lock that layer after this many taps, instead of ONESHOT_TAP_TOGGLE. Must be
+// above 3, since 3 taps there mean "double tap, then one-shot" (see
+// dance_osl_taps() in keymap.c).
+#define OSL_DANCE_LOCK_TAPS 4
 // Tap a TT() key (e.g. TT(_MEDIA)) this many times to toggle its layer on
 // (default 5). https://docs.qmk.fm/keycodes#layer-switching
 #define TAPPING_TOGGLE 3
