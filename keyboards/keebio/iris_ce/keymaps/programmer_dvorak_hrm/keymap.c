@@ -1081,6 +1081,32 @@ static void send_tap_hold_action(uint16_t action, bool pressed) {
   }
 }
 
+// Caps Word for TH_* keys. QMK runs process_record_user() before Caps Word,
+// and the TH_* branch there returns false, so Caps Word never sees these keys:
+// Q, K and M typed lowercase mid-word, and Esc/Tab holds didn't end it. This
+// does what Caps Word would do, using the key's real action (not its LT() tag).
+// https://docs.qmk.fm/features/caps_word#customizing-word-breaking
+static void caps_word_tap_hold(uint16_t action) {
+  if (!is_caps_word_on() || IS_QK_TO(action)) {
+    return; // layer switches don't affect Caps Word, like QMK's own TO()
+  }
+#if CAPS_WORD_IDLE_TIMEOUT > 0
+  caps_word_reset_idle_timer();
+#endif
+  // Shift-only chords (the Shift layer's TH_CAP_* taps, e.g. LSFT(KC_Q)) count
+  // as their letter, so they don't end Caps Word. Low 4 bits: Ctrl/Shift/Alt/Gui.
+  if (IS_QK_MODS(action) && (QK_MODS_GET_MODS(action) & 0x0F) == MOD_LSFT) {
+    action = QK_MODS_GET_BASIC_KEYCODE(action);
+  }
+  const uint8_t mods = get_mods() | get_oneshot_mods();
+  clear_weak_mods();
+  if (!(mods & ~(MOD_MASK_SHIFT | MOD_BIT(KC_RALT))) && caps_word_press_user(action)) {
+    send_keyboard_report(); // applies the weak Shift caps_word_press_user() added
+  } else {
+    caps_word_off();
+  }
+}
+
 // Flow Tap: which keys count as "typing". Same as QMK's default, except TH_*
 // keys are judged by what they really tap (their LT() keycode is only a tag).
 // https://docs.qmk.fm/tap_hold#is-flow-tap-key
@@ -1204,7 +1230,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   update_sticky_hrm(keycode, record); // must run first: sees every key event
   const tap_hold_t *tap_hold = find_tap_hold(keycode);
   if (tap_hold) {
-    send_tap_hold_action(record->tap.count > 0 ? tap_hold->tap : tap_hold->hold, record->event.pressed);
+    const uint16_t action = record->tap.count > 0 ? tap_hold->tap : tap_hold->hold;
+    if (record->event.pressed) {
+      caps_word_tap_hold(action);
+    }
+    send_tap_hold_action(action, record->event.pressed);
     return false;
   }
   // Layer keys that leave a layer on, rerouted through Layer Lock so they

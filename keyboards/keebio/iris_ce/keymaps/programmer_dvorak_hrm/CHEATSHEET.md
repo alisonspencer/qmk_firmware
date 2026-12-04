@@ -586,7 +586,7 @@ One-shot: the layer applies to the next key only. Toggle: stays on until you tur
 |---|---|---|---|
 | **Delete word** | `J` + `K` (previous word ←) | `M` + `W` (next word →) | Left hand deletes the previous word, right hand the next one (⌥ on macOS, Ctrl elsewhere). Hold to repeat. |
 | **Delete** | — | `B` + `M` | Forward Delete (⌦). Hold to repeat. |
-| **Caps Word** | `K` + `M` | *(one key on each hand)* | Types CAPITALS until the next space or non-word key. |
+| **Caps Word** | `K` + `M` | *(one key on each hand)* | Types CAPITALS until the next space or non-word key. Tapping `-` types `_` while it's on, so SNAKE_CASE_NAMES need no hold. |
 
 ## Shortcuts
 

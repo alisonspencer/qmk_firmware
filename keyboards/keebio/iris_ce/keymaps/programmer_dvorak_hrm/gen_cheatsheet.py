@@ -738,7 +738,7 @@ COMBO_GROUPS = [
         dict(what="Delete word", desc="Left hand deletes the previous word, right hand the next one (⌥ on macOS, Ctrl elsewhere). Hold to repeat.",
              combos=["COMBO_DEL_WORD_BACK", "COMBO_DEL_WORD_FWD"]),
         dict(what="Delete", desc="Forward Delete (⌦). Hold to repeat.", combos=["COMBO_DELETE"]),
-        dict(what="Caps Word", desc="Types CAPITALS until the next space or non-word key.",
+        dict(what="Caps Word", desc="Types CAPITALS until the next space or non-word key. Tapping `-` types `_` while it's on, so SNAKE_CASE_NAMES need no hold.",
              combos=["COMBO_CAPS_WORD"]),
     ]),
     ("Shortcuts", "", [
