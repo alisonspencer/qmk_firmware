@@ -6,8 +6,8 @@
 Usage: python3 gen_cheatsheet.py [keymap_dir]   (defaults to this script's folder)
 
 Layouts, tap dances, tap-holds, LED colours, combos and timings are read from
-the source. The per-layer "Get here" text and notes (LAYER_INFO, LAYER_HOW,
-COMBO_INFO, GLOBAL_NOTES, NOTES) are hand-written below. Key positions in that
+the source. Per-layer names and text (LAYERS), COMBO_INFO, GLOBAL_NOTES and
+NOTES are hand-written below. Key positions in that
 text come from where(), so they follow the keymap; what keys *do* is still
 hand-written -- update it when you change behaviour.
 Page styling lives in cheatsheet_template.html.
@@ -205,21 +205,6 @@ W_ARROWS = where("_DVORAK", "TD_ARROWS")
 
 # ---------------------------------------------------------------- labels
 
-LAYER_SHORT = {
-    "_DVORAK": "Base", "_SHIFT": "Shift", "_LEFT_HAND": "Left", "_QWERTY": "Qwerty",
-    "_GAMING_QWERTY": "Game", "_MEDIA": "Media", "_NUMPAD": "Num", "_ARROWS": "Arrows",
-    "_SYMBOLS": "Sym", "_BRACKETS": "Brkt",
-    "_FUNCTION_KEYS": "Fn", "_SHORTCUTS": "Shortcut",
-}
-LAYER_FULL = {
-    "_DVORAK": "Dvorak (base)", "_SHIFT": "Shift", "_LEFT_HAND": "Left Hand",
-    "_QWERTY": "QWERTY", "_GAMING_QWERTY": "Gaming QWERTY", "_MEDIA": "Media",
-    "_NUMPAD": "Numpad", "_ARROWS": "Arrows",
-    "_SYMBOLS": "Symbols", "_BRACKETS": "Brackets", "_FUNCTION_KEYS": "Function Keys",
-    "_SHORTCUTS": "Shortcuts",
-}
-ANCHOR = {k: k.strip("_").lower().replace("_", "-") for k in LAYER_FULL}
-
 BASIC = {
     "KC_QUOTE": "'", "KC_COMMA": ",", "KC_COMM": ",", "KC_DOT": ".", "KC_SLASH": "/",
     "KC_SLSH": "/", "KC_BSLS": "\\", "KC_MINUS": "-", "KC_MINS": "-", "KC_UNDS": "_",
@@ -319,10 +304,10 @@ def action(code):
     if m:
         L = m.group(2)
         if m.group(1) == "MO":
-            return Action(LAYER_SHORT[L], f"{LAYER_FULL[L]} layer while held", True)
+            return Action(LAYERS[L].short, f"{LAYERS[L].full} layer while held", True)
         if m.group(1) == "OSL":
-            return Action(LAYER_SHORT[L], f"one-shot {LAYER_FULL[L]}: next key only", True)
-        return Action("→" + LAYER_SHORT[L], f"switch to {LAYER_FULL[L]}", True)
+            return Action(LAYERS[L].short, f"one-shot {LAYERS[L].full}: next key only", True)
+        return Action("→" + LAYERS[L].short, f"switch to {LAYERS[L].full}", True)
     lab, desc = chord_label(code)
     return Action(lab, desc or lab, False)
 
@@ -402,7 +387,7 @@ def describe(code):
     m = re.fullmatch(r"(OSL|TT|MO|TO|TG)\((_\w+)\)", code)
     if m:
         f, L = m.groups()
-        s, full = LAYER_SHORT[L], LAYER_FULL[L]
+        s, full = LAYERS[L].short, LAYERS[L].full
         if f == "OSL":
             return Key(main=s, hint="one-shot", kind="layer",
                        desc=f"One-shot {full}: next key only (tap {ONESHOT_TAP_TOGGLE}× to lock)")
@@ -459,11 +444,26 @@ def led_name(hsv):
         name = "dim " + name
     return name, emoji
 
-# ---------------------------------------------------------------- per-layer notes
-# Light markup: `code`, **bold**, [[_LAYER]] link.
+# ---------------------------------------------------------------- per-layer text
 
-LAYER_INFO = {
-    "_DVORAK": dict(
+@dataclass
+class Layer:
+    short: str        # tab / chip label
+    full: str         # heading
+    how: str          # one-line "how to get here" for the Overview
+    reach: str        # "Get here" text on the Layers sheet
+    notes: list       # bullet notes on the Layers sheet
+
+def anchor(L):
+    """HTML id / Markdown link target for a layer: _FUNCTION_KEYS -> function-keys."""
+    return L.strip("_").lower().replace("_", "-")
+
+# Everything hand-written about each layer. Order doesn't matter: the sheets
+# follow the keymap's order. Light markup: `code`, **bold**, [[_LAYER]] link.
+LAYERS = {
+    "_DVORAK": Layer(
+        short="Base", full="Dvorak (base)",
+        how="Default layer",
         reach="Default layer. Most other layers have a **→Base** key (often bottom-left) to come back.",
         notes=[
             "Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. Quick same-hand rolls type letters; see **Notes**.",
@@ -478,14 +478,18 @@ LAYER_INFO = {
             "Save key: tap Save, hold ⌘H, double-tap Undo, double-tap & hold Redo.",
             "This is the only layer where most combos work — see the Combos sheet.",
         ]),
-    "_SHIFT": dict(
+    "_SHIFT": Layer(
+        short="Shift", full="Shift",
+        how=f"Hold Space or right inner thumb; tap right middle thumb ({OSL_DANCE_LOCK_TAPS}× locks)",
         reach=f"Hold Space ({W_SPACE}) or Enter ({W_ENTER_R}), or tap the one-shot **Shift** key ({W_OSSFT}).",
         notes=[
             "Letters come out capitalised; home row still holds mods (tap = capital, hold = mod).",
             "Top row gives `\" < >` and `\\`; `;` becomes `:`.",
             "Far left: ⇧Tab, Del, one-shot Fn; **▾Arrows** (tap sticky ⇧ there to select).",
         ]),
-    "_LEFT_HAND": dict(
+    "_LEFT_HAND": Layer(
+        short="Left", full="Left Hand",
+        how="Tap top-left key",
         reach=f"Tap **→Left Hand** ({where('_DVORAK', 'TO(_LEFT_HAND)')}) on Base or Media.",
         notes=[
             "One-handed typing: **tap** a left key for its usual letter, **hold** it for the mirrored right-hand letter (hold `A` → `S`, `E` → `T`, `P` → `G`, …).",
@@ -493,7 +497,9 @@ LAYER_INFO = {
             "Right hand: arrows, Home/End and one-shot mods for the mouse hand.",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
-    "_QWERTY": dict(
+    "_QWERTY": Layer(
+        short="Qwerty", full="QWERTY",
+        how="Media → →Qwerty",
         reach=f"Tap **→Qwerty** on Media ({where('_MEDIA', 'TO(_QWERTY)')}).",
         notes=[
             "Left home row mods need a **double-tap & hold** (single hold does nothing) so QWERTY typing stays safe; right home row mods are normal holds.",
@@ -501,7 +507,9 @@ LAYER_INFO = {
             f"{where('_QWERTY', 'TD_ARROWS').capitalize()}: hold = [[_ARROWS]] (as on [[_GAMING_QWERTY]]).",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
-    "_GAMING_QWERTY": dict(
+    "_GAMING_QWERTY": Layer(
+        short="Game", full="Gaming QWERTY",
+        how="Media → →Game",
         reach=f"Tap **→Game** on Media ({where('_MEDIA', 'TO(_GAMING_QWERTY)')}).",
         notes=[
             "No home row mods, no combos — every key is instant.",
@@ -510,7 +518,9 @@ LAYER_INFO = {
             "⇧ at both ends of the Z row (the right one is Left Shift too). Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right.",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
-    "_MEDIA": dict(
+    "_MEDIA": Layer(
+        short="Media", full="Media",
+        how=f"Hold bottom-left ({TAPPING_TOGGLE}× lock)",
         reach=f"Hold the bottom-left key on Base (tap it {TAPPING_TOGGLE}× to lock), double-tap Enter ({W_ENTER_L}), or hold the **→Base** key on most layers.",
         notes=[
             "Leave with the bottom-left Media key (it unlocks Media and drops you back on Base), or wait out the idle timeout.",
@@ -519,7 +529,9 @@ LAYER_INFO = {
             "LED+/LED− change backlight brightness; 💡 turns all LEDs off and back on.",
             f"**⏱** ({where('_MEDIA', 'LYR_TMO')}) turns layer idle timeouts on/off; see **Notes**.",
         ]),
-    "_NUMPAD": dict(
+    "_NUMPAD": Layer(
+        short="Num", full="Numpad",
+        how="Hold a Num key · W+Z",
         reach=f"Hold a Num key ({W_NUM_L} / {W_NUM_R}). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on.",
         notes=[
             "Same digits on both hands: 7 8 9 / 4 5 6 / 1 2 3 / 0.",
@@ -529,7 +541,9 @@ LAYER_INFO = {
             "`#` key: hold Esc, double-tap & hold → Base.",
             "Combo: 8 + 9 (right) = one-shot Brackets.",
         ]),
-    "_ARROWS": dict(
+    "_ARROWS": Layer(
+        short="Arrows", full="Arrows",
+        how="Hold / (row 4) or far-right row 3 · G+L",
         reach=f"Hold `/` ({W_SLASH}) or the Arrows key ({W_ARROWS}). To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key ({W_NUM_R}).",
         notes=[
             "Built for one hand: every hand has the arrows (ring/middle/index), its own mods on the thumb and pinky, and the select keys around the arrows.",
@@ -539,28 +553,36 @@ LAYER_INFO = {
             "Home/End: tap Home/End, hold ⌥←/⌥→, double-tap ⌘←/⌘→. PgUp/PgDn on the pinky, above and below ⌥.",
             "**Home+End** together (same hand) locks Arrows on, even mid-hold; press them again to unlock. The bottom-left corner key (tap → Base) also leaves. Inner row 4 is plain ⌘; next to it, toward the thumbs: Enter / hold ⌥ (left) and Space / hold ⌥ (right).",
         ]),
-    "_SYMBOLS": dict(
+    "_SYMBOLS": Layer(
+        short="Sym", full="Symbols",
+        how="One-shot Sym key · G+C / G+R",
         reach=f"One-shot key ({where('_DVORAK', 'OSL(_SYMBOLS)', half='L')} / {where('_DVORAK', 'OSL(_SYMBOLS)', half='R')}). Combo `G`+`C` or `G`+`R`.",
         notes=[
             f"One-shot: it turns off after the next key. Tap the one-shot key {ONESHOT_TAP_TOGGLE}× to lock it.",
             "Inner keys: `?` hold Tab, `/` hold Esc (double-tap `\\`), `\\` hold Esc, `#` hold Tab.",
             "Thumbs: Enter keys (hold ⇧Enter, double-tap ⌘Enter) and Space (hold Tab).",
         ]),
-    "_BRACKETS": dict(
+    "_BRACKETS": Layer(
+        short="Brkt", full="Brackets",
+        how="One-shot Brkt key · R→C",
         reach=f"One-shot key ({where('_DVORAK', 'OSL(_BRACKETS)', half='L')} / {where('_DVORAK', 'OSL(_BRACKETS)', half='R')}). Combo `R` then `C` (in that order), or 8+9 on Numpad.",
         notes=[
             "Pairs read left→right: `< >`, `( )`, `{ }`, `[ ]`.",
             "Hold `{ }` for `< >`; on the right, hold `( )` for `{ }`.",
             "Inner keys: `+`, `-`, `#` (hold Esc).",
         ]),
-    "_FUNCTION_KEYS": dict(
+    "_FUNCTION_KEYS": Layer(
+        short="Fn", full="Function Keys",
+        how="2×▾ a Num key · ;+P",
         reach=f"Double-tap & hold a Num key ({W_NUM_L} / {W_NUM_R}). One-shot key on Base ({where('_DVORAK', 'OSL(_FUNCTION_KEYS)')}) or Shift ({where('_SHIFT', 'OSL(_FUNCTION_KEYS)')}). Combo `;`+`P`.",
         notes=[
             "Left: F1–F12 (home row holds mods); right: F13–F24.",
             "F6 key: hold ⌘, double-tap & hold ⌘F6. F12 (inner): hold Esc.",
             "Left thumbs: ⌥, and a key that is ⇧ on hold / ⌃ on double-tap & hold.",
         ]),
-    "_SHORTCUTS": dict(
+    "_SHORTCUTS": Layer(
+        short="Shortcut", full="Shortcuts",
+        how="2×▾ Enter (above left thumbs) or Space",
         reach=f"Double-tap & hold Enter ({W_ENTER_L}) or Space ({W_SPACE}).",
         notes=[
             "macOS shortcuts. New tab key: hold to reopen a closed tab. Undo key: hold to redo.",
@@ -683,21 +705,6 @@ COMBO_INFO = {
     "COMBO_NUMPAD": dict(layer="_DVORAK", what="Num (one-shot)", desc="One-shot [[_NUMPAD]] layer"),
     "COMBO_NUM_BRACKETS": dict(layer="_NUMPAD", half="R", what="Brkt (one-shot)", desc="One-shot [[_BRACKETS]] from the numpad. Uses the right-hand 8 and 9 (left 8 + right 9 also counts)."),
 }
-LAYER_HOW = {
-    "_DVORAK": "Default layer",
-    "_SHIFT": f"Hold Space or right inner thumb; tap right middle thumb ({OSL_DANCE_LOCK_TAPS}× locks)",
-    "_LEFT_HAND": "Tap top-left key",
-    "_QWERTY": "Media → →Qwerty",
-    "_GAMING_QWERTY": "Media → →Game",
-    "_MEDIA": f"Hold bottom-left ({TAPPING_TOGGLE}× lock)",
-    "_NUMPAD": "Hold a Num key · W+Z",
-    "_ARROWS": "Hold / (row 4) or far-right row 3 · G+L",
-    "_SYMBOLS": "One-shot Sym key · G+C / G+R",
-    "_BRACKETS": "One-shot Brkt key · R→C",
-    "_FUNCTION_KEYS": "2×▾ a Num key · ;+P",
-    "_SHORTCUTS": "2×▾ Enter (above left thumbs) or Space",
-}
-
 COMBO_RULES = [
     f"Press the keys together: all within **{COMBO_TERM} ms** of the first one.",
     f"Base-layer combos only fire after a short pause (**{COMBO_IDLE_MS} ms**) since your last key, so rolls like *cr* in “create” stay letters. Pause a beat, then chord.",
@@ -732,11 +739,14 @@ def layer_keys(layer):
     return out
 
 ORDER = list(LAYOUTS)
+missing, extra = set(ORDER) - set(LAYERS), set(LAYERS) - set(ORDER)
+if missing or extra:
+    sys.exit(f"gen_cheatsheet: LAYERS out of sync with keymap.c (missing {sorted(missing)}, unknown {sorted(extra)})")
 
 # ---------------------------------------------------------------- markdown
 
 def md_inline(s):
-    s = re.sub(r"\[\[(_\w+)\]\]", lambda m: f"[{LAYER_FULL[m.group(1)]}](#{ANCHOR[m.group(1)]})", s)
+    s = re.sub(r"\[\[(_\w+)\]\]", lambda m: f"[{LAYERS[m.group(1)].full}](#{anchor(m.group(1))})", s)
     return s
 
 def md_esc(s):
@@ -816,19 +826,19 @@ def build_md():
             colour = f"{led_name(top)[1]} {led_name(top)[0]}"
         else:
             colour = "RGB effect"
-        out.append(f"| [{LAYER_FULL[L]}](#{ANCHOR[L]}) | {colour} | {md_inline(LAYER_INFO[L]['reach'])} |")
+        out.append(f"| [{LAYERS[L].full}](#{anchor(L)}) | {colour} | {md_inline(LAYERS[L].reach)} |")
     out += ["", "---", "", "# Overview", "",
             "Tap labels only (▾ = hold-only key, ▽ = same as Base, · = nothing). Full details in [Layers](#layers).", ""]
     for n, L in enumerate(ORDER):
-        out += [f"**{n}. [{LAYER_FULL[L]}](#{ANCHOR[L]})** — {md_esc(LAYER_HOW[L])}", "", "```"]
+        out += [f"**{n}. [{LAYERS[L].full}](#{anchor(L)})** — {md_esc(LAYERS[L].how)}", "", "```"]
         out += md_compact(L)
         out += ["```", ""]
     out += ["---", "", "# Layers", ""]
     for n, L in enumerate(ORDER):
-        info = LAYER_INFO[L]
-        out += [f'<a id="{ANCHOR[L]}"></a>', "", f"## {n}. {LAYER_FULL[L]}", "",
-                f"**Get here:** {md_inline(info['reach'])}", "", md_board(L), "", md_leds(L), "", "**Notes**", ""]
-        out += [f"- {md_inline(x)}" for x in info["notes"]]
+        info = LAYERS[L]
+        out += [f'<a id="{anchor(L)}"></a>', "", f"## {n}. {LAYERS[L].full}", "",
+                f"**Get here:** {md_inline(info.reach)}", "", md_board(L), "", md_leds(L), "", "**Notes**", ""]
+        out += [f"- {md_inline(x)}" for x in info.notes]
         out += ["", "[↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)", "", "---", ""]
     out += ["# Combos", "", "Press the keys of a combo at the same time.", ""]
     out += [f"- {md_inline(x)}" for x in COMBO_RULES]
@@ -836,7 +846,7 @@ def build_md():
     for name, keys, act in COMBOS:
         ci = COMBO_INFO[name]
         labs, where = combo_key_labels(ci["layer"], keys, ci.get("half"))
-        out.append(f"| {' + '.join(f'`{l}`' for l in labs)} | **{md_esc(ci['what'])}** | {LAYER_SHORT[ci['layer']]} | {where} | {md_inline(ci['desc'])} |")
+        out.append(f"| {' + '.join(f'`{l}`' for l in labs)} | **{md_esc(ci['what'])}** | {LAYERS[ci['layer']].short} | {where} | {md_inline(ci['desc'])} |")
     out += ["", "### Where they sit", "", "Base layer, combo keys marked with the combo's letter:", "", "```"]
     out += combo_ascii()
     out += ["```", "", "---", "", "# Notes", ""]
@@ -917,7 +927,7 @@ def h_inline(s):
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"\*(.+?)\*", r"<i>\1</i>", s)
-    s = re.sub(r"\[\[(_\w+)\]\]", lambda m: f'<a href="#{ANCHOR[m.group(1)]}" data-sheet="layers">{LAYER_FULL[m.group(1)]}</a>', s)
+    s = re.sub(r"\[\[(_\w+)\]\]", lambda m: f'<a href="#{anchor(m.group(1))}" data-sheet="layers">{LAYERS[m.group(1)].full}</a>', s)
     return s
 
 def h_key(slot, k, led, mini=False, mark=None, dim_unmarked=False):
@@ -996,14 +1006,14 @@ def build_html():
     for n, L in enumerate(ORDER):
         acc = layer_accent(L)
         dot = f'<i style="--led:{led_rgb(acc)}"></i>' if acc else '<i class="rgb"></i>'
-        nav.append(f'<a href="#{ANCHOR[L]}" data-sheet="layers">{dot}{html.escape(LAYER_SHORT[L])}</a>')
-        info = LAYER_INFO[L]
+        nav.append(f'<a href="#{anchor(L)}" data-sheet="layers">{dot}{html.escape(LAYERS[L].short)}</a>')
+        info = LAYERS[L]
         style = f' style="--acc:{led_rgb(acc)}"' if acc else ""
-        notes = "".join(f"<li>{h_inline(x)}</li>" for x in info["notes"])
+        notes = "".join(f"<li>{h_inline(x)}</li>" for x in info.notes)
         sections.append(f'''
-<section class="layer" id="{ANCHOR[L]}"{style}>
-  <header><span class="num">{n}</span><h2>{html.escape(LAYER_FULL[L])}</h2></header>
-  <p class="reach"><b>Get here:</b> {h_inline(info["reach"])}</p>
+<section class="layer" id="{anchor(L)}"{style}>
+  <header><span class="num">{n}</span><h2>{html.escape(LAYERS[L].full)}</h2></header>
+  <p class="reach"><b>Get here:</b> {h_inline(info.reach)}</p>
   {h_board(L)}
   <p class="detail" aria-live="polite">Tap or hover a key for its full behaviour.</p>
   {h_leds(L)}
@@ -1019,9 +1029,9 @@ def build_html():
         dot = f'<i style="--led:{led_rgb(acc)}"></i>' if acc else '<i class="rgb"></i>'
         ov_cards.append(f'''
 <div class="combo ovcard">
-  <div class="ctop"><a class="ovname" href="#{ANCHOR[L]}" data-sheet="layers"><span class="ovnum">{n}</span>{html.escape(LAYER_FULL[L])}</a><span class="ovdot">{dot}</span></div>
+  <div class="ctop"><a class="ovname" href="#{anchor(L)}" data-sheet="layers"><span class="ovnum">{n}</span>{html.escape(LAYERS[L].full)}</a><span class="ovdot">{dot}</span></div>
   {h_board(L, mini=True, extra="ov")}
-  <p class="cmeta">{html.escape(LAYER_HOW[L])}</p>
+  <p class="cmeta">{html.escape(LAYERS[L].how)}</p>
 </div>''')
 
     combo_cards = []
@@ -1035,7 +1045,7 @@ def build_html():
   <div class="ctop"><div class="ckeys">{kb}</div><div class="cwhat">→ {html.escape(ci["what"])}</div></div>
   {h_board(ci["layer"], mini=True, marks=marks, dim_unmarked=False)}
   <p class="cdesc">{h_inline(ci["desc"])}</p>
-  <p class="cmeta">Layer: <b>{LAYER_FULL[ci["layer"]]}</b> · {html.escape(where)}</p>
+  <p class="cmeta">Layer: <b>{LAYERS[ci["layer"]].full}</b> · {html.escape(where)}</p>
 </div>''')
     rules = "".join(f"<li>{h_inline(x)}</li>" for x in COMBO_RULES)
 
