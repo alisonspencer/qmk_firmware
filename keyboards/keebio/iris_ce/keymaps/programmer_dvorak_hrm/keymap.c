@@ -29,7 +29,6 @@ enum tap_dance_codes {
   DANCE_ENT_SHORTCUTS,
   DANCE_ARROWS,
   DANCE_NUM_ARROWS,
-  DANCE_ENT_SHIFT,
   DANCE_A_S,
   DANCE_O_N,
   DANCE_E_T,
@@ -83,7 +82,6 @@ static void layer_timeout_init(void);
 #define TD_ENT_SHORTCUTS  TD(DANCE_ENT_SHORTCUTS)
 #define TD_ARROWS         TD(DANCE_ARROWS)
 #define TD_NUM_ARROWS     TD(DANCE_NUM_ARROWS)
-#define TD_ENT_SHIFT      TD(DANCE_ENT_SHIFT)
 #define TD_A_S            TD(DANCE_A_S)
 #define TD_O_N            TD(DANCE_O_N)
 #define TD_E_T            TD(DANCE_E_T)
@@ -117,6 +115,13 @@ static void layer_timeout_init(void);
 #define TD_SFT_ALT        TD(DANCE_SFT_ALT)
 #define TD_F6_GUI         TD(DANCE_F6_GUI)
 #define TD_SFT_CTL        TD(DANCE_SFT_CTL)
+
+// Right thumb: tap Enter, hold Shift layer. A real layer-tap rather than a tap
+// dance, so core's Permissive Hold applies: press it, tap a letter, release ->
+// Shift+letter, even if done faster than the tapping term. (A tap dance
+// settles as a tap whenever another key interrupts it, so a quick shift sent
+// Enter.) Rolling off it (release it before the letter) still sends Enter.
+#define LT_ENT_SHIFT      LT(_SHIFT, KC_ENTER)
 
 // Tap/hold keys: TH_<tap>_<hold>. The LT() layer number is only a unique tag,
 // it is not a layer -- the real tap/hold behaviour lives in the tap_holds table.
@@ -186,7 +191,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      TT(_MEDIA),     TD_SLSH_ARROWS, OSL(_BRACKETS), TD_CLIPBOARD,  XXXXXXX,     TD_SAVE_UNDO,     TD_ENT_SHORTCUTS,      TD_NUM_ARROWS, XXXXXXX, XXXXXXX,      XXXXXXX,     XXXXXXX,      OSL(_BRACKETS), OSL(_SYMBOLS),
   //└───────────────┴───────────────┴───────────────┴─────────────┴──────────────┴─────────────────┴─────────────┘       └────────┴──────────────┴─────────────┴─────────────┴─────────────┴───────────────┴──────────────┘
   //                                      ┌───────────────────────┬──────────────┬─────────────────┐                              ┌──────────────┬─────────────┬─────────────┐
-                                            OSL(_FUNCTION_KEYS),   OSL(_SYMBOLS),  TD_SPC_SHIFT,                                   OSL(_SHIFT),   TD_ENT_SHIFT,   XXXXXXX
+                                            OSL(_FUNCTION_KEYS),   OSL(_SYMBOLS),  TD_SPC_SHIFT,                                   OSL(_SHIFT),   LT_ENT_SHIFT,   XXXXXXX
   //                                      └───────────────────────┴──────────────┴─────────────────┘                              └──────────────┴─────────────┴─────────────┘
   ),
 
@@ -805,7 +810,6 @@ tap_dance_action_t tap_dance_actions[] = {
   [DANCE_ENT_SHORTCUTS] = DANCE(KC_ENTER,    KC_ENTER,       TO(_MEDIA),     MO(_SHORTCUTS)),
   [DANCE_ARROWS]        = DANCE(KC_NO,       MO(_ARROWS),    KC_NO,          MO(_SHIFTED_ARROWS)),
   [DANCE_NUM_ARROWS]    = DANCE(KC_NO,       MO(_NUMPAD),    TO(_ARROWS),    MO(_FUNCTION_KEYS)),
-  [DANCE_ENT_SHIFT]     = DANCE(KC_ENTER,    MO(_SHIFT),     KC_ENTER,       KC_SPACE),
   [DANCE_A_S]           = DANCE(KC_A,        KC_S,           KC_A,           KC_LEFT_SHIFT),
   [DANCE_O_N]           = DANCE(KC_O,        KC_N,           KC_O,           KC_RIGHT_CTRL),
   [DANCE_E_T]           = DANCE(KC_E,        KC_T,           KC_E,           KC_RIGHT_ALT),
@@ -958,7 +962,6 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
   switch (keycode) {
     case TD_SPC_SHIFT:
     case TD_ENT_SHORTCUTS:
-    case TD_ENT_SHIFT:
     case TD_ENT_NUM:
     case TD_ENT_L:
     case TD_ENT_R:

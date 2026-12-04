@@ -206,7 +206,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
 | **⌫** | **A**<br>▾⇧ | **O**<br>▾⌃ | **E**<br>▾⌥ | **U**<br>▾⌘ | **I**<br>▾Hyper |  |  |  | **D**<br>▾Meh | **H**<br>▾⌘ | **T**<br>▾⌥ | **N**<br>▾⌃ | **S**<br>▾⇧ | **-**<br>▾\_ |
 | **▾Num**<br>²▾Fn | **;** | **Q**<br>▾Esc | **J** | **K**<br>▾Tab | **X** |  |  |  | **B** | **M**<br>▾Tab | **W** | **V**<br>▾Esc | **Z** | **▾Arrows**<br>²▾⇧Arrows |
 | **Media**<br><sub>3× lock</sub> | **/**<br>▾Arrows<br>²▾⇧Arrows | **Brkt**<br><sub>one-shot</sub> | **⌘C**<br>▾⌘X<br>²⌘V<br>²▾⌘Z | · | **⌘S**<br>▾⌘H<br>²⌘Z<br>²▾⇧⌘Z | **Enter**<br>▾Enter<br>²→Media<br>²▾Shortcut |  | **▾Num**<br>²→Arrows<br>²▾Fn | · | · | · | · | **Brkt**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> |
-|  |  |  |  | **Fn**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> | **Space**<br>▾Shift<br>²▾Shortcut |  | **Shift**<br><sub>one-shot</sub> | **Enter**<br>▾Shift<br>²▾Space | · |  |  |  |  |
+|  |  |  |  | **Fn**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> | **Space**<br>▾Shift<br>²▾Shortcut |  | **Shift**<br><sub>one-shot</sub> | **Enter**<br>▾Shift | · |  |  |  |  |
 
 _LEDs: normal RGB effect (no per-key colours)._
 

@@ -71,6 +71,10 @@ th_block = clean[clean.index("tap_holds[] = {"):]
 th_block = th_block[:th_block.index("};")]
 for m in re.finditer(r"\{(TH_\w+),\s*([^,]+?(?:\([^)]*\))?),\s*(.+?)\}\s*,", th_block):
     TAPHOLD[m.group(1)] = (m.group(2).strip(), m.group(3).strip())
+# Real layer-taps aliased with #define, e.g. LT_ENT_SHIFT -> LT(_SHIFT, KC_ENTER).
+# (TH_* keys use numeric LT() tags and are handled by tap_holds above.)
+for m in re.finditer(r"#define\s+(\w+)\s+LT\((_\w+),\s*(\w+)\)", clean):
+    TAPHOLD[m.group(1)] = (m.group(3), f"MO({m.group(2)})")
 
 LEDS = {}
 led_block = clean[clean.index("ledmap[]"):]
