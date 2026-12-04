@@ -32,7 +32,7 @@ Thumb row: left keys are outer → inner, right keys are inner → outer. The ex
 6. **One-shot keys** — One-shot layers and mods affect only the next key. Unused one-shots time out after **3 s**. Tap **3×** to lock (tap once more to unlock); a locked one-shot layer then times out like a locked layer (see Layer timeouts), except Shift. The right middle thumb Shift key is the exception: it locks on **4×**, because 3× there means Space then one-shot Shift.
 7. **Media key** — The bottom-left Media key is momentary on hold; tap it **3×** to toggle Media on.
 8. **Layer Lock 🔒** — Press while a held layer is on to keep it on after you let go. Press again to unlock.
-9. **Layer timeouts** — A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped 3×) turns off after this long with no key pressed: Media 60 s, Numpad 60 s, Arrows 60 s, Shifted Arrows 60 s, Symbols 60 s, Brackets 60 s, Function Keys 60 s, Shortcuts 60 s. Holds and single one-shot taps work as normal. Base, Shift, Left Hand, Qwerty and Gaming never time out. **⏱ on/off** (Media layer, right outer column, two below BOOT) turns them off for every layer but Media; its LED shows green for on, red for off.
+9. **Layer timeouts** — A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped 3×) turns off after this long with no key pressed: Media 60 s, Numpad 60 s, Arrows 60 s, Symbols 60 s, Brackets 60 s, Function Keys 60 s, Shortcuts 60 s. Holds and single one-shot taps work as normal. Base, Shift, Left Hand, Qwerty and Gaming never time out. **⏱ on/off** (Media layer, right outer column, two below BOOT) turns them off for every layer but Media; its LED shows green for on, red for off.
 10. **Tap dances** — Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`).
 11. **Transparent keys ▽** — Fall through to the Base layer key in the same spot, so thumbs usually still work as on Base.
 12. **Shortcuts** — ⌘ shortcuts assume macOS.
@@ -49,8 +49,7 @@ Thumb row: left keys are outer → inner, right keys are inner → outer. The ex
 | [Gaming QWERTY](#gaming-qwerty) | 🟥 red | Media layer → left column, 3rd key (**→Game**). |
 | [Media](#media) | 🟦 blue | Hold the bottom-left key on Base (tap it 3× to lock), double-tap the left inner Enter, or hold the **→Base** key on most layers. |
 | [Numpad](#numpad) | 🟪 purple | Hold the far-left key of row 3 or the Num key (right hand, row 4, first key). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on. |
-| [Arrows](#arrows) | 🟩 pale lime | Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the Num key (right hand, row 4, first key) (→Arrows) or use combo `G`+`L` to make it stick. |
-| [Shifted Arrows](#shifted-arrows) | 🟩 pale lime | Double-tap & hold an Arrows key, hold the ⇧Arrows key on Shift, or tap the inner row-3 key on Arrows. |
+| [Arrows](#arrows) | 🟩 pale lime | Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the Num key (right hand, row 4, first key) (→Arrows) or use combo `G`+`L` to make it stick. Double-tap & hold `/` or the far-right row-3 key (or hold **▾Arrows⇧** on Shift) to arrive with sticky ⇧ already on. |
 | [Symbols](#symbols) | 🟦 teal | One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`C` or `G`+`R`. |
 | [Brackets](#brackets) | 🟦 teal | One-shot: row 4 ring key on the left, or row 4 2nd-from-right. Combo `R` then `C` (in that order), or 8+9 on Numpad. |
 | [Function Keys](#function-keys) | 🟦 teal | Double-tap & hold the far-left row-3 key or the Num key (right hand, row 4, first key). One-shot from Shift (far left, row 3). Combo `;`+`P`. |
@@ -78,7 +77,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
  ⇧Tab   "     <     >     P     Y                   F     G     C     R     L     \
  Del    A     O     E     U     I                   D     H     T     N     S     ▽
   Fn    :     Q     J     K     X                   B     M     W     V     Z     ▽
-→Base ▾⇧Arr   ▽     ▽     ·     ▽     ▽       ▽     ·     ·     ·     ·     ▽     ▽
+→Base ▾Arro   ▽     ▽     ·     ▽     ▽       ▽     ·     ·     ·     ·     ▽     ▽
                           ▽     ▽     ▽       ▽     ▽     ·
 ```
 
@@ -137,22 +136,12 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
 ```
  Del    🔒    Home   ↑    End   PgUp                PgUp  Home   ↑    End    🔒     ⌫
   ⌫     ⌥     ←     ↓     →    PgDn                PgDn   ←     ↓     →     ⌥     ⌫
-  ·     ⇧     ·    Sel    ·   →⇧Arr               →⇧Arr   ·    Sel    ·     ⇧     ▽
+  ·     ·    Sel    ⇧    Sel    ⇧                   ⇧    Sel    ⇧    Sel    ·     ▽
 →Base   ▽     ·     ▽     ·   →Base   ▽       ▽   →Base   ·     ·     ·     ·     ▽
                           ⌃     ⌥   Space   Enter   ⌥     ⌃
 ```
 
-**8. [Shifted Arrows](#shifted-arrows)** — 2×▾ an Arrows key
-
-```
- Del    🔒    Home   ⇧↑   End   PgUp                PgUp  Home   ⇧↑   End    🔒    Del
-  ⌫     ⌥     ⇧←    ⇧↓    ⇧→   PgDn                PgDn   ⇧←    ⇧↓    ⇧→    ⌥     ⌫
-  ·     ·     ·    Sel    ·   →Arro               →Arro   ·    Sel    ·     ·     ▽
-→Base   ▽     ·     ·     ·   →Base   ▽       ▽   →Base   ·     ·     ·     ·     ▽
-                          ⌃     ⌥   Space     ▽     ⌥     ⌃
-```
-
-**9. [Symbols](#symbols)** — One-shot Sym key · G+C / G+R
+**8. [Symbols](#symbols)** — One-shot Sym key · G+C / G+R
 
 ```
   /     ^     ~     #     *     %                   %     &     |     *     ^     ▽
@@ -162,7 +151,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
                           ▽   Enter   ▽     Enter Space   ·
 ```
 
-**10. [Brackets](#brackets)** — One-shot Brkt key · R→C
+**9. [Brackets](#brackets)** — One-shot Brkt key · R→C
 
 ```
  Del    🔒     ·     {     }     +                   +     {     }     ·     🔒    Del
@@ -172,7 +161,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
                           ▽     ▽   Space     ▽     ▽     ·
 ```
 
-**11. [Function Keys](#function-keys)** — 2×▾ a Num key · ;+P
+**10. [Function Keys](#function-keys)** — 2×▾ a Num key · ;+P
 
 ```
   ·    ⇧F6    F8    F7    F9   F10                  ▽    F20   F21   F22   F23    ▽
@@ -182,7 +171,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
                           ⌥     ▽     ▾⇧      ▽     ▽     ·
 ```
 
-**12. [Shortcuts](#shortcuts)** — 2×▾ left middle thumb (Enter) · 2×▾ Space
+**11. [Shortcuts](#shortcuts)** — 2×▾ left middle thumb (Enter) · 2×▾ Space
 
 ```
   ·     ·     ⌘T    ⌘P    ⌘R    ⌘H                  ·     ·     ·     ·     ·     ·
@@ -206,8 +195,8 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **→Left** | **'** | **,** | **.** | **P** | **Y** |  |  |  | **F** | **G** | **C** | **R** | **L** | **/**<br>▾\\ |
 | **⌫** | **A**<br>▾⇧ | **O**<br>▾⌃ | **E**<br>▾⌥ | **U**<br>▾⌘ | **I**<br>▾Hyper |  |  |  | **D**<br>▾Meh | **H**<br>▾⌘ | **T**<br>▾⌥ | **N**<br>▾⌃ | **S**<br>▾⇧ | **-**<br>▾\_ |
-| **▾Num**<br>²▾Fn | **;** | **Q**<br>▾Esc | **J** | **K**<br>▾Tab | **X** |  |  |  | **B** | **M**<br>▾Tab | **W** | **V**<br>▾Esc | **Z** | **▾Arrows**<br>²▾⇧Arrows |
-| **Media**<br><sub>3× lock</sub> | **/**<br>▾Arrows<br>²▾⇧Arrows | **Brkt**<br><sub>one-shot</sub> | **⌘C**<br>▾⌘X<br>²⌘V<br>²▾⌘Z | · | **⌘S**<br>▾⌘H<br>²⌘Z<br>²▾⇧⌘Z | **Enter**<br>▾Enter<br>²→Media<br>²▾Shortcut |  | **▾Num**<br>²→Arrows<br>²▾Fn | · | · | · | · | **Brkt**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> |
+| **▾Num**<br>²▾Fn | **;** | **Q**<br>▾Esc | **J** | **K**<br>▾Tab | **X** |  |  |  | **B** | **M**<br>▾Tab | **W** | **V**<br>▾Esc | **Z** | **▾Arrows**<br>²▾Arrows⇧ |
+| **Media**<br><sub>3× lock</sub> | **/**<br>▾Arrows<br>²▾Arrows⇧ | **Brkt**<br><sub>one-shot</sub> | **⌘C**<br>▾⌘X<br>²⌘V<br>²▾⌘Z | · | **⌘S**<br>▾⌘H<br>²⌘Z<br>²▾⇧⌘Z | **Enter**<br>▾Enter<br>²→Media<br>²▾Shortcut |  | **▾Num**<br>²→Arrows<br>²▾Fn | · | · | · | · | **Brkt**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> |
 |  |  |  |  | **Fn**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> | **Space**<br>▾Shift<br>²▾Shortcut |  | **Enter**<br>▾Shift | **Shift**<br>▾Shift<br>²Space<br>²▾Space<br>³Space+Shift<br>4×🔒 | · |  |  |  |  |
 
 _LEDs: normal RGB effect (no per-key colours)._
@@ -220,7 +209,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 - Num key (right hand, row 4, first key): hold = [Numpad](#numpad), double-tap = →Arrows, double-tap & hold = [Function Keys](#function-keys).
 - Right inner thumb (Enter): hold = [Shift](#shift) layer.
 - Right middle thumb (one-shot Shift): tap = one-shot [Shift](#shift) for the next key, hold = [Shift](#shift) layer, double-tap = Space, triple-tap = Space then one-shot Shift (for `. The`), tap **4×** = lock [Shift](#shift) like Caps Lock (tap once to unlock).
-- Bottom-left pair: `/` key hold = [Arrows](#arrows) (double-tap & hold = [Shifted Arrows](#shifted-arrows)); far-left of row 3 is the Numpad/Fn hold key.
+- Bottom-left pair: `/` key hold = [Arrows](#arrows) (double-tap & hold = [Arrows](#arrows) with sticky ⇧ on); far-left of row 3 is the Numpad/Fn hold key.
 - Clipboard key: tap Copy, hold Cut, double-tap Paste, double-tap & hold Undo.
 - Save key: tap Save, hold ⌘H, double-tap Undo, double-tap & hold Redo.
 - This is the only layer where most combos work — see the Combos sheet.
@@ -240,7 +229,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **⇧Tab**<br><sub>Back-tab</sub> | **"** | **&lt;** | **&gt;** | **P** | **Y** |  |  |  | **F** | **G** | **C** | **R** | **L** | **\\** |
 | **Del** | **A**<br>▾⇧ | **O**<br>▾⌃ | **E**<br>▾⌥ | **U**<br>▾⌘ | **I** |  |  |  | **D** | **H**<br>▾⌘ | **T**<br>▾⌥ | **N**<br>▾⌃ | **S**<br>▾⇧ | ▽ - |
 | **Fn**<br><sub>one-shot</sub> | **:** | **Q** | **J** | **K** | **X** |  |  |  | **B** | **M** | **W** | **V** | **Z** | ▽ ▾Arrows |
-| **→Base** | **▾⇧Arrows** | ▽ Brkt | ▽ ⌘C | · | ▽ ⌘S | ▽ Enter |  | ▽ ▾Num | · | · | · | · | ▽ Brkt | ▽ Sym |
+| **→Base** | **▾Arrows⇧** | ▽ Brkt | ▽ ⌘C | · | ▽ ⌘S | ▽ Enter |  | ▽ ▾Num | · | · | · | · | ▽ Brkt | ▽ Sym |
 |  |  |  |  | ▽ Fn | ▽ Sym | ▽ Space |  | ▽ Enter | ▽ Shift | · |  |  |  |  |
 
 _LEDs: normal RGB effect (no per-key colours)._
@@ -249,7 +238,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 - Letters come out capitalised; home row still holds mods (tap = capital, hold = mod).
 - Top row gives `" < >` and `\`; `;` becomes `:`.
-- Far left: ⇧Tab, Del, one-shot Fn; **▾⇧Arrows** for shift-selecting.
+- Far left: ⇧Tab, Del, one-shot Fn; **▾Arrows⇧** (Arrows with sticky ⇧ on) for shift-selecting.
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
 
@@ -296,8 +285,8 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **Del** | **Q** | **W** | **E** | **R** | **T** |  |  |  | **Y** | **U** | **I** | **O** | **P** | **\\** |
 | **⌫** | **A**<br>²▾⇧ | **S**<br>²▾⌃ | **D**<br>²▾⌥ | **F**<br>²▾⌘ | **G** |  |  |  | **H** | **J**<br>▾⌘ | **K**<br>▾⌥ | **L**<br>▾⌃ | **;**<br>▾⇧ | **'** |
 | **⇧** | **Z** | **X** | **C** | **V** | **B** |  |  |  | **N** | **M** | **,** | **.** | **/** | **⇧** |
-| **→Base**<br>▾→Media | **▾Arrows**<br>²▾⇧Arrows | ▽ Brkt | ▽ ⌘C | **⌥**<br><sub>one-shot</sub> | **⌘**<br><sub>one-shot</sub> | ▽ Enter |  | ▽ ▾Num | **⌘**<br><sub>one-shot</sub> | **⌥**<br><sub>one-shot</sub> | · | · | ▽ Brkt | ▽ Sym |
-|  |  |  |  | ▽ Fn | **Enter**<br>▾Tab | **Space**<br>▾⇧ |  | **Enter**<br>▾⇧ | ▽ Shift | **▾Arrows**<br>²▾⇧Arrows |  |  |  |  |
+| **→Base**<br>▾→Media | **▾Arrows**<br>²▾Arrows⇧ | ▽ Brkt | ▽ ⌘C | **⌥**<br><sub>one-shot</sub> | **⌘**<br><sub>one-shot</sub> | ▽ Enter |  | ▽ ▾Num | **⌘**<br><sub>one-shot</sub> | **⌥**<br><sub>one-shot</sub> | · | · | ▽ Brkt | ▽ Sym |
+|  |  |  |  | ▽ Fn | **Enter**<br>▾Tab | **Space**<br>▾⇧ |  | **Enter**<br>▾⇧ | ▽ Shift | **▾Arrows**<br>²▾Arrows⇧ |  |  |  |  |
 
 **LEDs**
 
@@ -308,7 +297,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 - Left home row mods need a **double-tap & hold** (single hold does nothing) so QWERTY typing stays safe; right home row mods are normal holds.
 - Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right, same spots as [Gaming QWERTY](#gaming-qwerty).
-- Right outer thumb: hold = [Arrows](#arrows), double-tap & hold = [Shifted Arrows](#shifted-arrows) (as on [Gaming QWERTY](#gaming-qwerty)).
+- Right outer thumb: hold = [Arrows](#arrows), double-tap & hold = [Arrows](#arrows) with sticky ⇧ on (as on [Gaming QWERTY](#gaming-qwerty)).
 - Leave with the bottom-left key: tap → Base, hold → Media.
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
@@ -327,7 +316,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **⌫** | **A** | **S** | **D** | **F** | **G** |  |  |  | **H** | **J** | **K** | **L** | **;** | **'** |
 | **⇧** | **Z** | **X** | **C** | **V** | **B** |  |  |  | **N** | **M** | **,** | **.** | **/** | **⇧** |
 | **→Base**<br>▾→Media | ▽ / | ▽ Brkt | ▽ ⌘C | **⌥**<br><sub>one-shot</sub> | **⌘**<br><sub>one-shot</sub> | ▽ Enter |  | ▽ ▾Num | **⌘**<br><sub>one-shot</sub> | **⌥**<br><sub>one-shot</sub> | · | · | ▽ Brkt | ▽ Sym |
-|  |  |  |  | ▽ Fn | **Enter**<br>²▾Num | **Space** |  | ▽ Enter | ▽ Shift | **▾Arrows**<br>²▾⇧Arrows |  |  |  |  |
+|  |  |  |  | ▽ Fn | **Enter**<br>²▾Num | **Space** |  | ▽ Enter | ▽ Shift | **▾Arrows**<br>²▾Arrows⇧ |  |  |  |  |
 
 **LEDs**
 
@@ -338,7 +327,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 - No home row mods, no combos — every key is instant.
 - Left middle thumb: tap Enter, double-tap & hold = [Numpad](#numpad).
-- Right outer thumb: hold = [Arrows](#arrows), double-tap & hold = [Shifted Arrows](#shifted-arrows).
+- Right outer thumb: hold = [Arrows](#arrows), double-tap & hold = [Arrows](#arrows) with sticky ⇧ on.
 - ⇧ at both ends of the Z row (the right one is Left Shift too). Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right.
 - Leave with the bottom-left key: tap → Base, hold → Media.
 
@@ -422,64 +411,33 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 7. Arrows
 
-**Get here:** Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the Num key (right hand, row 4, first key) (→Arrows) or use combo `G`+`L` to make it stick.
+**Get here:** Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the Num key (right hand, row 4, first key) (→Arrows) or use combo `G`+`L` to make it stick. Double-tap & hold `/` or the far-right row-3 key (or hold **▾Arrows⇧** on Shift) to arrive with sticky ⇧ already on.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **Del** | **🔒**<br><sub>lock</sub> | **Home**<br>▾⌥←<br>²⌘← | **↑** | **End**<br>▾⌥→<br>²⌘→ | **PgUp** |  |  |  | **PgUp** | **Home**<br>▾⌥←<br>²⌘← | **↑** | **End**<br>▾⌥→<br>²⌘→ | **🔒**<br><sub>lock</sub> | **⌫** |
 | **⌫** | **⌥** | **←** | **↓** | **→** | **PgDn** |  |  |  | **PgDn** | **←** | **↓** | **→** | **⌥** | **⌫** |
-| · | **⇧** | · | **Sel**<br><sub>word</sub> | · | **→⇧Arrows**<br>▾Esc |  |  |  | **→⇧Arrows**<br>▾Esc | · | **Sel**<br><sub>word</sub> | · | **⇧** | ▽ ▾Arrows |
+| · | · | **Sel**<br><sub>word ←</sub> | **⇧**<br><sub>sticky</sub> | **Sel**<br><sub>word</sub> | **⇧**<br>▾Esc |  |  |  | **⇧**<br>▾Esc | **Sel**<br><sub>word ←</sub> | **⇧**<br><sub>sticky</sub> | **Sel**<br><sub>word</sub> | · | ▽ ▾Arrows |
 | **→Base**<br>▾→Media | ▽ / | · | ▽ ⌘C | · | **→Base**<br>▾⌘<br>²▾⇧ | ▽ Enter |  | ▽ ▾Num | **→Base**<br>▾⌘<br>²▾⇧ | · | · | · | · | ▽ Sym |
-|  |  |  |  | **⌃** | **⌥** | **Space**<br>▾⇧ |  | **Enter**<br>▾⇧ | **⌥** | **⌃** |  |  |  |  |
+|  |  |  |  | **⌃** | **⌥** | **Space**<br>▾⌘ |  | **Enter**<br>▾⌘ | **⌥** | **⌃** |  |  |  |  |
 
 **LEDs**
 
 - 🟥 **pink** `#ff0084` — `🔒` `🔒`
-- 🟩 **pale lime** `#e3fc97` — `Home` `End` `PgUp` `PgUp` `Home` `End` `PgDn` `PgDn` `Sel` `Sel`
+- 🟩 **pale lime** `#e3fc97` — `Home` `End` `PgUp` `PgUp` `Home` `End` `PgDn` `PgDn` `Sel` `Sel` `Sel` `Sel`
 - 🟩 **green** `#42ff00` — `↑` `↑` `←` `↓` `→` `←` `↓` `→`
-- 🟩 **dim pale mint** `#538070` — `⌥` `⌥` `⇧` `⇧` `⌃` `⌥` `⌥` `⌃`
-- 🟩 **mint** `#00ffa8` — `→⇧Arrows` `→⇧Arrows`
+- 🟩 **dim pale mint** `#538070` — `⌥` `⌥` `⌃` `⌥` `⌥` `⌃`
+- 🟩 **mint** `#00ffa8` — `⇧` `⇧` `⇧` `⇧`
 - 🟦 **blue** `#006cff` — `→Base` `→Base` `→Base`
 
 **Notes**
 
 - Arrows on both hands under ring/middle/index; Home/End above, PgUp/PgDn on the inner column.
-- Inner row-3 key: tap → Shifted Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.
+- **Sticky ⇧** (row 3 under ↑/↓, either hand, or tap the inner row-3 key): tap to keep Shift down so everything selects, including ⌥/⌘ jumps and Home/End; tap again to stop. It turns off by itself when you let go of the key holding Arrows. While it's on, the arrows light mint.
+- Under ← and →: select word backward / forward (press again to extend).
+- Inner row-3 key: tap = sticky ⇧ on/off, hold Esc. Inner row-4 key: tap → Base, hold ⌘.
 - Turn a toggled Arrows layer off with combo Home+🔒 (same keys as `G`+`L`), or tap a **→Base** key.
-- Mods sit where the arrow fingers aren't, mirrored on both hands: ⌥ pinky home and middle thumb, ⌃ outer thumb, ⇧ inner thumb (hold Space/Enter) and pinky row 3. ⌘: hold the inner row-4 key.
-
-[↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
-
----
-
-<a id="shifted-arrows"></a>
-
-## 8. Shifted Arrows
-
-**Get here:** Double-tap & hold an Arrows key, hold the ⇧Arrows key on Shift, or tap the inner row-3 key on Arrows.
-
-|  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Del** | **🔒**<br><sub>lock</sub> | **Home**<br>▾⌥⇧←<br>²⇧⌘← | **⇧↑** | **End**<br>▾⌥⇧→<br>²⇧⌘→ | **PgUp** |  |  |  | **PgUp** | **Home**<br>▾⌥⇧←<br>²⇧⌘← | **⇧↑** | **End**<br>▾⌥⇧→<br>²⇧⌘→ | **🔒**<br><sub>lock</sub> | **Del** |
-| **⌫** | **⌥** | **⇧←** | **⇧↓** | **⇧→** | **PgDn** |  |  |  | **PgDn** | **⇧←** | **⇧↓** | **⇧→** | **⌥** | **⌫** |
-| · | · | · | **Sel**<br><sub>word</sub> | · | **→Arrows**<br>▾Esc |  |  |  | **→Arrows**<br>▾Esc | · | **Sel**<br><sub>word</sub> | · | · | ▽ ▾Arrows |
-| **→Base**<br>▾→Media | ▽ / | · | · | · | **→Base**<br>▾⌘ | ▽ Enter |  | ▽ ▾Num | **→Base**<br>▾⌘ | · | · | · | · | ▽ Sym |
-|  |  |  |  | **⌃** | **⌥** | **Space** |  | ▽ Enter | **⌥** | **⌃** |  |  |  |  |
-
-**LEDs**
-
-- 🟥 **pink** `#ff007e` — `🔒` `🔒`
-- 🟩 **pale lime** `#e3fc97` — `Home` `End` `PgUp` `PgUp` `Home` `End` `PgDn` `PgDn` `Sel` `Sel`
-- 🟩 **mint** `#00ffa8` — `⇧↑` `⇧↑` `⇧←` `⇧↓` `⇧→` `⇧←` `⇧↓` `⇧→`
-- ⬜ **pale mint** `#c2fce7` — `⌥` `⌥` `⌃` `⌥` `⌥` `⌃`
-- 🟩 **green** `#42ff00` — `→Arrows` `→Arrows`
-- 🟦 **blue** `#006cff` — `→Base` `→Base` `→Base`
-
-**Notes**
-
-- Same shape as Arrows but every arrow is shift+arrow, for selecting text.
-- Inner row-3 key: tap → Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.
-- Same mods as Arrows (⌥ pinky home and middle thumb, ⌃ outer thumb) minus ⇧.
+- Mods sit where the arrow fingers aren't, mirrored on both hands: ⌥ pinky home and middle thumb, ⌃ outer thumb, ⌘ inner thumb (hold Space/Enter) and inner row-4 key (hold).
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
 
@@ -487,7 +445,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 <a id="symbols"></a>
 
-## 9. Symbols
+## 8. Symbols
 
 **Get here:** One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`C` or `G`+`R`.
 
@@ -516,7 +474,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 <a id="brackets"></a>
 
-## 10. Brackets
+## 9. Brackets
 
 **Get here:** One-shot: row 4 ring key on the left, or row 4 2nd-from-right. Combo `R` then `C` (in that order), or 8+9 on Numpad.
 
@@ -545,7 +503,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 <a id="function-keys"></a>
 
-## 11. Function Keys
+## 10. Function Keys
 
 **Get here:** Double-tap & hold the far-left row-3 key or the Num key (right hand, row 4, first key). One-shot from Shift (far left, row 3). Combo `;`+`P`.
 
@@ -577,7 +535,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 <a id="shortcuts"></a>
 
-## 12. Shortcuts
+## 11. Shortcuts
 
 **Get here:** Double-tap & hold the left middle thumb (Enter) or Space.
 
