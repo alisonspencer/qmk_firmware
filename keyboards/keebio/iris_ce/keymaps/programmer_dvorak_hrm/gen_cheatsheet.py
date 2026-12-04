@@ -17,6 +17,7 @@ import html
 import re
 import sys
 from dataclasses import dataclass, field
+from typing import NamedTuple
 from pathlib import Path
 
 KDIR = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent
@@ -92,28 +93,38 @@ for m in re.finditer(r"\[(COMBO_\w+)\]\s*=\s*COMBO\((\w+),\s*(.+?)\),\n", clean)
     keys = [k.strip() for k in combo_keys[m.group(2)].split(",") if k.strip() != "COMBO_END"]
     COMBOS.append((m.group(1), keys, m.group(3)))
 
-def define(name):
-    m = re.search(r"#define\s+%s\s+(\S+)" % name, (KDIR / "config.h").read_text())
-    return m.group(1)
+CONFIG_H = (KDIR / "config.h").read_text()
 
+def define(name):
+    """Integer value of a #define in config.h."""
+    m = re.search(rf"#define\s+{name}\s+(\d+)\b", CONFIG_H)
+    if not m:
+        sys.exit(f"gen_cheatsheet: no numeric #define {name} in config.h")
+    return int(m.group(1))
+
+def secs(ms):
+    return f"{ms / 1000:g} s"
+
+# Named as in config.h, so a grep for the config name finds its uses here.
 TAPPING_TERM = define("TAPPING_TERM")
-TERM_ES = define("TAPPING_TERM_ENTER_SPACE")
-FLOW = define("FLOW_TAP_TERM")
+TAPPING_TERM_ENTER_SPACE = define("TAPPING_TERM_ENTER_SPACE")
+FLOW_TAP_TERM = define("FLOW_TAP_TERM")
 COMBO_TERM = define("COMBO_TERM")
-COMBO_IDLE = define("COMBO_IDLE_MS")
-OS_TOGGLE = define("ONESHOT_TAP_TOGGLE")
-OSL_DANCE_LOCK = define("OSL_DANCE_LOCK_TAPS")
-OS_TIMEOUT = define("ONESHOT_TIMEOUT")
-HRM_STICKY_MAX = define("HRM_STICKY_MAX_MS")
-TT_TOGGLE = define("TAPPING_TOGGLE")
+COMBO_IDLE_MS = define("COMBO_IDLE_MS")
+ONESHOT_TAP_TOGGLE = define("ONESHOT_TAP_TOGGLE")
+OSL_DANCE_LOCK_TAPS = define("OSL_DANCE_LOCK_TAPS")
+ONESHOT_TIMEOUT = define("ONESHOT_TIMEOUT")
+HRM_STICKY_MAX_MS = define("HRM_STICKY_MAX_MS")
+TAPPING_TOGGLE = define("TAPPING_TOGGLE")
+RGB_MATRIX_TIMEOUT = define("RGB_MATRIX_TIMEOUT")
 LAYER_TIMEOUTS = {name.replace("_", " ").title(): int(ms) for name, ms in
-                  re.findall(r"#define\s+LAYER_TIMEOUT_(\w+)\s+(\d+)", (KDIR / "config.h").read_text())}
+                  re.findall(r"#define\s+LAYER_TIMEOUT_(\w+)\s+(\d+)", CONFIG_H)}
+
 def fmt_timeouts():
     groups = {}
     for n, ms in LAYER_TIMEOUTS.items():
         groups.setdefault(ms, []).append(n)
-    return "; ".join(f"{f'{ms // 1000} s' if ms else 'never'}: {', '.join(ns)}" for ms, ns in groups.items())
-RGB_TIMEOUT = define("RGB_MATRIX_TIMEOUT")
+    return "; ".join(f"{secs(ms) if ms else 'never'}: {', '.join(ns)}" for ms, ns in groups.items())
 
 # ---------------------------------------------------------------- physical layout
 
@@ -182,10 +193,6 @@ def where(layer, keycode, nth=0, half=None):
         return f"the key above the {side} thumbs"
     return f"{side} {col} column, {row}{'' if row == 'row 4' else ' row'}"
 
-def Where(*a, **kw):
-    w = where(*a, **kw)
-    return w[0].upper() + w[1:]
-
 # Positions used in the hand-written text below, so it follows the keymap.
 W_SPACE = where("_DVORAK", "TD_SPC_SHIFT")
 W_ENTER_L = where("_DVORAK", "TD_ENT_SHORTCUTS")
@@ -246,18 +253,15 @@ BASIC_DESC = {
     "SELWBAK": "Select word backward", "SELLINE": "Select line, extend downward",
     "SELLUP": "Select line, extend upward", "KC_PAGE_UP": "Page up", "KC_PGDN": "Page down",
 }
-MOD_KEYS = {
-    "KC_LEFT_SHIFT": "⇧", "KC_RIGHT_SHIFT": "⇧", "KC_LEFT_CTRL": "⌃", "KC_RIGHT_CTRL": "⌃",
-    "KC_LEFT_ALT": "⌥", "KC_RIGHT_ALT": "⌥", "KC_LEFT_GUI": "⌘", "KC_RIGHT_GUI": "⌘",
-}
-MOD_FN = {"LSFT": "⇧", "RSFT": "⇧", "LCTL": "⌃", "RCTL": "⌃", "LALT": "⌥", "RALT": "⌥",
-          "LGUI": "⌘", "RGUI": "⌘"}
+# Modifier glyphs. The QMK spellings below are all built from this one table.
+MODS = {"SFT": "⇧", "CTL": "⌃", "ALT": "⌥", "GUI": "⌘"}
+MOD_LONG = {"SFT": "SHIFT", "CTL": "CTRL", "ALT": "ALT", "GUI": "GUI"}
+MOD_FN = {f"{lr}{m}": g for lr in "LR" for m, g in MODS.items()}                    # LGUI(kc)
+MOD_T = {f"{f}_T": g for f, g in MOD_FN.items()} | {"ALL_T": "Hyper", "MEH_T": "Meh"}  # LGUI_T(kc)
+OSM_MOD = {f"MOD_{f}": g for f, g in MOD_FN.items()}                               # OSM(MOD_LGUI)
+MOD_KEYS = {f"KC_{side}_{MOD_LONG[m]}": g for side in ("LEFT", "RIGHT") for m, g in MODS.items()}
 MOD_NAME = {"⇧": "Shift", "⌃": "Ctrl", "⌥": "Opt", "⌘": "Cmd"}
 MOD_ORDER = "⌃⌥⇧⌘"
-MOD_T = {"LSFT_T": "⇧", "RSFT_T": "⇧", "LCTL_T": "⌃", "RCTL_T": "⌃", "LALT_T": "⌥",
-         "RALT_T": "⌥", "LGUI_T": "⌘", "RGUI_T": "⌘", "ALL_T": "Hyper", "MEH_T": "Meh"}
-OSM_MOD = {"MOD_RGUI": "⌘", "MOD_LGUI": "⌘", "MOD_RALT": "⌥", "MOD_LALT": "⌥",
-           "MOD_RCTL": "⌃", "MOD_LCTL": "⌃", "MOD_RSFT": "⇧", "MOD_LSFT": "⇧"}
 SHORTCUT_NAMES = {
     "⌘C": "Copy", "⌘X": "Cut", "⌘V": "Paste", "⌘Z": "Undo", "⇧⌘Z": "Redo", "⌘S": "Save",
     "⌘H": "Hide app", "⌘T": "New tab", "⇧⌘T": "Reopen tab", "⌘W": "Close", "⌘A": "Select all",
@@ -283,7 +287,7 @@ def chord(expr):
     """LGUI(LSFT(KC_Z)) -> (mods, base_kc)."""
     mods = []
     while True:
-        m = re.fullmatch(r"(LSFT|RSFT|LCTL|RCTL|LALT|RALT|LGUI|RGUI)\((.*)\)", expr)
+        m = re.fullmatch(rf"({'|'.join(MOD_FN)})\((.*)\)", expr)
         if not m:
             break
         mods.append(MOD_FN[m.group(1)])
@@ -302,20 +306,25 @@ def chord_label(expr):
     lab = "".join(mods) + basic_label(base)
     return lab, SHORTCUT_NAMES.get(lab, BASIC_DESC.get(base, ""))
 
+class Action(NamedTuple):
+    label: str
+    desc: str
+    is_layer: bool
+
 def action(code):
-    """One tap-dance / tap-hold slot -> (label, description, is_layer) or None."""
+    """One tap-dance / tap-hold slot -> Action, or None for KC_NO."""
     if code == "KC_NO":
         return None
     m = re.fullmatch(r"(MO|TO|OSL)\((_\w+)\)", code)
     if m:
         L = m.group(2)
         if m.group(1) == "MO":
-            return LAYER_SHORT[L], f"{LAYER_FULL[L]} layer while held", True
+            return Action(LAYER_SHORT[L], f"{LAYER_FULL[L]} layer while held", True)
         if m.group(1) == "OSL":
-            return LAYER_SHORT[L], f"one-shot {LAYER_FULL[L]}: next key only", True
-        return "→" + LAYER_SHORT[L], f"switch to {LAYER_FULL[L]}", True
+            return Action(LAYER_SHORT[L], f"one-shot {LAYER_FULL[L]}: next key only", True)
+        return Action("→" + LAYER_SHORT[L], f"switch to {LAYER_FULL[L]}", True)
     lab, desc = chord_label(code)
-    return lab, desc or lab, False
+    return Action(lab, desc or lab, False)
 
 @dataclass
 class Key:
@@ -326,7 +335,7 @@ class Key:
     hint: str = ""                            # small caption, e.g. "Copy"
 
 def fmt(a):
-    return f"{a[0]}" + (f" ({a[1]})" if a[1] and a[1] != a[0] else "")
+    return a.label + (f" ({a.desc})" if a.desc and a.desc != a.label else "")
 
 def multi(tap, hold, dtap=None, dhold=None, repeat_ok=True):
     k = Key()
@@ -337,32 +346,32 @@ def multi(tap, hold, dtap=None, dhold=None, repeat_ok=True):
     if d and dtap == tap:
         d = None  # double tap of a plain key just types it twice
     if t:
-        k.main = t[0]
+        k.main = t.label
         parts.append("Tap: " + fmt(t))
-        if t[2]:
+        if t.is_layer:
             k.kind = "layer"
-        if t[1] in SHORTCUT_NAMES.values():
-            k.hint = t[1]
+        if t.desc in SHORTCUT_NAMES.values():
+            k.hint = t.desc
     if h:
         if t:
-            k.sub.append(("▾", h[0]))
+            k.sub.append(("▾", h.label))
         else:
-            k.main = "▾" + h[0]
-            k.kind = "layer" if h[2] else k.kind
+            k.main = "▾" + h.label
+            k.kind = "layer" if h.is_layer else k.kind
         parts.append("Hold: " + fmt(h))
     if d:
-        k.sub.append(("²", d[0]))
+        k.sub.append(("²", d.label))
         parts.append("Double-tap: " + fmt(d))
     if dh:
-        k.sub.append(("²▾", dh[0]))
+        k.sub.append(("²▾", dh.label))
         parts.append("Double-tap & hold: " + fmt(dh))
     if tap and tap.startswith("OSL(") and t:
         # Extra tap counts of one-shot-layer dances: dance_osl_taps() in keymap.c.
         if d:
-            k.sub.append(("³", f"{d[0]}+{t[0]}"))
-            parts.append(f"Triple-tap: {d[0]}, then one-shot {t[0]}")
-        k.sub.append((f"{OSL_DANCE_LOCK}×", "🔒"))
-        parts.append(f"Tap {OSL_DANCE_LOCK}×: Lock {t[0]} (tap once to unlock)")
+            k.sub.append(("³", f"{d.label}+{t.label}"))
+            parts.append(f"Triple-tap: {d.label}, then one-shot {t.label}")
+        k.sub.append((f"{OSL_DANCE_LOCK_TAPS}×", "🔒"))
+        parts.append(f"Tap {OSL_DANCE_LOCK_TAPS}×: Lock {t.label} (tap once to unlock)")
     k.desc = " · ".join(parts)
     if k.sub:
         k.hint = ""
@@ -396,10 +405,10 @@ def describe(code):
         s, full = LAYER_SHORT[L], LAYER_FULL[L]
         if f == "OSL":
             return Key(main=s, hint="one-shot", kind="layer",
-                       desc=f"One-shot {full}: next key only (tap {OS_TOGGLE}× to lock)")
+                       desc=f"One-shot {full}: next key only (tap {ONESHOT_TAP_TOGGLE}× to lock)")
         if f == "TT":
-            return Key(main=s, hint=f"{TT_TOGGLE}× lock", kind="layer",
-                       desc=f"Hold for {full}; tap {TT_TOGGLE}× to toggle it on")
+            return Key(main=s, hint=f"{TAPPING_TOGGLE}× lock", kind="layer",
+                       desc=f"Hold for {full}; tap {TAPPING_TOGGLE}× to toggle it on")
         if f == "MO":
             return Key(main="▾" + s, kind="layer", desc=f"{full} layer while held")
         if f == "TO":
@@ -453,7 +462,6 @@ def led_name(hsv):
 # ---------------------------------------------------------------- per-layer notes
 # Light markup: `code`, **bold**, [[_LAYER]] link.
 
-TT = f"{TAPPING_TERM} ms"
 LAYER_INFO = {
     "_DVORAK": dict(
         reach="Default layer. Most other layers have a **→Base** key (often bottom-left) to come back.",
@@ -464,7 +472,7 @@ LAYER_INFO = {
             f"Num key ({W_NUM_R}): hold = [[_NUMPAD]], double-tap = →Arrows, double-tap & hold = [[_FUNCTION_KEYS]]. The other Num key ({W_NUM_L}) holds the same two layers.",
             f"One-shot [[_FUNCTION_KEYS]] on the {where('_DVORAK', 'OSL(_FUNCTION_KEYS)')}, one-shot [[_SYMBOLS]] on the {where('_DVORAK', 'OSL(_SYMBOLS)', half='L')}.",
             f"Enter ({W_ENTER_R}): hold = [[_SHIFT]] layer.",
-            f"One-shot Shift ({W_OSSFT}): tap = one-shot [[_SHIFT]] for the next key, hold = [[_SHIFT]] layer, double-tap = Space, triple-tap = Space then one-shot Shift (for `. The`), tap **{OSL_DANCE_LOCK}×** = lock [[_SHIFT]] like Caps Lock (tap once to unlock).",
+            f"One-shot Shift ({W_OSSFT}): tap = one-shot [[_SHIFT]] for the next key, hold = [[_SHIFT]] layer, double-tap = Space, triple-tap = Space then one-shot Shift (for `. The`), tap **{OSL_DANCE_LOCK_TAPS}×** = lock [[_SHIFT]] like Caps Lock (tap once to unlock).",
             f"Hold for [[_ARROWS]]: `/` ({W_SLASH}) or the Arrows key ({W_ARROWS}).",
             "Clipboard key: tap Copy, hold Cut, double-tap Paste, double-tap & hold Undo.",
             "Save key: tap Save, hold ⌘H, double-tap Undo, double-tap & hold Redo.",
@@ -490,20 +498,20 @@ LAYER_INFO = {
         notes=[
             "Left home row mods need a **double-tap & hold** (single hold does nothing) so QWERTY typing stays safe; right home row mods are normal holds.",
             "Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right, same spots as [[_GAMING_QWERTY]].",
-            f"{Where('_QWERTY', 'TD_ARROWS')}: hold = [[_ARROWS]] (as on [[_GAMING_QWERTY]]).",
+            f"{where('_QWERTY', 'TD_ARROWS').capitalize()}: hold = [[_ARROWS]] (as on [[_GAMING_QWERTY]]).",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
     "_GAMING_QWERTY": dict(
         reach=f"Tap **→Game** on Media ({where('_MEDIA', 'TO(_GAMING_QWERTY)')}).",
         notes=[
             "No home row mods, no combos — every key is instant.",
-            f"{Where('_GAMING_QWERTY', 'TD_ENT_NUM')}: tap Enter, double-tap & hold = [[_NUMPAD]].",
-            f"{Where('_GAMING_QWERTY', 'TD_ARROWS')}: hold = [[_ARROWS]].",
+            f"{where('_GAMING_QWERTY', 'TD_ENT_NUM').capitalize()}: tap Enter, double-tap & hold = [[_NUMPAD]].",
+            f"{where('_GAMING_QWERTY', 'TD_ARROWS').capitalize()}: hold = [[_ARROWS]].",
             "⇧ at both ends of the Z row (the right one is Left Shift too). Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right.",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
     "_MEDIA": dict(
-        reach=f"Hold the bottom-left key on Base (tap it {TT_TOGGLE}× to lock), double-tap Enter ({W_ENTER_L}), or hold the **→Base** key on most layers.",
+        reach=f"Hold the bottom-left key on Base (tap it {TAPPING_TOGGLE}× to lock), double-tap Enter ({W_ENTER_L}), or hold the **→Base** key on most layers.",
         notes=[
             "Leave with the bottom-left Media key (it unlocks Media and drops you back on Base), or wait out the idle timeout.",
             "Left column switches layouts: Left Hand, Qwerty, Gaming.",
@@ -534,7 +542,7 @@ LAYER_INFO = {
     "_SYMBOLS": dict(
         reach=f"One-shot key ({where('_DVORAK', 'OSL(_SYMBOLS)', half='L')} / {where('_DVORAK', 'OSL(_SYMBOLS)', half='R')}). Combo `G`+`C` or `G`+`R`.",
         notes=[
-            f"One-shot: it turns off after the next key. Tap the one-shot key {OS_TOGGLE}× to lock it.",
+            f"One-shot: it turns off after the next key. Tap the one-shot key {ONESHOT_TAP_TOGGLE}× to lock it.",
             "Inner keys: `?` hold Tab, `/` hold Esc (double-tap `\\`), `\\` hold Esc, `#` hold Tab.",
             "Thumbs: Enter keys (hold ⇧Enter, double-tap ⌘Enter) and Space (hold Tab).",
         ]),
@@ -568,7 +576,7 @@ KEY_LEGEND = [
     ("²", "²X", "double-tap"),
     ("²▾", "²▾X", "double-tap, then hold"),
     ("³", "³X", "triple-tap"),
-    (f"{OSL_DANCE_LOCK}×🔒", f"{OSL_DANCE_LOCK}×🔒", f"tap {OSL_DANCE_LOCK}× to lock that layer (tap once to unlock)"),
+    (f"{OSL_DANCE_LOCK_TAPS}×🔒", f"{OSL_DANCE_LOCK_TAPS}×🔒", f"tap {OSL_DANCE_LOCK_TAPS}× to lock that layer (tap once to unlock)"),
     ("→X", "→Layer", "switch to that layer (stays)"),
     ("▾X", "▾Layer", "that layer while held"),
     ("one-shot", "<sub>one-shot</sub>", "applies to the next key only"),
@@ -582,16 +590,16 @@ KEY_LEGEND = [
 # Quick-reference notes under "How to read a key", most important first. Keep
 # each to a line or two; longer explanations go in NOTES (the Notes sheet).
 GLOBAL_NOTES = [
-    ("Tap vs hold", f"A hold is longer than **{TAPPING_TERM} ms** ({TERM_ES} ms on the Space/Enter thumb keys, so those must be held or double-tapped a bit quicker)."),
+    ("Tap vs hold", f"A hold is longer than **{TAPPING_TERM} ms** ({TAPPING_TERM_ENTER_SPACE} ms on the Space/Enter thumb keys, so those must be held or double-tapped a bit quicker)."),
     ("Home row mods", f"Quick same-hand rolls type letters; hold the mod past **{TAPPING_TERM} ms** first and it works with either hand. Holding a mod and tapping an other-hand key counts as the mod even if quick. Details in **Notes**."),
-    ("One-shot keys", f"One-shot layers and mods affect only the next key and time out after **{int(OS_TIMEOUT) // 1000} s**. Tap **{OS_TOGGLE}×** to lock (once more to unlock). Details in **Notes**."),
+    ("One-shot keys", f"One-shot layers and mods affect only the next key and time out after **{secs(ONESHOT_TIMEOUT)}**. Tap **{ONESHOT_TAP_TOGGLE}×** to lock (once more to unlock). Details in **Notes**."),
     ("Layer Lock 🔒", "Press while a held layer is on to keep it on after you let go. Press again to unlock."),
     ("Layer timeouts", f"Layers you switch to, toggle or lock turn off when no key is pressed for a while ({fmt_timeouts()}). Details in **Notes**."),
     ("Sticky home row mods", f"Hold a home-row mod alone, let go, and it applies to the next key: hold `U`, release, tap `H` → ⌘H. Details in **Notes**."),
     ("Hyper / Meh", "Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts."),
     ("Tap dances", "Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`). They decide tap vs hold differently from home row mods; see **Notes**."),
-    ("Media key", f"The bottom-left Media key is momentary on hold; tap it **{TT_TOGGLE}×** to toggle Media on."),
-    ("LEDs", f"Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **{int(RGB_TIMEOUT) // 1000} s** idle. **💡** (Media layer, {where('_MEDIA', 'LED_TOG')}) turns all LEDs off or on; it's remembered after unplugging."),
+    ("Media key", f"The bottom-left Media key is momentary on hold; tap it **{TAPPING_TOGGLE}×** to toggle Media on."),
+    ("LEDs", f"Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **{secs(RGB_MATRIX_TIMEOUT)}** idle. **💡** (Media layer, {where('_MEDIA', 'LED_TOG')}) turns all LEDs off or on; it's remembered after unplugging."),
 ]
 
 # Longer explanations for the Notes sheet, most important first. Each note is
@@ -601,7 +609,7 @@ NOTES = [
     ("Home row mods: letter or mod?", [
         "When you press a home-row key it starts out *undecided*. The first of these to happen decides whether it types its letter or acts as its mod, and it stays that way until you let go:",
         [
-            f"**Typing fast (Flow Tap)**: pressed within **{FLOW} ms** of the previous typing key (letters, Space, `. , ; /`), it's the letter straight away and can't become a mod. This is skipped while ⌘, ⌃ or ⌥ is already held, so you can chain shortcuts.",
+            f"**Typing fast (Flow Tap)**: pressed within **{FLOW_TAP_TERM} ms** of the previous typing key (letters, Space, `. , ; /`), it's the letter straight away and can't become a mod. This is skipped while ⌘, ⌃ or ⌥ is already held, so you can chain shortcuts.",
             f"**Released quickly on its own**: let go within **{TAPPING_TERM} ms** with nothing else pressed → the letter.",
             f"**Held long enough**: still down after **{TAPPING_TERM} ms** → the mod. From then on it works with *any* key, on either hand.",
             "**Another key on the same hand (Chordal Hold)**: the home-row key becomes its letter at once, then the other key types. This is what keeps rolls like `ue` or `th` from turning into shortcuts.",
@@ -614,45 +622,45 @@ NOTES = [
         f"Chordal Hold only steps in while the key is undecided, i.e. during the first **{TAPPING_TERM} ms**. A deliberate hold still works with one hand:",
         [
             "**Pause first**: hold the mod, wait about a quarter of a second, then press the key. `U` held, pause, `A` → ⌘A.",
-            f"**Sticky**: hold the mod on its own for {TAPPING_TERM} ms to {int(HRM_STICKY_MAX) / 1000:g} s, let go, then tap the key. `U`, release, `A` → ⌘A.",
+            f"**Sticky**: hold the mod on its own for {TAPPING_TERM} ms to {secs(HRM_STICKY_MAX_MS)}, let go, then tap the key. `U`, release, `A` → ⌘A.",
             "**Other hand**: use the mirrored mod on the other half (⌘ is `U` on the left, `H` on the right) and press the key normally.",
         ],
     ]),
     ("When it gets it wrong", [
         [
-            f"**Got a letter, wanted a mod**: you pressed the next key too soon on the same hand, or pressed the mod within {FLOW} ms of typing. Pause a moment before the mod and after it.",
+            f"**Got a letter, wanted a mod**: you pressed the next key too soon on the same hand, or pressed the mod within {FLOW_TAP_TERM} ms of typing. Pause a moment before the mod and after it.",
             f"**Got a mod, wanted a letter**: you rested on a home-row key past {TAPPING_TERM} ms mid-word (slow roll), then pressed the next key. Let go of the previous key sooner.",
         ],
     ]),
     ("One-shot keys", [
         [
-            f"One-shot layers and mods affect only the next key. Unused ones time out after **{int(OS_TIMEOUT) // 1000} s**.",
-            f"Tap **{OS_TOGGLE}×** to lock one on; tap once more to unlock. A locked one-shot layer then times out like any locked layer (see Layer timeouts), except Shift.",
-            f"The right middle thumb Shift key is the exception: it locks on **{OSL_DANCE_LOCK}×**, because 3× there means Space then one-shot Shift.",
+            f"One-shot layers and mods affect only the next key. Unused ones time out after **{secs(ONESHOT_TIMEOUT)}**.",
+            f"Tap **{ONESHOT_TAP_TOGGLE}×** to lock one on; tap once more to unlock. A locked one-shot layer then times out like any locked layer (see Layer timeouts), except Shift.",
+            f"The right middle thumb Shift key is the exception: it locks on **{OSL_DANCE_LOCK_TAPS}×**, because 3× there means Space then one-shot Shift.",
         ],
     ]),
     ("Layer timeouts", [
         [
-            f"A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped {OS_TOGGLE}×) turns off when no key is pressed for a while ({fmt_timeouts()}).",
+            f"A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped {ONESHOT_TAP_TOGGLE}×) turns off when no key is pressed for a while ({fmt_timeouts()}).",
             "Holds and single one-shot taps work as normal; the timeout only affects layers that stay on.",
             "Base, Shift, Left Hand, Qwerty and Gaming never time out.",
             f"**⏱ on/off** (Media layer, {where('_MEDIA', 'LYR_TMO')}) turns timeouts off for every layer but Media. Its LED shows green for on, red for off.",
         ],
     ]),
     ("Sticky home row mods", [
-        f"Hold a home-row mod on its own for longer than **{TAPPING_TERM} ms** but under **{int(HRM_STICKY_MAX) / 1000:g} s**, let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H.",
+        f"Hold a home-row mod on its own for longer than **{TAPPING_TERM} ms** but under **{secs(HRM_STICKY_MAX_MS)}**, let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H.",
         [
             "Pressing another key while holding works as a normal mod and arms nothing.",
             "Only mod-taps whose tap is a letter arm: the Dvorak home row (incl. Hyper/Meh on `I`/`D`) and the right-hand QWERTY mods. Thumb mod-taps, the left-hand QWERTY tap dances and the Shift layer's home row don't.",
-            f"Holds over {int(HRM_STICKY_MAX) / 1000:g} s don't arm, so ⌘-click with the mouse doesn't leave a stray one-shot ⌘ behind.",
-            f"An armed mod times out after **{int(OS_TIMEOUT) // 1000} s** like other one-shots.",
+            f"Holds over {secs(HRM_STICKY_MAX_MS)} don't arm, so ⌘-click with the mouse doesn't leave a stray one-shot ⌘ behind.",
+            f"An armed mod times out after **{secs(ONESHOT_TIMEOUT)}** like other one-shots.",
         ],
     ]),
     ("Tap-dance keys", [
         "Some keys with hold or double-tap actions are *tap dances* (custom code) rather than QMK mod-taps, and they decide tap vs hold more simply:",
         [
             "**Any** other key pressed before the hold kicks in, on either hand, makes it a tap. Chordal Hold, Permissive Hold and Flow Tap don't apply: to use the hold, wait until it's held, then press the next key.",
-            f"The hold kicks in after **{TAPPING_TERM} ms** (**{TERM_ES} ms** on the Space/Enter thumb keys).",
+            f"The hold kicks in after **{TAPPING_TERM} ms** (**{TAPPING_TERM_ENTER_SPACE} ms** on the Space/Enter thumb keys).",
             "The tap is only sent once the double-tap window has passed or another key interrupts, so these keys type a touch later than plain keys.",
             "Sticky home row mods don't apply to them.",
         ],
@@ -671,17 +679,17 @@ COMBO_INFO = {
     "COMBO_SYMBOLS_GC": dict(layer="_DVORAK", what="Sym (one-shot)", desc="One-shot [[_SYMBOLS]] layer"),
     "COMBO_FUNCTION_KEYS": dict(layer="_DVORAK", what="Fn (one-shot)", desc="One-shot [[_FUNCTION_KEYS]] layer"),
     "COMBO_ARROWS": dict(layer="_DVORAK", what="Arrows on", desc="Toggles [[_ARROWS]] on until you turn it off"),
-    "COMBO_ARROWS_LOCK": dict(layer="_ARROWS", what="Arrows lock", desc="Home+End on either hand: locks [[_ARROWS]] on (even while holding it), or unlocks it."),
+    "COMBO_ARROWS_LOCK": dict(layer="_ARROWS", half="R", what="Arrows lock", desc="Home+End on either hand: locks [[_ARROWS]] on (even while holding it), or unlocks it."),
     "COMBO_NUMPAD": dict(layer="_DVORAK", what="Num (one-shot)", desc="One-shot [[_NUMPAD]] layer"),
-    "COMBO_NUM_BRACKETS": dict(layer="_NUMPAD", what="Brkt (one-shot)", desc="One-shot [[_BRACKETS]] from the numpad. Uses the right-hand 8 and 9 (left 8 + right 9 also counts)."),
+    "COMBO_NUM_BRACKETS": dict(layer="_NUMPAD", half="R", what="Brkt (one-shot)", desc="One-shot [[_BRACKETS]] from the numpad. Uses the right-hand 8 and 9 (left 8 + right 9 also counts)."),
 }
 LAYER_HOW = {
     "_DVORAK": "Default layer",
-    "_SHIFT": f"Hold Space or right inner thumb; tap right middle thumb ({OSL_DANCE_LOCK}× locks)",
+    "_SHIFT": f"Hold Space or right inner thumb; tap right middle thumb ({OSL_DANCE_LOCK_TAPS}× locks)",
     "_LEFT_HAND": "Tap top-left key",
     "_QWERTY": "Media → →Qwerty",
     "_GAMING_QWERTY": "Media → →Game",
-    "_MEDIA": f"Hold bottom-left ({TT_TOGGLE}× lock)",
+    "_MEDIA": f"Hold bottom-left ({TAPPING_TOGGLE}× lock)",
     "_NUMPAD": "Hold a Num key · W+Z",
     "_ARROWS": "Hold / (row 4) or far-right row 3 · G+L",
     "_SYMBOLS": "One-shot Sym key · G+C / G+R",
@@ -692,7 +700,7 @@ LAYER_HOW = {
 
 COMBO_RULES = [
     f"Press the keys together: all within **{COMBO_TERM} ms** of the first one.",
-    f"Base-layer combos only fire after a short pause (**{COMBO_IDLE} ms**) since your last key, so rolls like *cr* in “create” stay letters. Pause a beat, then chord.",
+    f"Base-layer combos only fire after a short pause (**{COMBO_IDLE_MS} ms**) since your last key, so rolls like *cr* in “create” stay letters. Pause a beat, then chord.",
     "Combos fire in any order unless the description says otherwise.",
     "Each combo only works on its own layer (Base unless listed), never on Qwerty or Gaming.",
 ]
@@ -827,7 +835,7 @@ def build_md():
     out += ["", "| Keys | Does | Layer | Where (fingers) | Notes |", "|---|---|---|---|---|"]
     for name, keys, act in COMBOS:
         ci = COMBO_INFO[name]
-        labs, where = combo_key_labels(ci["layer"], keys)
+        labs, where = combo_key_labels(ci["layer"], keys, ci.get("half"))
         out.append(f"| {' + '.join(f'`{l}`' for l in labs)} | **{md_esc(ci['what'])}** | {LAYER_SHORT[ci['layer']]} | {where} | {md_inline(ci['desc'])} |")
     out += ["", "### Where they sit", "", "Base layer, combo keys marked with the combo's letter:", "", "```"]
     out += combo_ascii()
@@ -839,20 +847,13 @@ def build_md():
             out.append("")
     return "\n".join(out) + "\n"
 
-def combo_slots(layer, keys):
-    slots = []
-    for kc in keys:
-        hits = [i for i, k in enumerate(LAYOUTS[layer]) if k == kc]
-        if layer == "_NUMPAD" and kc == "TH_8_DOT":
-            hits = [h for h in hits if SLOTS[h][0] == "R"]
-        if layer == "_ARROWS":
-            hits = [h for h in hits if SLOTS[h][0] == "R"]
-        slots.append(hits[0])
-    return slots
+def combo_slots(layer, keys, half=None):
+    """Slot of each combo key; half picks a side when a key is on both."""
+    return [slot_of(layer, kc, half=half) for kc in keys]
 
-def combo_key_labels(layer, keys):
+def combo_key_labels(layer, keys, half=None):
     labs, where = [], []
-    for i in combo_slots(layer, keys):
+    for i in combo_slots(layer, keys, half):
         k = describe(LAYOUTS[layer][i])
         labs.append(k.main)
         side, row, col = slot_parts(i)
@@ -905,8 +906,8 @@ def combo_ascii():
     lines.append("")
     legend = []
     for t, (name, keys, act) in zip(tags, base_combos):
-            labs, _ = combo_key_labels("_DVORAK", keys)
-            legend.append(f"  {t}: {' + '.join(labs):<8} → {COMBO_INFO[name]['what']}")
+        labs, _ = combo_key_labels("_DVORAK", keys)
+        legend.append(f"  {t}: {' + '.join(labs):<8} → {COMBO_INFO[name]['what']}")
     return lines + legend
 
 # ---------------------------------------------------------------- html
@@ -940,8 +941,6 @@ def h_key(slot, k, led, mini=False, mark=None, dim_unmarked=False):
         cls.append("thumb")  # taller cap: thumb keys carry the most actions
     parts = []
     main = k.main
-    if k.kind == "trans":
-        main = k.main
     if main:
         parts.append(f'<span class="m{" long" if len(main) > 5 else ""}">{html.escape(main)}</span>')
     for mk, t in k.sub:
@@ -1028,8 +1027,8 @@ def build_html():
     combo_cards = []
     for name, keys, act in COMBOS:
         ci = COMBO_INFO[name]
-        marks = {i: str(j + 1) for j, i in enumerate(combo_slots(ci["layer"], keys))}
-        labs, where = combo_key_labels(ci["layer"], keys)
+        marks = {i: str(j + 1) for j, i in enumerate(combo_slots(ci["layer"], keys, ci.get("half")))}
+        labs, where = combo_key_labels(ci["layer"], keys, ci.get("half"))
         kb = " + ".join(f"<kbd>{html.escape(l)}</kbd>" for l in labs)
         combo_cards.append(f'''
 <div class="combo">
