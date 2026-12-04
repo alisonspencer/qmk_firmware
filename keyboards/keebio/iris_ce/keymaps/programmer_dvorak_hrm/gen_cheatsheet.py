@@ -215,6 +215,10 @@ SHORTCUT_NAMES = {
     "⌘H": "Hide app", "⌘T": "New tab", "⇧⌘T": "Reopen tab", "⌘W": "Close", "⌘A": "Select all",
     "⌘-": "Zoom out", "⇧⌘=": "Zoom in", "⌘B": "Bold", "⌘I": "Italic", "⌘U": "Underline",
     "⇧Tab": "Back-tab",
+    "⌥←": "Jump word left", "⌥→": "Jump word right",
+    "⌘←": "Jump to line start", "⌘→": "Jump to line end",
+    "⌥⇧←": "Select word left", "⌥⇧→": "Select word right",
+    "⇧⌘←": "Select to line start", "⇧⌘→": "Select to line end",
 }
 
 def basic_label(kc):
@@ -469,13 +473,14 @@ LAYER_INFO = {
             "Arrows on both hands under ring/middle/index; Home/End above, PgUp/PgDn on the inner column.",
             "Inner row-3 key: tap → Shifted Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.",
             "Turn a toggled Arrows layer off with combo Home+🔒 (same keys as `G`+`L`), or tap a **→Base** key.",
-            "Thumbs give modifier combos for word/line jumps: ⌥⇧, ⇧⌘, ⇧⌥ + Enter.",
+            "Mods sit where the arrow fingers aren't, mirrored on both hands: ⌥ pinky home and middle thumb, ⌃ outer thumb, ⇧ inner thumb (hold Space/Enter) and pinky row 3. ⌘: hold the inner row-4 key.",
         ]),
     "_SHIFTED_ARROWS": dict(
         reach="Double-tap & hold an Arrows key, hold the ⇧Arrows key on Shift, or tap the inner row-3 key on Arrows.",
         notes=[
             "Same shape as Arrows but every arrow is shift+arrow, for selecting text.",
             "Inner row-3 key: tap → Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.",
+            "Same mods as Arrows (⌥ pinky home and middle thumb, ⌃ outer thumb) minus ⇧.",
         ]),
     "_SYMBOLS": dict(
         reach="One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`C` or `G`+`R`.",

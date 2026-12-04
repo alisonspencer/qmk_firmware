@@ -136,20 +136,20 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
 
 ```
  Del    🔒    Home   ↑    End   PgUp                PgUp  Home   ↑    End    🔒     ⌫
-  ⌫     ⌘     ←     ↓     →    PgDn                PgDn   ←     ↓     →     ⌥     ⌥⇧
-  ⌥     ▽     ⌃    Sel    ⇧⌘  →⇧Arr               →⇧Arr   ·    Sel    ·     ⇧     ▽
+  ⌫     ⌥     ←     ↓     →    PgDn                PgDn   ←     ↓     →     ⌥     ⌫
+  ·     ⇧     ·    Sel    ·   →⇧Arr               →⇧Arr   ·    Sel    ·     ⇧     ▽
 →Base   ▽     ·     ▽     ·   →Base   ▽       ▽   →Base   ·     ·     ·     ·     ▽
-                          ▽     ⌥⇧  Space   Enter   ⇧⌘    ·
+                          ⌃     ⌥   Space   Enter   ⌥     ⌃
 ```
 
 **8. [Shifted Arrows](#shifted-arrows)** — 2×▾ an Arrows key
 
 ```
  Del    🔒    Home   ⇧↑   End   PgUp                PgUp  Home   ⇧↑   End    🔒    Del
-  ⌫     ⌘     ⇧←    ⇧↓    ⇧→   PgDn                PgDn   ⇧←    ⇧↓    ⇧→    ⌘     ⌫
-  ⌥     ·     ·    Sel    ·   →Arro               →Arro   ·    Sel    ·     ⌥     ▽
+  ⌫     ⌥     ⇧←    ⇧↓    ⇧→   PgDn                PgDn   ⇧←    ⇧↓    ⇧→    ⌥     ⌫
+  ·     ·     ·    Sel    ·   →Arro               →Arro   ·    Sel    ·     ·     ▽
 →Base   ▽     ·     ·     ·   →Base   ▽       ▽   →Base   ·     ·     ·     ·     ▽
-                          ▽     ▽   Space     ▽     ·     ·
+                          ⌃     ⌥   Space     ▽     ⌥     ⌃
 ```
 
 **9. [Symbols](#symbols)** — One-shot Sym key · G+C / G+R
@@ -263,7 +263,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| ▽ →Left | **'**<br>▾L | **,**<br>▾R | **.**<br>▾C | **P**<br>▾G | **Y**<br>▾F |  |  |  | · | **Home** | **↑** | **End** | **⌥** | · |
+| ▽ →Left | **'**<br>▾L | **,**<br>▾R | **.**<br>▾C | **P**<br>▾G | **Y**<br>▾F |  |  |  | · | **Home**<br>▾⌥←<br>²⌘← | **↑** | **End**<br>▾⌥→<br>²⌘→ | **⌥** | · |
 | **⌫** | **A**<br>▾S<br>²▾⇧ | **O**<br>▾N<br>²▾⌃ | **E**<br>▾T<br>²▾⌥ | **U**<br>▾H<br>²▾⌘ | **I**<br>▾D |  |  |  | **Sel**<br><sub>word</sub> | **←** | **↓** | **→** | **⌥⇧** | **⌫** |
 | ▽ ▾Num | **;**<br>▾Z<br>²: | **Q**<br>▾V | **J**<br>▾W | **K**<br>▾M<br>²▾Tab | **X**<br>▾B<br>²▾Esc |  |  |  | · | **⌘**<br><sub>one-shot</sub> | **⌥**<br><sub>one-shot</sub> | **⌃**<br><sub>one-shot</sub> | **⇧**<br><sub>one-shot</sub> | · |
 | **→Base**<br>▾→Media | ▽ / | ▽ Brkt | ▽ ⌘C | · | ▽ ⌘S | ▽ Enter |  | ▽ ▾Num | · | · | · | · | · | · |
@@ -426,18 +426,18 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Del** | **🔒**<br><sub>lock</sub> | **Home** | **↑** | **End** | **PgUp** |  |  |  | **PgUp** | **Home** | **↑** | **End** | **🔒**<br><sub>lock</sub> | **⌫** |
-| **⌫** | **⌘** | **←** | **↓** | **→** | **PgDn** |  |  |  | **PgDn** | **←** | **↓** | **→** | **⌥** | **⌥⇧** |
-| **⌥** | ▽ ; | **⌃** | **Sel**<br><sub>word</sub> | **⇧⌘** | **→⇧Arrows**<br>▾Esc |  |  |  | **→⇧Arrows**<br>▾Esc | · | **Sel**<br><sub>word</sub> | · | **⇧** | ▽ ▾Arrows |
+| **Del** | **🔒**<br><sub>lock</sub> | **Home**<br>▾⌥←<br>²⌘← | **↑** | **End**<br>▾⌥→<br>²⌘→ | **PgUp** |  |  |  | **PgUp** | **Home**<br>▾⌥←<br>²⌘← | **↑** | **End**<br>▾⌥→<br>²⌘→ | **🔒**<br><sub>lock</sub> | **⌫** |
+| **⌫** | **⌥** | **←** | **↓** | **→** | **PgDn** |  |  |  | **PgDn** | **←** | **↓** | **→** | **⌥** | **⌫** |
+| · | **⇧** | · | **Sel**<br><sub>word</sub> | · | **→⇧Arrows**<br>▾Esc |  |  |  | **→⇧Arrows**<br>▾Esc | · | **Sel**<br><sub>word</sub> | · | **⇧** | ▽ ▾Arrows |
 | **→Base**<br>▾→Media | ▽ / | · | ▽ ⌘C | · | **→Base**<br>▾⌘<br>²▾⇧ | ▽ Enter |  | ▽ ▾Num | **→Base**<br>▾⌘<br>²▾⇧ | · | · | · | · | ▽ Sym |
-|  |  |  |  | ▽ Fn | **⌥⇧** | **Space**<br>▾⇧ |  | **Enter**<br>▾⌥⇧ | **⇧⌘** | · |  |  |  |  |
+|  |  |  |  | **⌃** | **⌥** | **Space**<br>▾⇧ |  | **Enter**<br>▾⇧ | **⌥** | **⌃** |  |  |  |  |
 
 **LEDs**
 
 - 🟥 **pink** `#ff0084` — `🔒` `🔒`
 - 🟩 **pale lime** `#e3fc97` — `Home` `End` `PgUp` `PgUp` `Home` `End` `PgDn` `PgDn` `Sel` `Sel`
 - 🟩 **green** `#42ff00` — `↑` `↑` `←` `↓` `→` `←` `↓` `→`
-- 🟩 **dim pale mint** `#538070` — `⌘` `⌥` `⌃` `⇧⌘` `⇧` `⇧⌘`
+- 🟩 **dim pale mint** `#538070` — `⌥` `⌥` `⇧` `⇧` `⌃` `⌥` `⌥` `⌃`
 - 🟩 **mint** `#00ffa8` — `→⇧Arrows` `→⇧Arrows`
 - 🟦 **blue** `#006cff` — `→Base` `→Base` `→Base`
 
@@ -446,7 +446,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 - Arrows on both hands under ring/middle/index; Home/End above, PgUp/PgDn on the inner column.
 - Inner row-3 key: tap → Shifted Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.
 - Turn a toggled Arrows layer off with combo Home+🔒 (same keys as `G`+`L`), or tap a **→Base** key.
-- Thumbs give modifier combos for word/line jumps: ⌥⇧, ⇧⌘, ⇧⌥ + Enter.
+- Mods sit where the arrow fingers aren't, mirrored on both hands: ⌥ pinky home and middle thumb, ⌃ outer thumb, ⇧ inner thumb (hold Space/Enter) and pinky row 3. ⌘: hold the inner row-4 key.
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
 
@@ -460,18 +460,18 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Del** | **🔒**<br><sub>lock</sub> | **Home** | **⇧↑** | **End** | **PgUp** |  |  |  | **PgUp** | **Home** | **⇧↑** | **End** | **🔒**<br><sub>lock</sub> | **Del** |
-| **⌫** | **⌘** | **⇧←** | **⇧↓** | **⇧→** | **PgDn** |  |  |  | **PgDn** | **⇧←** | **⇧↓** | **⇧→** | **⌘** | **⌫** |
-| **⌥** | · | · | **Sel**<br><sub>word</sub> | · | **→Arrows**<br>▾Esc |  |  |  | **→Arrows**<br>▾Esc | · | **Sel**<br><sub>word</sub> | · | **⌥** | ▽ ▾Arrows |
+| **Del** | **🔒**<br><sub>lock</sub> | **Home**<br>▾⌥⇧←<br>²⇧⌘← | **⇧↑** | **End**<br>▾⌥⇧→<br>²⇧⌘→ | **PgUp** |  |  |  | **PgUp** | **Home**<br>▾⌥⇧←<br>²⇧⌘← | **⇧↑** | **End**<br>▾⌥⇧→<br>²⇧⌘→ | **🔒**<br><sub>lock</sub> | **Del** |
+| **⌫** | **⌥** | **⇧←** | **⇧↓** | **⇧→** | **PgDn** |  |  |  | **PgDn** | **⇧←** | **⇧↓** | **⇧→** | **⌥** | **⌫** |
+| · | · | · | **Sel**<br><sub>word</sub> | · | **→Arrows**<br>▾Esc |  |  |  | **→Arrows**<br>▾Esc | · | **Sel**<br><sub>word</sub> | · | · | ▽ ▾Arrows |
 | **→Base**<br>▾→Media | ▽ / | · | · | · | **→Base**<br>▾⌘ | ▽ Enter |  | ▽ ▾Num | **→Base**<br>▾⌘ | · | · | · | · | ▽ Sym |
-|  |  |  |  | ▽ Fn | ▽ Sym | **Space**<br>▾⌥ |  | ▽ Enter | · | · |  |  |  |  |
+|  |  |  |  | **⌃** | **⌥** | **Space** |  | ▽ Enter | **⌥** | **⌃** |  |  |  |  |
 
 **LEDs**
 
 - 🟥 **pink** `#ff007e` — `🔒` `🔒`
 - 🟩 **pale lime** `#e3fc97` — `Home` `End` `PgUp` `PgUp` `Home` `End` `PgDn` `PgDn` `Sel` `Sel`
 - 🟩 **mint** `#00ffa8` — `⇧↑` `⇧↑` `⇧←` `⇧↓` `⇧→` `⇧←` `⇧↓` `⇧→`
-- ⬜ **pale mint** `#c2fce7` — `⌘` `⌘` `⌥` `⌥`
+- ⬜ **pale mint** `#c2fce7` — `⌥` `⌥` `⌃` `⌥` `⌥` `⌃`
 - 🟩 **green** `#42ff00` — `→Arrows` `→Arrows`
 - 🟦 **blue** `#006cff` — `→Base` `→Base` `→Base`
 
@@ -479,6 +479,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 - Same shape as Arrows but every arrow is shift+arrow, for selecting text.
 - Inner row-3 key: tap → Arrows, hold Esc. Inner row-4 key: tap → Base, hold ⌘.
+- Same mods as Arrows (⌥ pinky home and middle thumb, ⌃ outer thumb) minus ⇧.
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
 
