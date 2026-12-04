@@ -984,8 +984,9 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 //
 // Notes:
 //   - A quick tap (under TAPPING_TERM) still types the letter; only a settled
-//     hold can arm. QMK has already unregistered the held mod by the time we
-//     arm the one-shot, so the OS just sees a lone Cmd press/release (harmless).
+//     hold can arm. The one-shot is armed in post_process_record_user(), after
+//     QMK has unregistered the held mod, so the OS just sees a lone Cmd
+//     press/release (harmless). See arm_sticky_hrm() for why that order matters.
 //   - Holds longer than HRM_STICKY_MAX_MS (config.h) don't arm. The keyboard
 //     can't see mouse clicks, so without this cap a Cmd+click would leave a
 //     stray one-shot Cmd waiting for the next key.
@@ -1015,7 +1016,18 @@ static void update_sticky_hrm(uint16_t keycode, keyrecord_t *record) {
       // Step 2: another key was pressed (or a home row mod was tapped).
       sticky_hrm_keycode = KC_NO;
     }
-  } else if (keycode == sticky_hrm_keycode) {
+  }
+}
+
+// Step 3 runs from post_process_record_user(), i.e. AFTER core has handled
+// the mod-tap release. Core's release sends a keyboard report, and any
+// one-shot mods armed by then go into it, so the host would see the mod as
+// still held. QMK's one-shot timeout only clears the mod internally and sends
+// no report, so the host would keep that mod held until the next key press.
+// Arming after the release keeps the one-shot internal until the next key
+// uses it, the same way QMK's own OSM() does.
+static void arm_sticky_hrm(uint16_t keycode, keyrecord_t *record) {
+  if (!record->event.pressed && keycode == sticky_hrm_keycode) {
     // Step 3: the candidate was released with nothing else pressed.
     sticky_hrm_keycode = KC_NO;
     if (record->tap.count == 0 && timer_elapsed(sticky_hrm_timer) < HRM_STICKY_MAX_MS) {
@@ -1026,6 +1038,10 @@ static void update_sticky_hrm(uint16_t keycode, keyrecord_t *record) {
       add_oneshot_mods((mods & 0x10) ? (mods & 0x0F) << 4 : mods);
     }
   }
+}
+
+void post_process_record_user(uint16_t keycode, keyrecord_t *record) {
+  arm_sticky_hrm(keycode, record);
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
