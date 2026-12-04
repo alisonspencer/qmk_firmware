@@ -71,6 +71,8 @@ enum custom_keycodes {
   LYR_TMO = SAFE_RANGE, // layer timeouts on/off, see layer_timeout_task()
   STKY_SFT,             // Arrows: sticky Shift (selecting) on/off, see sticky_shift_set()
   LED_TOG,              // all LEDs on/off, see toggle_leds()
+  DEL_WBAK,             // delete previous word: Alt+Bksp on macOS/iOS, else Ctrl+Bksp
+  DEL_WFWD,             // delete next word: Alt+Del on macOS/iOS, else Ctrl+Del
 };
 
 // Layer timeouts (see layer_timeout_task()): defined here because the LEDs
@@ -403,7 +405,18 @@ enum combos {
   COMBO_ARROWS,         // G+L          -> toggle arrows layer on
   COMBO_ARROWS_LOCK,    // Home+End on the arrows layer -> lock / unlock arrows
   COMBO_NUMPAD,         // W+Z          -> one-shot numpad layer
-  COMBO_NUM_BRACKETS,   // numpad 8+9   -> one-shot brackets layer
+  COMBO_NUM_BRACKETS,   // numpad 8+9 (right) -> one-shot brackets layer
+  COMBO_NUM_BRACKETS_L, // numpad 8+9 (left)  -> one-shot brackets layer
+  // Left-hand mirrors of the right-hand combos above (and vice versa).
+  COMBO_GUI_SLASH_R,    // W+V          -> Gui+/            (mirrors Q+J)
+  COMBO_NUMPAD_L,       // ;+J          -> one-shot numpad  (mirrors W+Z)
+  COMBO_SYMBOLS_L,      // P+.          -> one-shot symbols (mirrors G+C)
+  COMBO_BRACKETS_L,     // , then .     -> one-shot brackets, order matters (mirrors R then C)
+  COMBO_ARROWS_L,       // P+'          -> toggle arrows    (mirrors G+L)
+  // Editing.
+  COMBO_DEL_WORD_BACK,  // J+K          -> delete previous word
+  COMBO_DEL_WORD_FWD,   // M+W          -> delete next word (mirrors J+K)
+  COMBO_DELETE,         // B+M          -> forward Delete
 };
 
 const uint16_t PROGMEM gui_slash_combo[]     = { TH_Q_ESC, KC_J, COMBO_END };
@@ -416,6 +429,16 @@ const uint16_t PROGMEM arrows_combo[]        = { KC_G, KC_L, COMBO_END };
 const uint16_t PROGMEM arrows_lock_combo[]   = { TD_HOME, TD_END, COMBO_END };
 const uint16_t PROGMEM numpad_combo[]        = { KC_W, KC_Z, COMBO_END };
 const uint16_t PROGMEM num_brackets_combo[]  = { TH_8_DOT, TH_9_RBRC, COMBO_END };
+// Both 8s are TH_8_DOT, so any 8 with either 9 fires one of these.
+const uint16_t PROGMEM num_brackets_l_combo[] = { TH_8_DOT, TD_9_RPRN, COMBO_END };
+const uint16_t PROGMEM gui_slash_r_combo[]   = { KC_W, TH_V_ESC, COMBO_END };
+const uint16_t PROGMEM numpad_l_combo[]      = { KC_SCLN, KC_J, COMBO_END };
+const uint16_t PROGMEM symbols_l_combo[]     = { KC_P, KC_DOT, COMBO_END };
+const uint16_t PROGMEM brackets_l_combo[]    = { KC_COMMA, KC_DOT, COMBO_END };
+const uint16_t PROGMEM arrows_l_combo[]      = { KC_P, KC_QUOTE, COMBO_END };
+const uint16_t PROGMEM del_word_back_combo[] = { KC_J, TH_K_TAB, COMBO_END };
+const uint16_t PROGMEM del_word_fwd_combo[]  = { TH_M_TAB, KC_W, COMBO_END };
+const uint16_t PROGMEM delete_combo[]        = { KC_B, TH_M_TAB, COMBO_END };
 
 combo_t key_combos[] = {
     [COMBO_GUI_SLASH]     = COMBO(gui_slash_combo, LGUI(KC_SLASH)),
@@ -428,6 +451,15 @@ combo_t key_combos[] = {
     [COMBO_ARROWS_LOCK]   = COMBO(arrows_lock_combo, TG(_ARROWS)),
     [COMBO_NUMPAD]        = COMBO(numpad_combo, OSL(_NUMPAD)),
     [COMBO_NUM_BRACKETS]  = COMBO(num_brackets_combo, OSL(_BRACKETS)),
+    [COMBO_NUM_BRACKETS_L] = COMBO(num_brackets_l_combo, OSL(_BRACKETS)),
+    [COMBO_GUI_SLASH_R]   = COMBO(gui_slash_r_combo, LGUI(KC_SLASH)),
+    [COMBO_NUMPAD_L]      = COMBO(numpad_l_combo, OSL(_NUMPAD)),
+    [COMBO_SYMBOLS_L]     = COMBO(symbols_l_combo, OSL(_SYMBOLS)),
+    [COMBO_BRACKETS_L]    = COMBO(brackets_l_combo, OSL(_BRACKETS)),
+    [COMBO_ARROWS_L]      = COMBO(arrows_l_combo, TG(_ARROWS)),
+    [COMBO_DEL_WORD_BACK] = COMBO(del_word_back_combo, DEL_WBAK),
+    [COMBO_DEL_WORD_FWD]  = COMBO(del_word_fwd_combo, DEL_WFWD),
+    [COMBO_DELETE]        = COMBO(delete_combo, KC_DELETE),
 };
 
 // Typing-streak guard for the letter combos (like Flow Tap, but for combos).
@@ -456,6 +488,7 @@ bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
 bool get_combo_must_press_in_order(uint16_t combo_index, combo_t *combo) {
   switch (combo_index) {
     case COMBO_BRACKETS:
+    case COMBO_BRACKETS_L:
       return true;
     default:
       return false;
@@ -469,6 +502,7 @@ bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode
     case COMBO_ARROWS_LOCK:
       return get_highest_layer(layer_state) == _ARROWS;
     case COMBO_NUM_BRACKETS:
+    case COMBO_NUM_BRACKETS_L:
       return get_highest_layer(layer_state) == _NUMPAD;
     default:
       return get_highest_layer(layer_state) == _DVORAK && combo_after_idle;
@@ -1191,6 +1225,21 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         sticky_shift_set(!sticky_shift_on);
       }
       return false;
+    case DEL_WBAK:
+    case DEL_WFWD: {
+      // Registered (not tapped) so holding the combo repeats. The chord is
+      // remembered so release matches press even if the OS guess changes.
+      static uint16_t del_word_chord = KC_NO;
+      if (record->event.pressed) {
+        os_variant_t os  = detected_host_os();
+        uint16_t     key = keycode == DEL_WBAK ? KC_BSPC : KC_DELETE;
+        del_word_chord   = (os == OS_MACOS || os == OS_IOS) ? LALT(key) : LCTL(key);
+        register_code16(del_word_chord);
+      } else {
+        unregister_code16(del_word_chord);
+      }
+      return false;
+    }
     case QK_TO ... QK_TO_MAX:
       if (record->event.pressed) {
         move_to_layer(QK_TO_GET_LAYER(keycode));

@@ -45,10 +45,10 @@ Thumb row: left keys are outer → inner, right keys are inner → outer. The ex
 | [QWERTY](#qwerty) | 🟧 orange | Tap **→Qwerty** on Media (left outer column, home row). |
 | [Gaming QWERTY](#gaming-qwerty) | 🟥 red | Tap **→Game** on Media (left outer column, bottom row). |
 | [Media](#media) | 🟦 blue | Hold the bottom-left key on Base (tap it 3× to lock), double-tap Enter (the key above the left thumbs), or hold the **→Base** key on most layers. |
-| [Numpad](#numpad) | 🟪 purple | Hold a Num key (left outer column, bottom row / the key above the right thumbs). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on. |
-| [Arrows](#arrows) | 🟩 pale lime | Hold `/` (left pinky column, row 4) or the Arrows key (right outer column, bottom row). To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key (the key above the right thumbs). |
-| [Symbols](#symbols) | 🟦 teal | One-shot key (left middle thumb / right outer column, row 4). Combo `G`+`C` or `G`+`R`. |
-| [Brackets](#brackets) | 🟦 teal | One-shot key (left ring column, row 4 / right pinky column, row 4). Combo `R` then `C` (in that order), or 8+9 on Numpad. |
+| [Numpad](#numpad) | 🟪 purple | Hold a Num key (left outer column, bottom row / the key above the right thumbs). Combo `W`+`Z` or `;`+`J` = one-shot. Press 🔒 to keep it on. |
+| [Arrows](#arrows) | 🟩 pale lime | Hold `/` (left pinky column, row 4) or the Arrows key (right outer column, bottom row). To make it stick: combo Home+End on Arrows (either hand), `G`+`L` or `P`+`'` on Base, or double-tap the Num key (the key above the right thumbs). |
+| [Symbols](#symbols) | 🟦 teal | One-shot key (left middle thumb / right outer column, row 4). Combo `G`+`C`, `G`+`R` or `P`+`.`. |
+| [Brackets](#brackets) | 🟦 teal | One-shot key (left ring column, row 4 / right pinky column, row 4). Combo `R` then `C`, or `,` then `.` (in that order), or 8+9 on Numpad. |
 | [Function Keys](#function-keys) | 🟦 teal | Double-tap & hold a Num key (left outer column, bottom row / the key above the right thumbs). One-shot key on Base (left outer thumb) or Shift (left outer column, bottom row). Combo `;`+`P`. |
 | [Shortcuts](#shortcuts) | 🟥 pink | Double-tap & hold Enter (the key above the left thumbs) or Space (left inner thumb). |
 
@@ -190,7 +190,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **→Left** | **'** | **,** | **.** | **P** | **Y** |  |  |  | **F** | **G**<br>+L🔒 | **C** | **R** | **L**<br>+G🔒 | **/**<br>▾\\ |
+| **→Left** | **'**<br>+P🔒 | **,** | **.** | **P**<br>+'🔒 | **Y** |  |  |  | **F** | **G**<br>+L🔒 | **C** | **R** | **L**<br>+G🔒 | **/**<br>▾\\ |
 | **⌫** | **A**<br>▾⇧ | **O**<br>▾⌃ | **E**<br>▾⌥ | **U**<br>▾⌘ | **I**<br>▾Hyper |  |  |  | **D**<br>▾Meh | **H**<br>▾⌘ | **T**<br>▾⌥ | **N**<br>▾⌃ | **S**<br>▾⇧ | **-**<br>▾\_ |
 | **▾Num**<br>²▾Fn | **;** | **Q**<br>▾Esc | **J** | **K**<br>▾Tab | **X** |  |  |  | **B** | **M**<br>▾Tab | **W** | **V**<br>▾Esc | **Z** | **▾Arrows**<br>²▾Arrows |
 | **Media**<br><sub>3× lock</sub> | **/**<br>▾Arrows<br>²▾Arrows | **Brkt**<br><sub>one-shot</sub> | **⌘C**<br>▾⌘X<br>²⌘V<br>²▾⌘Z | · | **⌘S**<br>▾⌘H<br>²⌘Z<br>²▾⇧⌘Z | **Enter**<br>▾Enter<br>²→Media<br>²▾Shortcut |  | **▾Num**<br>²→Arrows<br>²▾Fn | · | · | · | · | **Brkt**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> |
@@ -374,7 +374,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 6. Numpad
 
-**Get here:** Hold a Num key (left outer column, bottom row / the key above the right thumbs). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on.
+**Get here:** Hold a Num key (left outer column, bottom row / the key above the right thumbs). Combo `W`+`Z` or `;`+`J` = one-shot. Press 🔒 to keep it on.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -400,7 +400,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 - Hold 7/9 for brackets: left `(` `)` (double-tap & hold `[` `]`), right `[` `]`.
 - Home-row digits 0 4 5 6 give mods on double-tap & hold; double-tap 0 = `_`.
 - `#` key: hold Esc, double-tap & hold → Base.
-- Combo: 8 + 9 (right) = one-shot Brackets.
+- Combo: 8 + 9 (either hand) = one-shot Brackets.
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
 
@@ -410,7 +410,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 7. Arrows
 
-**Get here:** Hold `/` (left pinky column, row 4) or the Arrows key (right outer column, bottom row). To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key (the key above the right thumbs).
+**Get here:** Hold `/` (left pinky column, row 4) or the Arrows key (right outer column, bottom row). To make it stick: combo Home+End on Arrows (either hand), `G`+`L` or `P`+`'` on Base, or double-tap the Num key (the key above the right thumbs).
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -446,7 +446,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 8. Symbols
 
-**Get here:** One-shot key (left middle thumb / right outer column, row 4). Combo `G`+`C` or `G`+`R`.
+**Get here:** One-shot key (left middle thumb / right outer column, row 4). Combo `G`+`C`, `G`+`R` or `P`+`.`.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -475,7 +475,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 9. Brackets
 
-**Get here:** One-shot key (left ring column, row 4 / right pinky column, row 4). Combo `R` then `C` (in that order), or 8+9 on Numpad.
+**Get here:** One-shot key (left ring column, row 4 / right pinky column, row 4). Combo `R` then `C`, or `,` then `.` (in that order), or 8+9 on Numpad.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -565,39 +565,69 @@ Press the keys of a combo at the same time.
 
 - Press the keys together: all within **35 ms** of the first one.
 - Base-layer combos only fire after a short pause (**150 ms**) since your last key, so rolls like *cr* in “create” stay letters. Pause a beat, then chord.
-- Combos fire in any order unless the description says otherwise.
+- Combos fire in any order, except those written “X then Y”.
 - Each combo only works on its own layer (Base unless listed), never on Qwerty or Gaming.
 
-| Keys | Does | Layer | Where (fingers) | Notes |
-|---|---|---|---|---|
-| `Q` + `J` | **⌘/** | Base | L bottom ring, L bottom middle | Cmd+/ (toggle comment in most editors) |
-| `K` + `M` | **Caps Word** | Base | L bottom index, R bottom index | Types CAPITALS until the next space or non-word key. Uses both hands. |
-| `R` + `C` | **Brkt (one-shot)** | Base | R top ring, R top middle | One-shot [Brackets](#brackets) layer. Order matters: press R first, then C. |
-| `G` + `R` | **Sym (one-shot)** | Base | R top index, R top ring | One-shot [Symbols](#symbols) layer (skips over C) |
-| `;` + `P` | **Fn (one-shot)** | Base | L bottom pinky, L top index | One-shot [Function Keys](#function-keys) layer |
-| `G` + `C` | **Sym (one-shot)** | Base | R top index, R top middle | One-shot [Symbols](#symbols) layer |
-| `G` + `L` | **Arrows on** | Base | R top index, R top pinky | Toggles [Arrows](#arrows) on until you turn it off |
-| `Home` + `End` | **Arrows lock** | Arrows | R top index, R top ring | Home+End on either hand: locks [Arrows](#arrows) on (even while holding it), or unlocks it. |
-| `W` + `Z` | **Num (one-shot)** | Base | R bottom middle, R bottom pinky | One-shot [Numpad](#numpad) layer |
-| `8` + `9` | **Brkt (one-shot)** | Num | R top middle, R top ring | One-shot [Brackets](#brackets) from the numpad. Uses the right-hand 8 and 9 (left 8 + right 9 also counts). |
+## Layers
+
+One-shot: the layer applies to the next key only. Toggle: stays on until you turn it off.
+
+| Does | Left hand | Right hand | Notes |
+|---|---|---|---|
+| **Symbols (one-shot)** | `P` + `.` | `G` + `C`<br>`G` + `R` (skips over C) | One-shot [Symbols](#symbols) layer. |
+| **Brackets (one-shot)** | `,` then `.` | `R` then `C` | One-shot [Brackets](#brackets) layer. Order matters: outer key first (ring → middle finger). |
+| **Arrows (toggle)** | `P` + `'` | `G` + `L` | Toggles [Arrows](#arrows) on until you turn it off. |
+| **Numpad (one-shot)** | `;` + `J` (skips over Q) | `W` + `Z` | One-shot [Numpad](#numpad) layer. |
+| **Function keys (one-shot)** | `;` + `P` | — | One-shot [Function Keys](#function-keys) layer. |
+
+## Editing
+
+| Does | Left hand | Right hand | Notes |
+|---|---|---|---|
+| **Delete word** | `J` + `K` (previous word ←) | `M` + `W` (next word →) | Left hand deletes the previous word, right hand the next one (⌥ on macOS, Ctrl elsewhere). Hold to repeat. |
+| **Delete** | — | `B` + `M` | Forward Delete (⌦). Hold to repeat. |
+| **Caps Word** | `K` + `M` | *(one key on each hand)* | Types CAPITALS until the next space or non-word key. |
+
+## Shortcuts
+
+| Does | Left hand | Right hand | Notes |
+|---|---|---|---|
+| **⌘/** | `Q` + `J` | `W` + `V` | Cmd+/ (toggle comment in most editors). |
+
+## On other layers
+
+These only work while their layer is on.
+
+| Does | Left hand | Right hand | Notes |
+|---|---|---|---|
+| **Arrows lock** | `Home` + `End` | `Home` + `End` | Home+End: locks [Arrows](#arrows) on (even while holding it), or unlocks it. *Arrows layer.* |
+| **Brackets (one-shot)** | `8` + `9` | `8` + `9` | One-shot [Brackets](#brackets) from the numpad: 8 + 9 on either hand (one 8 and the other side's 9 also works). *Num layer.* |
 
 ### Where they sit
 
 Base layer, combo keys marked with the combo's letter:
 
 ```
- →Left     '       ,       .      P·e      Y          F     G·dfg    C·cf    R·cd    L·g      /
+ →Left    '·f     ,·d     .·ad   P·afj     Y          F     G·bcg    C·be    R·ce    L·g      /
    ⌫       A       O       E       U       I          D       H       T       N       S       -
-  ▾Num    ;·e     Q·a     J·a     K·b      X          B      M·b     W·h      V      Z·h    ▾Arro
+  ▾Num    ;·hj    Q·o    J·hko    K·kn     X         B·m    M·lmn   W·ilp    V·p     Z·i    ▾Arro
 
-  a: Q + J    → ⌘/
-  b: K + M    → Caps Word
-  c: R + C    → Brkt (one-shot)
-  d: G + R    → Sym (one-shot)
-  e: ; + P    → Fn (one-shot)
-  f: G + C    → Sym (one-shot)
-  g: G + L    → Arrows on
-  h: W + Z    → Num (one-shot)
+  a: P + .    → Symbols (one-shot)
+  b: G + C    → Symbols (one-shot)
+  c: G + R    → Symbols (one-shot)
+  d: , + .    → Brackets (one-shot)
+  e: R + C    → Brackets (one-shot)
+  f: P + '    → Arrows (toggle)
+  g: G + L    → Arrows (toggle)
+  h: ; + J    → Numpad (one-shot)
+  i: W + Z    → Numpad (one-shot)
+  j: ; + P    → Function keys (one-shot)
+  k: J + K    → Delete word
+  l: M + W    → Delete word
+  m: B + M    → Delete
+  n: K + M    → Caps Word
+  o: Q + J    → ⌘/
+  p: W + V    → ⌘/
 ```
 
 ---

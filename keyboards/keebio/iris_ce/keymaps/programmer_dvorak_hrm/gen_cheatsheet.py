@@ -92,6 +92,9 @@ combo_keys = dict(re.findall(r"(\w+_combo)\[\]\s*=\s*\{([^}]*)\}", clean))
 for m in re.finditer(r"\[(COMBO_\w+)\]\s*=\s*COMBO\((\w+),\s*(.+?)\),\n", clean):
     keys = [k.strip() for k in combo_keys[m.group(2)].split(",") if k.strip() != "COMBO_END"]
     COMBOS.append((m.group(1), keys, m.group(3)))
+# Combos listed in get_combo_must_press_in_order() fire only in key order.
+_ordered = re.search(r"get_combo_must_press_in_order\([^)]*\)\s*\{(.*?)return true;", clean, re.S)
+ORDERED_COMBOS = set(re.findall(r"case (COMBO_\w+):", _ordered.group(1))) if _ordered else set()
 
 CONFIG_H = (KDIR / "config.h").read_text()
 
@@ -532,19 +535,19 @@ LAYERS = {
     "_NUMPAD": Layer(
         short="Num", full="Numpad",
         how="Hold a Num key · W+Z",
-        reach=f"Hold a Num key ({W_NUM_L} / {W_NUM_R}). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on.",
+        reach=f"Hold a Num key ({W_NUM_L} / {W_NUM_R}). Combo `W`+`Z` or `;`+`J` = one-shot. Press 🔒 to keep it on.",
         notes=[
             "Same digits on both hands: 7 8 9 / 4 5 6 / 1 2 3 / 0.",
             "Hold a digit for its operator: hold 4 5 6 for `/ - *` (left) or `* - /` (right), hold 8 / 0 / 1 for `.`, 2 for `+`.",
             "Hold 7/9 for brackets: left `(` `)` (double-tap & hold `[` `]`), right `[` `]`.",
             "Home-row digits 0 4 5 6 give mods on double-tap & hold; double-tap 0 = `_`.",
             "`#` key: hold Esc, double-tap & hold → Base.",
-            "Combo: 8 + 9 (right) = one-shot Brackets.",
+            "Combo: 8 + 9 (either hand) = one-shot Brackets.",
         ]),
     "_ARROWS": Layer(
         short="Arrows", full="Arrows",
         how="Hold / (row 4) or far-right row 3 · G+L",
-        reach=f"Hold `/` ({W_SLASH}) or the Arrows key ({W_ARROWS}). To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key ({W_NUM_R}).",
+        reach=f"Hold `/` ({W_SLASH}) or the Arrows key ({W_ARROWS}). To make it stick: combo Home+End on Arrows (either hand), `G`+`L` or `P`+`'` on Base, or double-tap the Num key ({W_NUM_R}).",
         notes=[
             "Built for one hand: every hand has the arrows (ring/middle/index), its own mods on the thumb and pinky, and the select keys around the arrows.",
             "Thumbs: ⌥ (word jumps) on the middle, Space / Enter with ⌘ on hold (line and document jumps) on the inner. ⌥ is on pinky home too. **Sticky ⇧** is on row 4 under the ring finger.",
@@ -556,7 +559,7 @@ LAYERS = {
     "_SYMBOLS": Layer(
         short="Sym", full="Symbols",
         how="One-shot Sym key · G+C / G+R",
-        reach=f"One-shot key ({where('_DVORAK', 'OSL(_SYMBOLS)', half='L')} / {where('_DVORAK', 'OSL(_SYMBOLS)', half='R')}). Combo `G`+`C` or `G`+`R`.",
+        reach=f"One-shot key ({where('_DVORAK', 'OSL(_SYMBOLS)', half='L')} / {where('_DVORAK', 'OSL(_SYMBOLS)', half='R')}). Combo `G`+`C`, `G`+`R` or `P`+`.`.",
         notes=[
             f"One-shot: it turns off after the next key. Tap the one-shot key {ONESHOT_TAP_TOGGLE}× to lock it.",
             "Inner keys: `?` hold Tab, `/` hold Esc (double-tap `\\`), `\\` hold Esc, `#` hold Tab.",
@@ -565,7 +568,7 @@ LAYERS = {
     "_BRACKETS": Layer(
         short="Brkt", full="Brackets",
         how="One-shot Brkt key · R→C",
-        reach=f"One-shot key ({where('_DVORAK', 'OSL(_BRACKETS)', half='L')} / {where('_DVORAK', 'OSL(_BRACKETS)', half='R')}). Combo `R` then `C` (in that order), or 8+9 on Numpad.",
+        reach=f"One-shot key ({where('_DVORAK', 'OSL(_BRACKETS)', half='L')} / {where('_DVORAK', 'OSL(_BRACKETS)', half='R')}). Combo `R` then `C`, or `,` then `.` (in that order), or 8+9 on Numpad.",
         notes=[
             "Pairs read left→right: `< >`, `( )`, `{ }`, `[ ]`.",
             "Hold `{ }` for `< >`; on the right, hold `( )` for `{ }`.",
@@ -692,22 +695,72 @@ NOTES = [
     ]),
 ]
 
+# Per combo: the layer it works on (half = which side to read keys from when
+# they're on both halves), an optional short note, and an optional hand label
+# that overrides the one worked out from the key positions.
 COMBO_INFO = {
-    "COMBO_GUI_SLASH": dict(layer="_DVORAK", what="⌘/", desc="Cmd+/ (toggle comment in most editors)"),
-    "COMBO_CAPS_WORD": dict(layer="_DVORAK", what="Caps Word", desc="Types CAPITALS until the next space or non-word key. Uses both hands."),
-    "COMBO_BRACKETS": dict(layer="_DVORAK", what="Brkt (one-shot)", desc="One-shot [[_BRACKETS]] layer. Order matters: press R first, then C."),
-    "COMBO_SYMBOLS": dict(layer="_DVORAK", what="Sym (one-shot)", desc="One-shot [[_SYMBOLS]] layer (skips over C)"),
-    "COMBO_SYMBOLS_GC": dict(layer="_DVORAK", what="Sym (one-shot)", desc="One-shot [[_SYMBOLS]] layer"),
-    "COMBO_FUNCTION_KEYS": dict(layer="_DVORAK", what="Fn (one-shot)", desc="One-shot [[_FUNCTION_KEYS]] layer"),
-    "COMBO_ARROWS": dict(layer="_DVORAK", what="Arrows on", desc="Toggles [[_ARROWS]] on until you turn it off"),
-    "COMBO_ARROWS_LOCK": dict(layer="_ARROWS", half="R", what="Arrows lock", desc="Home+End on either hand: locks [[_ARROWS]] on (even while holding it), or unlocks it."),
-    "COMBO_NUMPAD": dict(layer="_DVORAK", what="Num (one-shot)", desc="One-shot [[_NUMPAD]] layer"),
-    "COMBO_NUM_BRACKETS": dict(layer="_NUMPAD", half="R", what="Brkt (one-shot)", desc="One-shot [[_BRACKETS]] from the numpad. Uses the right-hand 8 and 9 (left 8 + right 9 also counts)."),
+    "COMBO_GUI_SLASH": dict(layer="_DVORAK"),
+    "COMBO_GUI_SLASH_R": dict(layer="_DVORAK"),
+    "COMBO_CAPS_WORD": dict(layer="_DVORAK"),
+    "COMBO_BRACKETS": dict(layer="_DVORAK"),
+    "COMBO_BRACKETS_L": dict(layer="_DVORAK"),
+    "COMBO_SYMBOLS": dict(layer="_DVORAK", note="skips over C"),
+    "COMBO_SYMBOLS_GC": dict(layer="_DVORAK"),
+    "COMBO_SYMBOLS_L": dict(layer="_DVORAK"),
+    "COMBO_FUNCTION_KEYS": dict(layer="_DVORAK"),
+    "COMBO_ARROWS": dict(layer="_DVORAK"),
+    "COMBO_ARROWS_L": dict(layer="_DVORAK"),
+    "COMBO_ARROWS_LOCK": dict(layer="_ARROWS", half="R", hand="either hand"),
+    "COMBO_NUMPAD": dict(layer="_DVORAK"),
+    "COMBO_NUMPAD_L": dict(layer="_DVORAK", note="skips over Q"),
+    "COMBO_NUM_BRACKETS": dict(layer="_NUMPAD", half="R"),
+    "COMBO_NUM_BRACKETS_L": dict(layer="_NUMPAD", half="L"),
+    "COMBO_DEL_WORD_BACK": dict(layer="_DVORAK", note="previous word ←"),
+    "COMBO_DEL_WORD_FWD": dict(layer="_DVORAK", note="next word →"),
+    "COMBO_DELETE": dict(layer="_DVORAK"),
 }
+# How the Combos sheet is laid out: groups of cards, one card per action,
+# listing every combo that does it. Every combo must appear exactly once.
+COMBO_GROUPS = [
+    ("Layers", "One-shot: the layer applies to the next key only. Toggle: stays on until you turn it off.", [
+        dict(what="Symbols", kind="one-shot", desc="One-shot [[_SYMBOLS]] layer.",
+             combos=["COMBO_SYMBOLS_L", "COMBO_SYMBOLS_GC", "COMBO_SYMBOLS"]),
+        dict(what="Brackets", kind="one-shot", desc="One-shot [[_BRACKETS]] layer. Order matters: outer key first (ring → middle finger).",
+             combos=["COMBO_BRACKETS_L", "COMBO_BRACKETS"]),
+        dict(what="Arrows", kind="toggle", desc="Toggles [[_ARROWS]] on until you turn it off.",
+             combos=["COMBO_ARROWS_L", "COMBO_ARROWS"]),
+        dict(what="Numpad", kind="one-shot", desc="One-shot [[_NUMPAD]] layer.",
+             combos=["COMBO_NUMPAD_L", "COMBO_NUMPAD"]),
+        dict(what="Function keys", kind="one-shot", desc="One-shot [[_FUNCTION_KEYS]] layer.",
+             combos=["COMBO_FUNCTION_KEYS"]),
+    ]),
+    ("Editing", "", [
+        dict(what="Delete word", desc="Left hand deletes the previous word, right hand the next one (⌥ on macOS, Ctrl elsewhere). Hold to repeat.",
+             combos=["COMBO_DEL_WORD_BACK", "COMBO_DEL_WORD_FWD"]),
+        dict(what="Delete", desc="Forward Delete (⌦). Hold to repeat.", combos=["COMBO_DELETE"]),
+        dict(what="Caps Word", desc="Types CAPITALS until the next space or non-word key.",
+             combos=["COMBO_CAPS_WORD"]),
+    ]),
+    ("Shortcuts", "", [
+        dict(what="⌘/", desc="Cmd+/ (toggle comment in most editors).",
+             combos=["COMBO_GUI_SLASH", "COMBO_GUI_SLASH_R"]),
+    ]),
+    ("On other layers", "These only work while their layer is on.", [
+        dict(what="Arrows lock", desc="Home+End: locks [[_ARROWS]] on (even while holding it), or unlocks it.",
+             combos=["COMBO_ARROWS_LOCK"]),
+        dict(what="Brackets", kind="one-shot", desc="One-shot [[_BRACKETS]] from the numpad: 8 + 9 on either hand (one 8 and the other side's 9 also works).",
+             combos=["COMBO_NUM_BRACKETS_L", "COMBO_NUM_BRACKETS"]),
+    ]),
+]
+_grouped = [n for _, _, cards in COMBO_GROUPS for c in cards for n in c["combos"]]
+assert sorted(_grouped) == sorted(n for n, _, _ in COMBOS), "COMBO_GROUPS must list every combo once"
+for _, _, cards in COMBO_GROUPS:
+    for c in cards:
+        assert len({COMBO_INFO[n]["layer"] for n in c["combos"]}) == 1, f"{c['what']}: combos on different layers"
 COMBO_RULES = [
     f"Press the keys together: all within **{COMBO_TERM} ms** of the first one.",
     f"Base-layer combos only fire after a short pause (**{COMBO_IDLE_MS} ms**) since your last key, so rolls like *cr* in “create” stay letters. Pause a beat, then chord.",
-    "Combos fire in any order unless the description says otherwise.",
+    "Combos fire in any order, except those written “X then Y”.",
     "Each combo only works on its own layer (Base unless listed), never on Qwerty or Gaming.",
 ]
 
@@ -841,11 +894,26 @@ def build_md():
         out += ["", "[↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)", "", "---", ""]
     out += ["# Combos", "", "Press the keys of a combo at the same time.", ""]
     out += [f"- {md_inline(x)}" for x in COMBO_RULES]
-    out += ["", "| Keys | Does | Layer | Where (fingers) | Notes |", "|---|---|---|---|---|"]
-    for name, keys, act in COMBOS:
-        ci = COMBO_INFO[name]
-        labs, where = combo_key_labels(ci["layer"], keys, ci.get("half"))
-        out.append(f"| {' + '.join(f'`{l}`' for l in labs)} | **{md_esc(ci['what'])}** | {LAYERS[ci['layer']].short} | {where} | {md_inline(ci['desc'])} |")
+    for title, intro, cards in COMBO_GROUPS:
+        out += ["", f"## {title}", ""] + ([md_inline(intro), ""] if intro else [])
+        out += ["| Does | Left hand | Right hand | Notes |", "|---|---|---|---|"]
+        for card in cards:
+            cols = {"left": [], "right": []}
+            for name in card["combos"]:
+                labs, sep, hand, note = combo_variant(name)
+                txt = sep.join(f"`{l}`" for l in labs) + (f" ({md_esc(note)})" if note else "")
+                if hand == "both hands":    # one key on each hand: say so on the right
+                    cols["left"].append(txt)
+                    cols["right"].append("*(one key on each hand)*")
+                elif hand == "either hand":  # same combo on both halves
+                    cols["left"].append(txt)
+                    cols["right"].append(txt)
+                else:
+                    cols[hand].append(txt)
+            layer = COMBO_INFO[card["combos"][0]]["layer"]
+            where_ = "" if layer == "_DVORAK" else f" *{LAYERS[layer].short} layer.*"
+            out.append(f"| **{md_esc(combo_card_title(card))}** | {'<br>'.join(cols['left']) or '—'} | "
+                       f"{'<br>'.join(cols['right']) or '—'} | {md_inline(card['desc'])}{where_} |")
     out += ["", "### Where they sit", "", "Base layer, combo keys marked with the combo's letter:", "", "```"]
     out += combo_ascii()
     out += ["```", "", "---", "", "# Notes", ""]
@@ -859,6 +927,18 @@ def build_md():
 def combo_slots(layer, keys, half=None):
     """Slot of each combo key; half picks a side when a key is on both."""
     return [slot_of(layer, kc, half=half) for kc in keys]
+
+def combo_variant(name):
+    """(key labels joined for display, hand, note) for one combo."""
+    keys = next(k for n, k, _ in COMBOS if n == name)
+    ci = COMBO_INFO[name]
+    labs, _ = combo_key_labels(ci["layer"], keys, ci.get("half"))
+    sides = {SLOTS[i][0] for i in combo_slots(ci["layer"], keys, ci.get("half"))}
+    hand = ci.get("hand") or ("both hands" if len(sides) > 1 else {"L": "left", "R": "right"}[sides.pop()])
+    return labs, " then " if name in ORDERED_COMBOS else " + ", hand, ci.get("note", "")
+
+def combo_card_title(card):
+    return card["what"] + (f" ({card['kind']})" if card.get("kind") else "")
 
 def combo_key_labels(layer, keys, half=None):
     labs, where = [], []
@@ -894,8 +974,10 @@ def md_compact(layer):
 
 def combo_ascii():
     letters = {}
-    base_combos = [c for c in COMBOS if COMBO_INFO[c[0]]["layer"] == "_DVORAK"]
-    tags = "abcdefghi"
+    titles = {n: combo_card_title(c) for _, _, cards in COMBO_GROUPS for c in cards for n in c["combos"]}
+    by_name = {c[0]: c for c in COMBOS}
+    base_combos = [by_name[n] for n in _grouped if COMBO_INFO[n]["layer"] == "_DVORAK"]
+    tags = "abcdefghijklmnopqrstuvwxyz"
     for t, (name, keys, act) in zip(tags, base_combos):
         for i in combo_slots("_DVORAK", keys):
             letters.setdefault(i, []).append(t)
@@ -916,7 +998,7 @@ def combo_ascii():
     legend = []
     for t, (name, keys, act) in zip(tags, base_combos):
         labs, _ = combo_key_labels("_DVORAK", keys)
-        legend.append(f"  {t}: {' + '.join(labs):<8} → {COMBO_INFO[name]['what']}")
+        legend.append(f"  {t}: {' + '.join(labs):<8} → {titles[name]}")
     return lines + legend
 
 # ---------------------------------------------------------------- html
@@ -1033,19 +1115,35 @@ def build_html():
   <p class="cmeta">{html.escape(LAYERS[L].how)}</p>
 </div>''')
 
-    combo_cards = []
-    for name, keys, act in COMBOS:
-        ci = COMBO_INFO[name]
-        marks = {i: str(j + 1) for j, i in enumerate(combo_slots(ci["layer"], keys, ci.get("half")))}
-        labs, where = combo_key_labels(ci["layer"], keys, ci.get("half"))
-        kb = " + ".join(f"<kbd>{html.escape(l)}</kbd>" for l in labs)
-        combo_cards.append(f'''
+    combo_groups = []
+    for title, intro, cards in COMBO_GROUPS:
+        html_cards = []
+        for card in cards:
+            layer = COMBO_INFO[card["combos"][0]]["layer"]
+            marks, rows = {}, {"left": [], "right": [], "both hands": [], "either hand": []}
+            for name in card["combos"]:
+                keys = next(k for n, k, _ in COMBOS if n == name)
+                labs, sep, hand, note = combo_variant(name)
+                halves = ("L", "R") if hand == "either hand" else (COMBO_INFO[name].get("half"),)
+                for half in halves:
+                    for i in combo_slots(layer, keys, half):
+                        marks[i] = "•"
+                kb = html.escape(sep).join(f"<kbd>{html.escape(l)}</kbd>" for l in labs)
+                rows[hand].append(kb + (f' <span class="cnote">{html.escape(note)}</span>' if note else ""))
+            vrows = "".join(f'<div class="cvar"><span class="chand">{h}</span><span class="ckeys">{" <span class=cor>or</span> ".join(v)}</span></div>'
+                            for h, v in rows.items() if v)
+            kind = f' <span class="ckind">{card["kind"]}</span>' if card.get("kind") else ""
+            meta = "" if layer == "_DVORAK" else f'<p class="cmeta">Layer: <b>{LAYERS[layer].full}</b></p>'
+            html_cards.append(f'''
 <div class="combo">
-  <div class="ctop"><div class="ckeys">{kb}</div><div class="cwhat">→ {html.escape(ci["what"])}</div></div>
-  {h_board(ci["layer"], mini=True, marks=marks, dim_unmarked=False)}
-  <p class="cdesc">{h_inline(ci["desc"])}</p>
-  <p class="cmeta">Layer: <b>{LAYERS[ci["layer"]].full}</b> · {html.escape(where)}</p>
+  <div class="ctop"><div class="cwhat">{html.escape(card["what"])}{kind}</div></div>
+  {h_board(layer, mini=True, marks=marks, dim_unmarked=False)}
+  {vrows}
+  <p class="cdesc">{h_inline(card["desc"])}</p>
+  {meta}
 </div>''')
+        intro_html = f'<p class="cintro">{h_inline(intro)}</p>' if intro else ""
+        combo_groups.append(f'<h3 class="cgroup">{html.escape(title)}</h3>{intro_html}<div class="combos">{"".join(html_cards)}</div>')
     rules = "".join(f"<li>{h_inline(x)}</li>" for x in COMBO_RULES)
 
     notes = []
@@ -1062,7 +1160,7 @@ def build_html():
                .replace("{{KEY_LEGEND}}", key_legend)
                .replace("{{SECTIONS}}", "".join(sections))
                .replace("{{COMBO_RULES}}", rules)
-               .replace("{{COMBOS}}", "".join(combo_cards))
+               .replace("{{COMBOS}}", "".join(combo_groups))
                .replace("{{OVERVIEW}}", "".join(ov_cards))
                .replace("{{NOTES}}", "".join(notes)))
 
