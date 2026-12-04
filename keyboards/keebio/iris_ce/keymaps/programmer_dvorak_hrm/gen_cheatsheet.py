@@ -432,6 +432,8 @@ LAYER_INFO = {
         reach="Media layer → left column, 2nd key (**→Qwerty**).",
         notes=[
             "Left home row mods need a **double-tap & hold** (single hold does nothing) so QWERTY typing stays safe; right home row mods are normal holds.",
+            "Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right, same spots as [[_GAMING_QWERTY]].",
+            "Right outer thumb: hold = [[_ARROWS]], double-tap & hold = [[_SHIFTED_ARROWS]] (as on [[_GAMING_QWERTY]]).",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
     "_GAMING_QWERTY": dict(
@@ -439,6 +441,8 @@ LAYER_INFO = {
         notes=[
             "No home row mods, no combos — every key is instant.",
             "Left middle thumb: tap Enter, double-tap & hold = [[_NUMPAD]].",
+            "Right outer thumb: hold = [[_ARROWS]], double-tap & hold = [[_SHIFTED_ARROWS]].",
+            "⇧ at both ends of the Z row (the right one is Left Shift too). Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right.",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
     "_MEDIA": dict(

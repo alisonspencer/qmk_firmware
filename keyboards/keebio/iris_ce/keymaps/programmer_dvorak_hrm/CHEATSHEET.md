@@ -98,8 +98,8 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
  Del    Q     W     E     R     T                   Y     U     I     O     P     \
   ⌫     A     S     D     F     G                   H     J     K     L     ;     '
   ⇧     Z     X     C     V     B                   N     M     ,     .     /     ⇧
-→Base ▾Arro   ▽     ▽     ·     ▽     ▽       ▽     ·     ·     ·     ·     ▽     ▽
-                          ▽   Enter Space   Enter   ▽     ·
+→Base ▾Arro   ▽     ▽     ⌥     ⌘     ▽       ▽     ⌘     ⌥     ·     ·     ▽     ▽
+                          ▽   Enter Space   Enter   ▽   ▾Arro
 ```
 
 **4. [Gaming QWERTY](#gaming-qwerty)** — Media → →Game
@@ -107,9 +107,9 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
 ```
  Del    Q     W     E     R     T                   Y     U     I     O     P     \
   ⌫     A     S     D     F     G                   H     J     K     L     ;     '
-  ⇧     Z     X     C     V     B                   N     M     ,     .     /     ▽
-→Base   ▽     ▽     ⌥     ⌘     ▽     ▽       ▽     ·     ⇧     ·     ·     ▽     ▽
-                          ▽   Enter Space     ▽     ▽   Enter
+  ⇧     Z     X     C     V     B                   N     M     ,     .     /     ⇧
+→Base   ▽     ▽     ▽     ⌥     ⌘     ▽       ▽     ⌘     ⌥     ·     ·     ▽     ▽
+                          ▽   Enter Space     ▽     ▽   ▾Arro
 ```
 
 **5. [Media](#media)** — Hold bottom-left (3× lock)
@@ -296,17 +296,19 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **Del** | **Q** | **W** | **E** | **R** | **T** |  |  |  | **Y** | **U** | **I** | **O** | **P** | **\\** |
 | **⌫** | **A**<br>²▾⇧ | **S**<br>²▾⌃ | **D**<br>²▾⌥ | **F**<br>²▾⌘ | **G** |  |  |  | **H** | **J**<br>▾⌘ | **K**<br>▾⌥ | **L**<br>▾⌃ | **;**<br>▾⇧ | **'** |
 | **⇧** | **Z** | **X** | **C** | **V** | **B** |  |  |  | **N** | **M** | **,** | **.** | **/** | **⇧** |
-| **→Base**<br>▾→Media | **▾Arrows**<br>²▾⇧Arrows | ▽ Brkt | ▽ ⌘C | · | ▽ ⌘S | ▽ Enter |  | ▽ ▾Num | · | · | · | · | ▽ Brkt | ▽ Sym |
-|  |  |  |  | ▽ Fn | **Enter**<br>▾Tab | **Space**<br>▾⇧ |  | **Enter**<br>▾⇧ | ▽ Shift | · |  |  |  |  |
+| **→Base**<br>▾→Media | **▾Arrows**<br>²▾⇧Arrows | ▽ Brkt | ▽ ⌘C | **⌥**<br><sub>one-shot</sub> | **⌘**<br><sub>one-shot</sub> | ▽ Enter |  | ▽ ▾Num | **⌘**<br><sub>one-shot</sub> | **⌥**<br><sub>one-shot</sub> | · | · | ▽ Brkt | ▽ Sym |
+|  |  |  |  | ▽ Fn | **Enter**<br>▾Tab | **Space**<br>▾⇧ |  | **Enter**<br>▾⇧ | ▽ Shift | **▾Arrows**<br>²▾⇧Arrows |  |  |  |  |
 
 **LEDs**
 
-- 🟧 **orange** `#ff9000` — `Del` `Q` `W` `E` `R` `T` `Y` `U` `I` `O` `P` `\` `⌫` `A` `S` `D` `F` `G` `H` `J` `K` `L` `;` `'` `⇧` `Z` `X` `C` `V` `B` `N` `M` `,` `.` `/` `⇧` `▾Arrows` `Brkt` `⌘C` `⌘S` `Enter` `▾Num` `Brkt` `Sym` `Fn` `Enter` `Space` `Enter` `Shift`
+- 🟧 **orange** `#ff9000` — `Del` `Q` `W` `E` `R` `T` `Y` `U` `I` `O` `P` `\` `⌫` `A` `S` `D` `F` `G` `H` `J` `K` `L` `;` `'` `⇧` `Z` `X` `C` `V` `B` `N` `M` `,` `.` `/` `⇧` `▾Arrows` `Brkt` `⌘C` `⌥` `⌘` `Enter` `▾Num` `⌘` `⌥` `Brkt` `Sym` `Fn` `Enter` `Space` `Enter` `Shift` `▾Arrows`
 - 🟦 **blue** `#006cff` — `→Base`
 
 **Notes**
 
 - Left home row mods need a **double-tap & hold** (single hold does nothing) so QWERTY typing stays safe; right home row mods are normal holds.
+- Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right, same spots as [Gaming QWERTY](#gaming-qwerty).
+- Right outer thumb: hold = [Arrows](#arrows), double-tap & hold = [Shifted Arrows](#shifted-arrows) (as on [Gaming QWERTY](#gaming-qwerty)).
 - Leave with the bottom-left key: tap → Base, hold → Media.
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
@@ -323,19 +325,21 @@ _LEDs: normal RGB effect (no per-key colours)._
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **Del** | **Q** | **W** | **E** | **R** | **T** |  |  |  | **Y** | **U** | **I** | **O** | **P** | **\\** |
 | **⌫** | **A** | **S** | **D** | **F** | **G** |  |  |  | **H** | **J** | **K** | **L** | **;** | **'** |
-| **⇧** | **Z** | **X** | **C** | **V** | **B** |  |  |  | **N** | **M** | **,** | **.** | **/** | ▽ ▾Arrows |
-| **→Base**<br>▾→Media | ▽ / | ▽ Brkt | **⌥**<br><sub>one-shot</sub> | **⌘**<br><sub>one-shot</sub> | ▽ ⌘S | ▽ Enter |  | ▽ ▾Num | · | **⇧** | · | · | ▽ Brkt | ▽ Sym |
-|  |  |  |  | ▽ Fn | **Enter**<br>²▾Num | **Space** |  | ▽ Enter | ▽ Shift | **Enter** |  |  |  |  |
+| **⇧** | **Z** | **X** | **C** | **V** | **B** |  |  |  | **N** | **M** | **,** | **.** | **/** | **⇧** |
+| **→Base**<br>▾→Media | ▽ / | ▽ Brkt | ▽ ⌘C | **⌥**<br><sub>one-shot</sub> | **⌘**<br><sub>one-shot</sub> | ▽ Enter |  | ▽ ▾Num | **⌘**<br><sub>one-shot</sub> | **⌥**<br><sub>one-shot</sub> | · | · | ▽ Brkt | ▽ Sym |
+|  |  |  |  | ▽ Fn | **Enter**<br>²▾Num | **Space** |  | ▽ Enter | ▽ Shift | **▾Arrows**<br>²▾⇧Arrows |  |  |  |  |
 
 **LEDs**
 
-- 🟥 **red** `#ff0000` — `Del` `Q` `W` `E` `R` `T` `Y` `U` `I` `O` `P` `\` `⌫` `A` `S` `D` `F` `G` `H` `J` `K` `L` `;` `'` `⇧` `Z` `X` `C` `V` `B` `N` `M` `,` `.` `/` `▾Arrows` `/` `Brkt` `⌥` `⌘` `⌘S` `Enter` `▾Num` `⇧` `Brkt` `Sym` `Fn` `Enter` `Space` `Enter` `Shift` `Enter`
+- 🟥 **red** `#ff0000` — `Del` `Q` `W` `E` `R` `T` `Y` `U` `I` `O` `P` `\` `⌫` `A` `S` `D` `F` `G` `H` `J` `K` `L` `;` `'` `⇧` `Z` `X` `C` `V` `B` `N` `M` `,` `.` `/` `⇧` `/` `Brkt` `⌘C` `⌥` `⌘` `Enter` `▾Num` `⌘` `⌥` `Brkt` `Sym` `Fn` `Enter` `Space` `Enter` `Shift` `▾Arrows`
 - 🟦 **blue** `#006cff` — `→Base`
 
 **Notes**
 
 - No home row mods, no combos — every key is instant.
 - Left middle thumb: tap Enter, double-tap & hold = [Numpad](#numpad).
+- Right outer thumb: hold = [Arrows](#arrows), double-tap & hold = [Shifted Arrows](#shifted-arrows).
+- ⇧ at both ends of the Z row (the right one is Left Shift too). Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right.
 - Leave with the bottom-left key: tap → Base, hold → Media.
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
