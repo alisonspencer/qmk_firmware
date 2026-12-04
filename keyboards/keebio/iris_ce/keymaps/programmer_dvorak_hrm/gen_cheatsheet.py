@@ -99,7 +99,10 @@ OS_TOGGLE = define("ONESHOT_TAP_TOGGLE")
 OS_TIMEOUT = define("ONESHOT_TIMEOUT")
 HRM_STICKY_MAX = define("HRM_STICKY_MAX_MS")
 TT_TOGGLE = define("TAPPING_TOGGLE")
-LLCK_IDLE = define("LAYER_LOCK_IDLE_TIMEOUT")
+LAYER_TIMEOUTS = {name.replace("_", " ").title(): int(ms) for name, ms in
+                  re.findall(r"#define\s+LAYER_TIMEOUT_(\w+)\s+(\d+)", (KDIR / "config.h").read_text())}
+def fmt_timeouts():
+    return ", ".join(f"{n} {ms // 1000} s" if ms else f"{n} never" for n, ms in LAYER_TIMEOUTS.items())
 RGB_TIMEOUT = define("RGB_MATRIX_TIMEOUT")
 
 # ---------------------------------------------------------------- physical layout
@@ -174,7 +177,7 @@ BASIC = {
     "KC_PAGE_UP": "PgUp", "KC_PGDN": "PgDn",
     "KC_AUDIO_VOL_DOWN": "Vol−", "KC_AUDIO_MUTE": "Mute", "KC_AUDIO_VOL_UP": "Vol+",
     "KC_MEDIA_PREV_TRACK": "⏮", "KC_MEDIA_PLAY_PAUSE": "⏯", "KC_MEDIA_NEXT_TRACK": "⏭",
-    "RM_VALU": "LED+", "RM_VALD": "LED−", "QK_BOOT": "BOOT", "QK_LLCK": "🔒",
+    "RM_VALU": "LED+", "RM_VALD": "LED−", "QK_BOOT": "BOOT", "QK_LLCK": "🔒", "LYR_TMO": "⏱",
     "CW_TOGG": "Caps Word", "SELWORD": "Sel word", "SELWBAK": "Sel word←",
     "SELLINE": "Sel line↓", "SELLUP": "Sel line↑",
 }
@@ -185,6 +188,7 @@ BASIC_DESC = {
     "RM_VALU": "LED brightness up", "RM_VALD": "LED brightness down",
     "QK_BOOT": "Reboot into the bootloader (for flashing) — the keyboard stops typing",
     "QK_LLCK": "Layer Lock: keep the current layer on after you let go of its key",
+    "LYR_TMO": "Turn layer idle timeouts on/off for every layer but Media (LED: green on, red off; remembered after unplugging)",
     "SELWORD": "Select word (press again to extend; with Shift: select line)",
     "SELWBAK": "Select word backward", "SELLINE": "Select line, extend downward",
     "SELLUP": "Select line, extend upward", "KC_PAGE_UP": "Page up", "KC_PGDN": "Page down",
@@ -258,7 +262,7 @@ def action(code):
 class Key:
     main: str = ""
     sub: list = field(default_factory=list)  # (marker, text)
-    kind: str = "normal"                      # normal | none | trans | layer | warn
+    kind: str = "normal"                      # normal | none | trans | layer | warn | status
     desc: str = ""
     hint: str = ""                            # small caption, e.g. "Copy"
 
@@ -344,6 +348,8 @@ def describe(code):
         return Key(main="BOOT", kind="warn", hint="bootloader", desc=BASIC_DESC[code])
     if code == "QK_LLCK":
         return Key(main="🔒", hint="lock", kind="layer", desc=BASIC_DESC[code])
+    if code == "LYR_TMO":
+        return Key(main="⏱", hint="on/off", kind="status", desc=BASIC_DESC[code])
     lab, desc = chord_label(code)
     k = Key(main=lab, desc=desc or lab)
     if desc in SHORTCUT_NAMES.values() or code.startswith("SEL"):
@@ -486,9 +492,10 @@ GLOBAL_NOTES = [
     ("Sticky home row mods", f"Hold a home-row mod on its own for longer than **{TAPPING_TERM} ms** (but under **{int(HRM_STICKY_MAX) / 1000:g} s**), let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H. Pressing another key while holding works as a normal mod and arms nothing. Times out after **{int(OS_TIMEOUT) // 1000} s** like other one-shots."),
     ("Hold-for-Esc/Tab keys", "Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key."),
     ("Hyper / Meh", "Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts."),
-    ("One-shot keys", f"One-shot layers and mods affect only the next key. Tap **{OS_TOGGLE}×** to lock; they time out after **{int(OS_TIMEOUT) // 1000} s**."),
+    ("One-shot keys", f"One-shot layers and mods affect only the next key. Unused one-shots time out after **{int(OS_TIMEOUT) // 1000} s**. Tap **{OS_TOGGLE}×** to lock (tap once more to unlock); a locked one-shot layer then times out like a locked layer (see Layer timeouts), except Shift."),
     ("Media key", f"The bottom-left Media key is momentary on hold; tap it **{TT_TOGGLE}×** to toggle Media on."),
-    ("Layer Lock 🔒", f"Press while a held layer is on to keep it on after you let go. Press again to unlock; it also unlocks after **{int(LLCK_IDLE) // 1000} s** idle."),
+    ("Layer Lock 🔒", f"Press while a held layer is on to keep it on after you let go. Press again to unlock."),
+    ("Layer timeouts", f"A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped {OS_TOGGLE}×) turns off after this long with no key pressed: {fmt_timeouts()}. Holds and single one-shot taps work as normal. Base, Shift, Left Hand, Qwerty and Gaming never time out. **⏱ on/off** (Media layer, right outer column, two below BOOT) turns them off for every layer but Media; its LED shows green for on, red for off."),
     ("Tap dances", "Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`)."),
     ("Transparent keys ▽", "Fall through to the Base layer key in the same spot, so thumbs usually still work as on Base."),
     ("Shortcuts", "⌘ shortcuts assume macOS."),

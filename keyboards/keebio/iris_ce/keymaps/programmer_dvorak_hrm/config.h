@@ -77,7 +77,26 @@
 #define LAYER_STATE_16BIT
 #define COMBO_SHOULD_TRIGGER
 
-#define LAYER_LOCK_IDLE_TIMEOUT 60000  // Turn off after 60 seconds.
+// Not QMK options: per-layer idle timeouts, used by layer_timeout_task() in
+// keymap.c. A layer you switched to (TO), toggled on (TG, TT tapped
+// TAPPING_TOGGLE times), locked (QK_LLCK) or locked as a one-shot (OSL tapped
+// ONESHOT_TAP_TOGGLE times) turns off after this many ms with no key pressed.
+// Holds and plain one-shot taps are not affected. 0 = never time out.
+// Every layer except Media can have its timeout switched off from the board
+// with LYR_TMO (Media layer); Media always times out.
+// These replace QMK's single LAYER_LOCK_IDLE_TIMEOUT, so don't define that too.
+#define LAYER_TIMEOUT_MEDIA          60000
+#define LAYER_TIMEOUT_NUMPAD         60000
+#define LAYER_TIMEOUT_ARROWS         60000
+#define LAYER_TIMEOUT_SHIFTED_ARROWS 60000
+#define LAYER_TIMEOUT_SYMBOLS        60000
+#define LAYER_TIMEOUT_BRACKETS       60000
+#define LAYER_TIMEOUT_FUNCTION_KEYS  60000
+#define LAYER_TIMEOUT_SHORTCUTS      60000
+
+// Split RPC that sends the LYR_TMO on/off state to the other half, so its LED
+// can show it whichever half has the USB cable.
+#define SPLIT_TRANSACTION_IDS_USER LAYER_TIMEOUT_SYNC
 
 // Base-layer animation (layers without an ledmap row show this). It is also
 // forced in keyboard_post_init_user(), so a mode saved in EEPROM can't override it.

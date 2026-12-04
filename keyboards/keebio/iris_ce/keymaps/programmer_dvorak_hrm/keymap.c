@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include QMK_KEYBOARD_H
+#include "transactions.h"
 
 enum layers {
   _DVORAK,
@@ -64,6 +65,15 @@ enum tap_dance_codes {
   DANCE_SFT_CTL,
   DANCE_COUNT, // keep last: number of tap dances
 };
+
+enum custom_keycodes {
+  LYR_TMO = SAFE_RANGE, // layer timeouts on/off, see layer_timeout_task()
+};
+
+// Layer timeouts (see layer_timeout_task()): defined here because the LEDs
+// and keyboard_post_init_user() use them before that code.
+static bool layer_timeouts_on = true;
+static void layer_timeout_init(void);
 
 #define TD_NUM_FN         TD(DANCE_NUM_FN)
 #define TD_SLSH_ARROWS    TD(DANCE_SLSH_ARROWS)
@@ -246,7 +256,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├───────────────────┼────────────┼────────────────────┼────────────────────┼─────────────────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┤
      TO(_QWERTY),        XXXXXXX,     KC_MEDIA_PREV_TRACK, KC_MEDIA_PLAY_PAUSE, KC_MEDIA_NEXT_TRACK,  XXXXXXX,                           XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
   //├───────────────────┼────────────┼────────────────────┼────────────────────┼─────────────────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┤
-     TO(_GAMING_QWERTY), XXXXXXX,     LGUI(KC_MINUS),      XXXXXXX,             LGUI(LSFT(KC_EQUAL)), RM_VALD,                           XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+     TO(_GAMING_QWERTY), XXXXXXX,     LGUI(KC_MINUS),      XXXXXXX,             LGUI(LSFT(KC_EQUAL)), RM_VALD,                           XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, LYR_TMO,
   //├───────────────────┼────────────┼────────────────────┼────────────────────┼─────────────────────┼────────┼────────┤       ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______,            TO(_DVORAK), XXXXXXX,             XXXXXXX,             XXXXXXX,              XXXXXXX, XXXXXXX,         XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
   //└───────────────────┴────────────┴────────────────────┴────────────────────┴─────────────────────┴────────┴────────┘       └────────┴────────┴────────┴────────┴────────┴────────┴────────┘
@@ -467,7 +477,11 @@ void keyboard_post_init_user(void) {
   // Without the _noeeprom call, a mode saved in EEPROM (e.g. solid red) wins.
   rgb_matrix_enable_noeeprom();
   rgb_matrix_mode_noeeprom(RGB_MATRIX_DEFAULT_MODE);
+  layer_timeout_init();
 }
+
+// LED under LYR_TMO on the Media layer (index in the map below).
+#define LYR_TMO_LED 49
 
 // Per-layer LED colors. Each layer is 68 {hue, sat, val} entries (0-255 each),
 // indexed in the Iris CE LED order from keebio/iris_ce/rev1/keyboard.json -- NOT
@@ -537,6 +551,13 @@ bool rgb_matrix_indicators_user(void) {
       break;
     case _MEDIA:
       set_layer_color(_MEDIA);
+      // LYR_TMO key (right outer column, two below BOOT): green = layer
+      // timeouts on, red = off (Media still times out).
+      if (layer_timeouts_on) {
+        rgb_matrix_set_color(LYR_TMO_LED, 0, 160, 0);
+      } else {
+        rgb_matrix_set_color(LYR_TMO_LED, 160, 0, 0);
+      }
       break;
     case _NUMPAD:
       set_layer_color(_NUMPAD);
@@ -568,12 +589,104 @@ bool rgb_matrix_indicators_user(void) {
   return true;
 }
 
+// Layer timeouts. Every non-letter layer that gets switched on to stay (TO(),
+// TG(), a TT() toggle, a locked OSL()) is put under Layer Lock here, so hold
+// keys and Layer Lock keys treat it like a QK_LLCK lock. layer_timeout_task()
+// then turns each locked layer off after its own idle time (LAYER_TIMEOUT_* in
+// config.h), counted from the last key press (last_press_time, set in
+// pre_process_record_user()).
+#define LETTER_LAYERS ((layer_state_t)1 << _DVORAK | (layer_state_t)1 << _SHIFT | \
+                       (layer_state_t)1 << _LEFT_HAND | (layer_state_t)1 << _QWERTY | \
+                       (layer_state_t)1 << _GAMING_QWERTY)
+
+static bool is_letter_layer(uint8_t layer) {
+  return ((layer_state_t)1 << layer) & LETTER_LAYERS;
+}
+
+// TO(layer), with locking. Old locks are dropped first: layer_move() turns
+// their layers off but leaves the lock bits behind, and a stale bit makes the
+// next MO()/TT() press on that layer only unlock it instead of turning it on.
+static void move_to_layer(uint8_t layer) {
+  layer_lock_all_off();
+  layer_move(layer);
+  if (!is_letter_layer(layer)) {
+    layer_lock_on(layer);
+  }
+}
+
+static const uint32_t layer_timeouts[] = {
+  [_MEDIA]          = LAYER_TIMEOUT_MEDIA,
+  [_NUMPAD]         = LAYER_TIMEOUT_NUMPAD,
+  [_ARROWS]         = LAYER_TIMEOUT_ARROWS,
+  [_SHIFTED_ARROWS] = LAYER_TIMEOUT_SHIFTED_ARROWS,
+  [_SYMBOLS]        = LAYER_TIMEOUT_SYMBOLS,
+  [_BRACKETS]       = LAYER_TIMEOUT_BRACKETS,
+  [_FUNCTION_KEYS]  = LAYER_TIMEOUT_FUNCTION_KEYS,
+  [_SHORTCUTS]      = LAYER_TIMEOUT_SHORTCUTS,
+};
+
+// LYR_TMO switches the timeouts of every layer but Media on and off. Saved in
+// the user EEPROM word as "off", so a fresh EEPROM means on.
+#define LAYER_TIMEOUTS_OFF_BIT 0x1
+
+static void layer_timeout_task(void) {
+  uint32_t idle = TIMER_DIFF_32(timer_read32(), last_press_time);
+  for (uint8_t layer = 0; layer < ARRAY_SIZE(layer_timeouts); layer++) {
+    uint32_t timeout = layer_timeouts[layer];
+    if (timeout == 0 || !is_layer_locked(layer)) continue;
+    if (layer != _MEDIA && !layer_timeouts_on) continue;
+    if (idle >= timeout) {
+      layer_lock_off(layer);
+    }
+  }
+}
+
+static void toggle_layer_timeouts(void) {
+  layer_timeouts_on = !layer_timeouts_on;
+  uint32_t ee = eeconfig_read_user();
+  ee = layer_timeouts_on ? (ee & ~LAYER_TIMEOUTS_OFF_BIT) : (ee | LAYER_TIMEOUTS_OFF_BIT);
+  eeconfig_update_user(ee);
+}
+
+// The USB half sends the on/off state to the other half (which never sees
+// key events) so the LYR_TMO LED is right on both. Resent every 500 ms in case
+// the other half restarted.
+static void layer_timeout_sync_handler(uint8_t in_len, const void *in_data, uint8_t out_len, void *out_data) {
+  if (in_len == 1) {
+    layer_timeouts_on = *(const uint8_t *)in_data;
+  }
+}
+
+static void layer_timeout_init(void) {
+  layer_timeouts_on = !(eeconfig_read_user() & LAYER_TIMEOUTS_OFF_BIT);
+  transaction_register_rpc(LAYER_TIMEOUT_SYNC, layer_timeout_sync_handler);
+}
+
+static void layer_timeout_sync_task(void) {
+  static uint16_t last_sync = 0;
+  static bool     last_sent = true;
+  if (!is_keyboard_master()) return;
+  if (layer_timeouts_on == last_sent && timer_elapsed(last_sync) < 500) return;
+  uint8_t on = layer_timeouts_on;
+  if (transaction_rpc_send(LAYER_TIMEOUT_SYNC, sizeof(on), &on)) {
+    last_sent = layer_timeouts_on;
+    last_sync = timer_read();
+  }
+}
+
+void housekeeping_task_user(void) {
+  if (is_keyboard_master()) {
+    layer_timeout_task();
+  }
+  layer_timeout_sync_task();
+}
+
 // Tap dances: every dance is one row of tap_dance_actions[] below, giving
 // what it does on tap, hold, double tap and double hold. Each action is a
 // keycode, and three kinds are understood:
 //   KC_X, LGUI(KC_C), ...  send that key (held while the dance key is held)
 //   MO(layer)              layer on while held (unless Layer Lock locked it)
-//   TO(layer)              move to that layer
+//   TO(layer)              move to that layer (locked, see move_to_layer())
 //   KC_NO                  do nothing
 // When tap is a key: double tap then pause with double tap == tap sends it
 // twice, tapping it 3+ times quickly repeats it, and two taps interrupted by
@@ -617,7 +730,7 @@ static void dance_press(uint16_t action) {
   } else if (IS_QK_MOMENTARY(action)) {
     layer_on(QK_MOMENTARY_GET_LAYER(action));
   } else if (IS_QK_TO(action)) {
-    layer_move(QK_TO_GET_LAYER(action));
+    move_to_layer(QK_TO_GET_LAYER(action));
   } else {
     register_code16(action);
   }
@@ -804,7 +917,7 @@ static const tap_hold_t *find_tap_hold(uint16_t keycode) {
 static void send_tap_hold_action(uint16_t action, bool pressed) {
   if (IS_QK_TO(action)) {
     if (pressed) {
-      layer_move(QK_TO_GET_LAYER(action));
+      move_to_layer(QK_TO_GET_LAYER(action));
     }
   } else if (pressed) {
     register_code16(action);
@@ -921,6 +1034,67 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   if (tap_hold) {
     send_tap_hold_action(record->tap.count > 0 ? tap_hold->tap : tap_hold->hold, record->event.pressed);
     return false;
+  }
+  // Layer keys that leave a layer on, rerouted through Layer Lock so they
+  // time out (see move_to_layer()).
+  switch (keycode) {
+    case LYR_TMO:
+      if (record->event.pressed) {
+        toggle_layer_timeouts();
+      }
+      return false;
+    case QK_TO ... QK_TO_MAX:
+      if (record->event.pressed) {
+        move_to_layer(QK_TO_GET_LAYER(keycode));
+      }
+      return false;
+    case QK_TOGGLE_LAYER ... QK_TOGGLE_LAYER_MAX: { // TG(), e.g. the arrows combos
+      uint8_t layer = QK_TOGGLE_LAYER_GET_LAYER(keycode);
+      if (is_letter_layer(layer)) {
+        return true;
+      }
+      if (record->event.pressed) {
+        layer_lock_invert(layer);
+      }
+      return false;
+    }
+    case QK_LAYER_TAP_TOGGLE ... QK_LAYER_TAP_TOGGLE_MAX: // TT(), e.g. TT(_MEDIA)
+      // Core toggles the layer on at the release of the TAPPING_TOGGLE-th
+      // tap. Lock it there instead; Layer Lock then unlocks it on the next
+      // press of the same key.
+      if (!record->event.pressed && record->tap.count == TAPPING_TOGGLE) {
+        layer_lock_on(QK_LAYER_TAP_TOGGLE_GET_LAYER(keycode));
+        return false;
+      }
+      return true;
+    case QK_ONE_SHOT_LAYER ... QK_ONE_SHOT_LAYER_MAX: { // OSL(), e.g. OSL(_SYMBOLS)
+      // Core locks a one-shot layer at the release of the
+      // ONESHOT_TAP_TOGGLE-th tap. Use Layer Lock instead (it also cancels the
+      // one-shot), and unlock on the next press. Letter layers such as
+      // OSL(_SHIFT) keep core behaviour.
+      static bool unlocking = false; // swallow the release of an unlocking press
+      uint8_t layer = QK_ONE_SHOT_LAYER_GET_LAYER(keycode);
+      if (is_letter_layer(layer)) {
+        return true;
+      }
+      if (record->event.pressed) {
+        if (is_layer_locked(layer)) {
+          layer_lock_off(layer);
+          unlocking = true;
+          return false;
+        }
+      } else {
+        if (unlocking) {
+          unlocking = false;
+          return false;
+        }
+        if (record->tap.count >= ONESHOT_TAP_TOGGLE) {
+          layer_lock_on(layer);
+          return false;
+        }
+      }
+      return true;
+    }
   }
   return true;
 }

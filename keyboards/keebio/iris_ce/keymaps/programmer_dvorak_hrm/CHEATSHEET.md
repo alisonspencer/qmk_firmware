@@ -27,13 +27,14 @@ Thumb row: left keys are outer → inner, right keys are inner → outer. The ex
 3. **Sticky home row mods** — Hold a home-row mod on its own for longer than **224 ms** (but under **1.5 s**), let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H. Pressing another key while holding works as a normal mod and arms nothing. Times out after **3 s** like other one-shots.
 4. **Hold-for-Esc/Tab keys** — Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key.
 5. **Hyper / Meh** — Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts.
-6. **One-shot keys** — One-shot layers and mods affect only the next key. Tap **3×** to lock; they time out after **3 s**.
+6. **One-shot keys** — One-shot layers and mods affect only the next key. Unused one-shots time out after **3 s**. Tap **3×** to lock (tap once more to unlock); a locked one-shot layer then times out like a locked layer (see Layer timeouts), except Shift.
 7. **Media key** — The bottom-left Media key is momentary on hold; tap it **3×** to toggle Media on.
-8. **Layer Lock 🔒** — Press while a held layer is on to keep it on after you let go. Press again to unlock; it also unlocks after **60 s** idle.
-9. **Tap dances** — Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`).
-10. **Transparent keys ▽** — Fall through to the Base layer key in the same spot, so thumbs usually still work as on Base.
-11. **Shortcuts** — ⌘ shortcuts assume macOS.
-12. **LEDs** — Lit layers show per-key colours on both halves; Base, Shift, Qwerty and Gaming run the normal RGB effect. LEDs time out after **60 s** idle.
+8. **Layer Lock 🔒** — Press while a held layer is on to keep it on after you let go. Press again to unlock.
+9. **Layer timeouts** — A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped 3×) turns off after this long with no key pressed: Media 60 s, Numpad 60 s, Arrows 60 s, Shifted Arrows 60 s, Symbols 60 s, Brackets 60 s, Function Keys 60 s, Shortcuts 60 s. Holds and single one-shot taps work as normal. Base, Shift, Left Hand, Qwerty and Gaming never time out. **⏱ on/off** (Media layer, right outer column, two below BOOT) turns them off for every layer but Media; its LED shows green for on, red for off.
+10. **Tap dances** — Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`).
+11. **Transparent keys ▽** — Fall through to the Base layer key in the same spot, so thumbs usually still work as on Base.
+12. **Shortcuts** — ⌘ shortcuts assume macOS.
+13. **LEDs** — Lit layers show per-key colours on both halves; Base, Shift, Qwerty and Gaming run the normal RGB effect. LEDs time out after **60 s** idle.
 
 ## Layer map
 
@@ -114,7 +115,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter     ·    ▾Num   ·     ·     
 ```
 →Left   ·    Vol−  Mute  Vol+  LED+                 ·     ·     ·     ·     ·    BOOT
 →Qwer   ·     ⏮     ⏯     ⏭     ·                   ·     ·     ·     ·     ·     ·
-→Game   ·     ⌘-    ·    ⇧⌘=   LED−                 ·     ·     ·     ·     ·     ·
+→Game   ·     ⌘-    ·    ⇧⌘=   LED−                 ·     ·     ·     ·     ·     ⏱
   ▽   →Base   ·     ·     ·     ·     ·       ·     ·     ·     ·     ·     ·     ·
                           ▽     ·     ▽       ·     ·     ·
 ```
@@ -342,7 +343,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **→Left** | · | **Vol−** | **Mute** | **Vol+** | **LED+** |  |  |  | · | · | · | · | · | ⚠️ **BOOT**<br><sub>bootloader</sub> |
 | **→Qwerty** | · | **⏮** | **⏯** | **⏭** | · |  |  |  | · | · | · | · | · | · |
-| **→Game** | · | **⌘-**<br><sub>Zoom out</sub> | · | **⇧⌘=**<br><sub>Zoom in</sub> | **LED−** |  |  |  | · | · | · | · | · | · |
+| **→Game** | · | **⌘-**<br><sub>Zoom out</sub> | · | **⇧⌘=**<br><sub>Zoom in</sub> | **LED−** |  |  |  | · | · | · | · | · | **⏱**<br><sub>on/off</sub> |
 | ▽ Media | **→Base** | · | · | · | · | · |  | · | · | · | · | · | · | · |
 |  |  |  |  | ▽ Fn | · | ▽ Space |  | · | · | · |  |  |  |  |
 

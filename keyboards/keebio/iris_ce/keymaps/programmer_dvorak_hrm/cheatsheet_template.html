@@ -149,6 +149,16 @@
     border-radius: 50%; background: var(--led);
   }
   .key.lit .s, .key.lit .h { color: color-mix(in srgb, var(--text) 75%, transparent); }
+  /* On/off toggle key (e.g. ⏱ layer timeouts): split green (on) / red (off),
+     matching its LED. */
+  .key.status {
+    --on: #2e9e4f; --off: #d0433a;
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--on) var(--tint), var(--keycap)) 50%,
+      color-mix(in srgb, var(--off) var(--tint), var(--keycap)) 50%);
+    border-color: color-mix(in srgb, var(--on) 50%, var(--off));
+  }
+  .key.status .h { color: color-mix(in srgb, var(--text) 75%, transparent); }
   .key.layer .m { color: var(--layer); }
   .key.warn { border: 2px solid var(--warn); }
   .key.warn .m { color: var(--warn); }
