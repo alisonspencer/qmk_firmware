@@ -33,24 +33,24 @@ Thumb row: left keys are outer → inner, right keys are inner → outer. The ex
 7. **Hyper / Meh** — Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts.
 8. **Tap dances** — Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`). They decide tap vs hold differently from home row mods; see **Notes**.
 9. **Media key** — The bottom-left Media key is momentary on hold; tap it **3×** to toggle Media on.
-10. **LEDs** — Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **60 s** idle. **💡** (Media layer, right outer column, just below BOOT) turns all LEDs off or on; it's remembered after unplugging.
+10. **LEDs** — Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **60 s** idle. **💡** (Media layer, right outer column, home row) turns all LEDs off or on; it's remembered after unplugging.
 
 ## Layer map
 
 | Layer | LEDs | How to get there |
 |---|---|---|
 | [Dvorak (base)](#dvorak) | RGB effect | Default layer. Most other layers have a **→Base** key (often bottom-left) to come back. |
-| [Shift](#shift) | RGB effect | Hold Space (left inner thumb) or Enter (right inner thumb), or tap the one-shot **Shift** key on the right middle thumb. |
-| [Left Hand](#left-hand) | 🟦 teal | Tap the top-left key on Base (or Media). |
-| [QWERTY](#qwerty) | 🟧 orange | Media layer → left column, 2nd key (**→Qwerty**). |
-| [Gaming QWERTY](#gaming-qwerty) | 🟥 red | Media layer → left column, 3rd key (**→Game**). |
-| [Media](#media) | 🟦 blue | Hold the bottom-left key on Base (tap it 3× to lock), double-tap the left inner Enter, or hold the **→Base** key on most layers. |
-| [Numpad](#numpad) | 🟪 purple | Hold the far-left key of row 3 or the Num key (right hand, row 4, first key). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on. |
-| [Arrows](#arrows) | 🟩 pale lime | Hold `/` (row 4, 2nd key) or the far-right key of row 3. To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key (right hand, row 4, first key). |
-| [Symbols](#symbols) | 🟦 teal | One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`C` or `G`+`R`. |
-| [Brackets](#brackets) | 🟦 teal | One-shot: row 4 ring key on the left, or row 4 2nd-from-right. Combo `R` then `C` (in that order), or 8+9 on Numpad. |
-| [Function Keys](#function-keys) | 🟦 teal | Double-tap & hold the far-left row-3 key or the Num key (right hand, row 4, first key). One-shot from Shift (far left, row 3). Combo `;`+`P`. |
-| [Shortcuts](#shortcuts) | 🟥 pink | Double-tap & hold the left middle thumb (Enter) or Space. |
+| [Shift](#shift) | RGB effect | Hold Space (left inner thumb) or Enter (right inner thumb), or tap the one-shot **Shift** key (right middle thumb). |
+| [Left Hand](#left-hand) | 🟦 teal | Tap **→Left Hand** (left outer column, top row) on Base or Media. |
+| [QWERTY](#qwerty) | 🟧 orange | Tap **→Qwerty** on Media (left outer column, home row). |
+| [Gaming QWERTY](#gaming-qwerty) | 🟥 red | Tap **→Game** on Media (left outer column, bottom row). |
+| [Media](#media) | 🟦 blue | Hold the bottom-left key on Base (tap it 3× to lock), double-tap Enter (the key above the left thumbs), or hold the **→Base** key on most layers. |
+| [Numpad](#numpad) | 🟪 purple | Hold a Num key (left outer column, bottom row / the key above the right thumbs). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on. |
+| [Arrows](#arrows) | 🟩 pale lime | Hold `/` (left pinky column, row 4) or the Arrows key (right outer column, bottom row). To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key (the key above the right thumbs). |
+| [Symbols](#symbols) | 🟦 teal | One-shot key (left middle thumb / right outer column, row 4). Combo `G`+`C` or `G`+`R`. |
+| [Brackets](#brackets) | 🟦 teal | One-shot key (left ring column, row 4 / right pinky column, row 4). Combo `R` then `C` (in that order), or 8+9 on Numpad. |
+| [Function Keys](#function-keys) | 🟦 teal | Double-tap & hold a Num key (left outer column, bottom row / the key above the right thumbs). One-shot key on Base (left outer thumb) or Shift (left outer column, bottom row). Combo `;`+`P`. |
+| [Shortcuts](#shortcuts) | 🟥 pink | Double-tap & hold Enter (the key above the left thumbs) or Space (left inner thumb). |
 
 ---
 
@@ -118,7 +118,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
                           ▽     ·     ▽       ·     ·     ·
 ```
 
-**6. [Numpad](#numpad)** — Hold far-left row 3 / right Num key (row 4) · W+Z
+**6. [Numpad](#numpad)** — Hold a Num key · W+Z
 
 ```
  Del    🔒     7     8     9     ·                   ·     7     8     9     🔒    Del
@@ -168,7 +168,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
                           ⌥     ▽     ▾⇧      ▽     ▽     ·
 ```
 
-**11. [Shortcuts](#shortcuts)** — 2×▾ left middle thumb (Enter) · 2×▾ Space
+**11. [Shortcuts](#shortcuts)** — 2×▾ Enter (above left thumbs) or Space
 
 ```
   ·     ·     ⌘T    ⌘P    ⌘R    ⌘H                  ·     ·     ·     ·     ·     ·
@@ -202,11 +202,12 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 - Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. Quick same-hand rolls type letters; see **Notes**.
 - Space (left inner thumb): hold = [Shift](#shift) layer, double-tap & hold = [Shortcuts](#shortcuts).
-- Enter (left middle thumb): double-tap = →Media, double-tap & hold = [Shortcuts](#shortcuts).
-- Num key (right hand, row 4, first key): hold = [Numpad](#numpad), double-tap = →Arrows, double-tap & hold = [Function Keys](#function-keys).
-- Right inner thumb (Enter): hold = [Shift](#shift) layer.
-- Right middle thumb (one-shot Shift): tap = one-shot [Shift](#shift) for the next key, hold = [Shift](#shift) layer, double-tap = Space, triple-tap = Space then one-shot Shift (for `. The`), tap **4×** = lock [Shift](#shift) like Caps Lock (tap once to unlock).
-- Bottom-left pair: `/` key hold = [Arrows](#arrows); far-left of row 3 is the Numpad/Fn hold key.
+- Enter (the key above the left thumbs): double-tap = →Media, double-tap & hold = [Shortcuts](#shortcuts).
+- Num key (the key above the right thumbs): hold = [Numpad](#numpad), double-tap = →Arrows, double-tap & hold = [Function Keys](#function-keys). The other Num key (left outer column, bottom row) holds the same two layers.
+- One-shot [Function Keys](#function-keys) on the left outer thumb, one-shot [Symbols](#symbols) on the left middle thumb.
+- Enter (right inner thumb): hold = [Shift](#shift) layer.
+- One-shot Shift (right middle thumb): tap = one-shot [Shift](#shift) for the next key, hold = [Shift](#shift) layer, double-tap = Space, triple-tap = Space then one-shot Shift (for `. The`), tap **4×** = lock [Shift](#shift) like Caps Lock (tap once to unlock).
+- Hold for [Arrows](#arrows): `/` (left pinky column, row 4) or the Arrows key (right outer column, bottom row).
 - Clipboard key: tap Copy, hold Cut, double-tap Paste, double-tap & hold Undo.
 - Save key: tap Save, hold ⌘H, double-tap Undo, double-tap & hold Redo.
 - This is the only layer where most combos work — see the Combos sheet.
@@ -219,7 +220,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 1. Shift
 
-**Get here:** Hold Space (left inner thumb) or Enter (right inner thumb), or tap the one-shot **Shift** key on the right middle thumb.
+**Get here:** Hold Space (left inner thumb) or Enter (right inner thumb), or tap the one-shot **Shift** key (right middle thumb).
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -245,7 +246,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 2. Left Hand
 
-**Get here:** Tap the top-left key on Base (or Media).
+**Get here:** Tap **→Left Hand** (left outer column, top row) on Base or Media.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -275,7 +276,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 3. QWERTY
 
-**Get here:** Media layer → left column, 2nd key (**→Qwerty**).
+**Get here:** Tap **→Qwerty** on Media (left outer column, home row).
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -305,7 +306,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 4. Gaming QWERTY
 
-**Get here:** Media layer → left column, 3rd key (**→Game**).
+**Get here:** Tap **→Game** on Media (left outer column, bottom row).
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -336,7 +337,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 5. Media
 
-**Get here:** Hold the bottom-left key on Base (tap it 3× to lock), double-tap the left inner Enter, or hold the **→Base** key on most layers.
+**Get here:** Hold the bottom-left key on Base (tap it 3× to lock), double-tap Enter (the key above the left thumbs), or hold the **→Base** key on most layers.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -363,6 +364,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 - Left column switches layouts: Left Hand, Qwerty, Gaming.
 - **BOOT** (top-right) puts the board in flashing mode — it will stop typing until reflashed or unplugged.
 - LED+/LED− change backlight brightness; 💡 turns all LEDs off and back on.
+- **⏱** (right outer column, bottom row) turns layer idle timeouts on/off; see **Notes**.
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
 
@@ -372,7 +374,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 6. Numpad
 
-**Get here:** Hold the far-left key of row 3 or the Num key (right hand, row 4, first key). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on.
+**Get here:** Hold a Num key (left outer column, bottom row / the key above the right thumbs). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -408,7 +410,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 7. Arrows
 
-**Get here:** Hold `/` (row 4, 2nd key) or the far-right key of row 3. To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key (right hand, row 4, first key).
+**Get here:** Hold `/` (left pinky column, row 4) or the Arrows key (right outer column, bottom row). To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key (the key above the right thumbs).
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -444,7 +446,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 8. Symbols
 
-**Get here:** One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`C` or `G`+`R`.
+**Get here:** One-shot key (left middle thumb / right outer column, row 4). Combo `G`+`C` or `G`+`R`.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -473,7 +475,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 9. Brackets
 
-**Get here:** One-shot: row 4 ring key on the left, or row 4 2nd-from-right. Combo `R` then `C` (in that order), or 8+9 on Numpad.
+**Get here:** One-shot key (left ring column, row 4 / right pinky column, row 4). Combo `R` then `C` (in that order), or 8+9 on Numpad.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -502,7 +504,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 10. Function Keys
 
-**Get here:** Double-tap & hold the far-left row-3 key or the Num key (right hand, row 4, first key). One-shot from Shift (far left, row 3). Combo `;`+`P`.
+**Get here:** Double-tap & hold a Num key (left outer column, bottom row / the key above the right thumbs). One-shot key on Base (left outer thumb) or Shift (left outer column, bottom row). Combo `;`+`P`.
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -534,7 +536,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 ## 11. Shortcuts
 
-**Get here:** Double-tap & hold the left middle thumb (Enter) or Space.
+**Get here:** Double-tap & hold Enter (the key above the left thumbs) or Space (left inner thumb).
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -640,7 +642,7 @@ Chordal Hold only steps in while the key is undecided, i.e. during the first **2
 - A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped 3×) turns off when no key is pressed for a while (60 s: Media, Numpad, Arrows, Symbols, Brackets, Function Keys, Shortcuts).
 - Holds and single one-shot taps work as normal; the timeout only affects layers that stay on.
 - Base, Shift, Left Hand, Qwerty and Gaming never time out.
-- **⏱ on/off** (Media layer, right outer column, two below BOOT) turns timeouts off for every layer but Media. Its LED shows green for on, red for off.
+- **⏱ on/off** (Media layer, right outer column, bottom row) turns timeouts off for every layer but Media. Its LED shows green for on, red for off.
 
 ## Sticky home row mods
 
@@ -660,7 +662,7 @@ Some keys with hold or double-tap actions are *tap dances* (custom code) rather 
 - The tap is only sent once the double-tap window has passed or another key interrupts, so these keys type a touch later than plain keys.
 - Sticky home row mods don't apply to them.
 
-Where you'll meet them: the Space and Enter thumb keys, the left-hand QWERTY home row (mods on double-tap & hold), most Numpad digits, Home/End on Arrows, and F6. The right inner thumb (Enter, hold Shift layer) is a real layer-tap instead, so a quick hold + letter there still gives a capital, whereas on the left Space thumb it types a space and then the letter.
+Where you'll meet them: Space and Enter around the thumbs, the left-hand QWERTY home row (mods on double-tap & hold), most Numpad digits, Home/End on Arrows, and F6. The right inner thumb (Enter, hold Shift layer) is a real layer-tap instead, so a quick hold + letter there still gives a capital, whereas on the left Space thumb it types a space and then the letter.
 
 ## Hold-for-Esc/Tab keys
 

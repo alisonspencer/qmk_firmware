@@ -7,7 +7,9 @@ Usage: python3 gen_cheatsheet.py [keymap_dir]   (defaults to this script's folde
 
 Layouts, tap dances, tap-holds, LED colours, combos and timings are read from
 the source. The per-layer "Get here" text and notes (LAYER_INFO, LAYER_HOW,
-COMBO_INFO) are hand-written below -- update them when you move things around.
+COMBO_INFO, GLOBAL_NOTES, NOTES) are hand-written below. Key positions in that
+text come from where(), so they follow the keymap; what keys *do* is still
+hand-written -- update it when you change behaviour.
 Page styling lives in cheatsheet_template.html.
 """
 import colorsys
@@ -150,9 +152,49 @@ def position(half, r, c):
 def led_index(half, r, c):
     return (LED_L if half == "L" else LED_R)[r][c]
 
-def slot_of(layer, keycode, nth=0):
-    hits = [i for i, k in enumerate(LAYOUTS[layer]) if k == keycode]
+def slot_of(layer, keycode, nth=0, half=None):
+    hits = [i for i, k in enumerate(LAYOUTS[layer]) if k == keycode and half in (None, SLOTS[i][0])]
     return hits[nth]
+
+# Physical names for a slot, counted from the outside of each half.
+FINGERS = ["outer", "pinky", "ring", "middle", "index", "inner"]
+ROWS = ["top", "home", "bottom", "row 4"]
+
+def slot_parts(i):
+    """(side, row, column) for slot i: column is a FINGERS name, or None for
+    thumbs and the key above the thumbs (row is then "thumb" / "above")."""
+    half, r, c = SLOTS[i]
+    side = "left" if half == "L" else "right"
+    if r == 4:
+        return side, "thumb", (["outer", "middle", "inner"] if half == "L" else ["inner", "middle", "outer"])[c]
+    if r == 3 and c == (6 if half == "L" else 0):
+        return side, "above", None
+    col = c if half == "L" else (5 - c if r < 3 else 6 - c)
+    return side, ROWS[r], FINGERS[col]
+
+def where(layer, keycode, nth=0, half=None):
+    """Where a key sits, in words: "right outer column, home row",
+    "left inner thumb", "the key above the left thumbs"."""
+    side, row, col = slot_parts(slot_of(layer, keycode, nth, half))
+    if row == "thumb":
+        return f"{side} {col} thumb"
+    if row == "above":
+        return f"the key above the {side} thumbs"
+    return f"{side} {col} column, {row}{'' if row == 'row 4' else ' row'}"
+
+def Where(*a, **kw):
+    w = where(*a, **kw)
+    return w[0].upper() + w[1:]
+
+# Positions used in the hand-written text below, so it follows the keymap.
+W_SPACE = where("_DVORAK", "TD_SPC_SHIFT")
+W_ENTER_L = where("_DVORAK", "TD_ENT_SHORTCUTS")
+W_ENTER_R = where("_DVORAK", "LT_ENT_SHIFT")
+W_OSSFT = where("_DVORAK", "TD_OSSFT_SPC")
+W_NUM_L = where("_DVORAK", "TD_NUM_FN")
+W_NUM_R = where("_DVORAK", "TD_NUM_ARROWS")
+W_SLASH = where("_DVORAK", "TD_SLSH_ARROWS")
+W_ARROWS = where("_DVORAK", "TD_ARROWS")
 
 # ---------------------------------------------------------------- labels
 
@@ -417,25 +459,26 @@ LAYER_INFO = {
         reach="Default layer. Most other layers have a **→Base** key (often bottom-left) to come back.",
         notes=[
             "Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. Quick same-hand rolls type letters; see **Notes**.",
-            "Space (left inner thumb): hold = [[_SHIFT]] layer, double-tap & hold = [[_SHORTCUTS]].",
-            "Enter (left middle thumb): double-tap = →Media, double-tap & hold = [[_SHORTCUTS]].",
-            "Num key (right hand, row 4, first key): hold = [[_NUMPAD]], double-tap = →Arrows, double-tap & hold = [[_FUNCTION_KEYS]].",
-            "Right inner thumb (Enter): hold = [[_SHIFT]] layer.",
-            f"Right middle thumb (one-shot Shift): tap = one-shot [[_SHIFT]] for the next key, hold = [[_SHIFT]] layer, double-tap = Space, triple-tap = Space then one-shot Shift (for `. The`), tap **{OSL_DANCE_LOCK}×** = lock [[_SHIFT]] like Caps Lock (tap once to unlock).",
-            "Bottom-left pair: `/` key hold = [[_ARROWS]]; far-left of row 3 is the Numpad/Fn hold key.",
+            f"Space ({W_SPACE}): hold = [[_SHIFT]] layer, double-tap & hold = [[_SHORTCUTS]].",
+            f"Enter ({W_ENTER_L}): double-tap = →Media, double-tap & hold = [[_SHORTCUTS]].",
+            f"Num key ({W_NUM_R}): hold = [[_NUMPAD]], double-tap = →Arrows, double-tap & hold = [[_FUNCTION_KEYS]]. The other Num key ({W_NUM_L}) holds the same two layers.",
+            f"One-shot [[_FUNCTION_KEYS]] on the {where('_DVORAK', 'OSL(_FUNCTION_KEYS)')}, one-shot [[_SYMBOLS]] on the {where('_DVORAK', 'OSL(_SYMBOLS)', half='L')}.",
+            f"Enter ({W_ENTER_R}): hold = [[_SHIFT]] layer.",
+            f"One-shot Shift ({W_OSSFT}): tap = one-shot [[_SHIFT]] for the next key, hold = [[_SHIFT]] layer, double-tap = Space, triple-tap = Space then one-shot Shift (for `. The`), tap **{OSL_DANCE_LOCK}×** = lock [[_SHIFT]] like Caps Lock (tap once to unlock).",
+            f"Hold for [[_ARROWS]]: `/` ({W_SLASH}) or the Arrows key ({W_ARROWS}).",
             "Clipboard key: tap Copy, hold Cut, double-tap Paste, double-tap & hold Undo.",
             "Save key: tap Save, hold ⌘H, double-tap Undo, double-tap & hold Redo.",
             "This is the only layer where most combos work — see the Combos sheet.",
         ]),
     "_SHIFT": dict(
-        reach="Hold Space (left inner thumb) or Enter (right inner thumb), or tap the one-shot **Shift** key on the right middle thumb.",
+        reach=f"Hold Space ({W_SPACE}) or Enter ({W_ENTER_R}), or tap the one-shot **Shift** key ({W_OSSFT}).",
         notes=[
             "Letters come out capitalised; home row still holds mods (tap = capital, hold = mod).",
             "Top row gives `\" < >` and `\\`; `;` becomes `:`.",
             "Far left: ⇧Tab, Del, one-shot Fn; **▾Arrows** (tap sticky ⇧ there to select).",
         ]),
     "_LEFT_HAND": dict(
-        reach="Tap the top-left key on Base (or Media).",
+        reach=f"Tap **→Left Hand** ({where('_DVORAK', 'TO(_LEFT_HAND)')}) on Base or Media.",
         notes=[
             "One-handed typing: **tap** a left key for its usual letter, **hold** it for the mirrored right-hand letter (hold `A` → `S`, `E` → `T`, `P` → `G`, …).",
             "Double-tap & hold on the home row gives the mods; `K` 2×▾ = Tab, `X` 2×▾ = Esc.",
@@ -443,32 +486,33 @@ LAYER_INFO = {
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
     "_QWERTY": dict(
-        reach="Media layer → left column, 2nd key (**→Qwerty**).",
+        reach=f"Tap **→Qwerty** on Media ({where('_MEDIA', 'TO(_QWERTY)')}).",
         notes=[
             "Left home row mods need a **double-tap & hold** (single hold does nothing) so QWERTY typing stays safe; right home row mods are normal holds.",
             "Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right, same spots as [[_GAMING_QWERTY]].",
-            "Right outer thumb: hold = [[_ARROWS]] (as on [[_GAMING_QWERTY]]).",
+            f"{Where('_QWERTY', 'TD_ARROWS')}: hold = [[_ARROWS]] (as on [[_GAMING_QWERTY]]).",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
     "_GAMING_QWERTY": dict(
-        reach="Media layer → left column, 3rd key (**→Game**).",
+        reach=f"Tap **→Game** on Media ({where('_MEDIA', 'TO(_GAMING_QWERTY)')}).",
         notes=[
             "No home row mods, no combos — every key is instant.",
-            "Left middle thumb: tap Enter, double-tap & hold = [[_NUMPAD]].",
-            "Right outer thumb: hold = [[_ARROWS]].",
+            f"{Where('_GAMING_QWERTY', 'TD_ENT_NUM')}: tap Enter, double-tap & hold = [[_NUMPAD]].",
+            f"{Where('_GAMING_QWERTY', 'TD_ARROWS')}: hold = [[_ARROWS]].",
             "⇧ at both ends of the Z row (the right one is Left Shift too). Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right.",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
     "_MEDIA": dict(
-        reach=f"Hold the bottom-left key on Base (tap it {TT_TOGGLE}× to lock), double-tap the left inner Enter, or hold the **→Base** key on most layers.",
+        reach=f"Hold the bottom-left key on Base (tap it {TT_TOGGLE}× to lock), double-tap Enter ({W_ENTER_L}), or hold the **→Base** key on most layers.",
         notes=[
             "Leave with the bottom-left Media key (it unlocks Media and drops you back on Base), or wait out the idle timeout.",
             "Left column switches layouts: Left Hand, Qwerty, Gaming.",
             "**BOOT** (top-right) puts the board in flashing mode — it will stop typing until reflashed or unplugged.",
             "LED+/LED− change backlight brightness; 💡 turns all LEDs off and back on.",
+            f"**⏱** ({where('_MEDIA', 'LYR_TMO')}) turns layer idle timeouts on/off; see **Notes**.",
         ]),
     "_NUMPAD": dict(
-        reach="Hold the far-left key of row 3 or the Num key (right hand, row 4, first key). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on.",
+        reach=f"Hold a Num key ({W_NUM_L} / {W_NUM_R}). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on.",
         notes=[
             "Same digits on both hands: 7 8 9 / 4 5 6 / 1 2 3 / 0.",
             "Hold a digit for its operator: hold 4 5 6 for `/ - *` (left) or `* - /` (right), hold 8 / 0 / 1 for `.`, 2 for `+`.",
@@ -478,7 +522,7 @@ LAYER_INFO = {
             "Combo: 8 + 9 (right) = one-shot Brackets.",
         ]),
     "_ARROWS": dict(
-        reach="Hold `/` (row 4, 2nd key) or the far-right key of row 3. To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key (right hand, row 4, first key).",
+        reach=f"Hold `/` ({W_SLASH}) or the Arrows key ({W_ARROWS}). To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key ({W_NUM_R}).",
         notes=[
             "Built for one hand: every hand has the arrows (ring/middle/index), its own mods on the thumb and pinky, and the select keys around the arrows.",
             "Thumbs: ⌥ (word jumps) on the middle, Space / Enter with ⌘ on hold (line and document jumps) on the inner. ⌥ is on pinky home too. **Sticky ⇧** is on row 4 under the ring finger.",
@@ -488,28 +532,28 @@ LAYER_INFO = {
             "**Home+End** together (same hand) locks Arrows on, even mid-hold; press them again to unlock. The bottom-left corner key (tap → Base) also leaves. Inner row 4 is plain ⌘; next to it, toward the thumbs: Enter / hold ⌥ (left) and Space / hold ⌥ (right).",
         ]),
     "_SYMBOLS": dict(
-        reach="One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`C` or `G`+`R`.",
+        reach=f"One-shot key ({where('_DVORAK', 'OSL(_SYMBOLS)', half='L')} / {where('_DVORAK', 'OSL(_SYMBOLS)', half='R')}). Combo `G`+`C` or `G`+`R`.",
         notes=[
             f"One-shot: it turns off after the next key. Tap the one-shot key {OS_TOGGLE}× to lock it.",
             "Inner keys: `?` hold Tab, `/` hold Esc (double-tap `\\`), `\\` hold Esc, `#` hold Tab.",
             "Thumbs: Enter keys (hold ⇧Enter, double-tap ⌘Enter) and Space (hold Tab).",
         ]),
     "_BRACKETS": dict(
-        reach="One-shot: row 4 ring key on the left, or row 4 2nd-from-right. Combo `R` then `C` (in that order), or 8+9 on Numpad.",
+        reach=f"One-shot key ({where('_DVORAK', 'OSL(_BRACKETS)', half='L')} / {where('_DVORAK', 'OSL(_BRACKETS)', half='R')}). Combo `R` then `C` (in that order), or 8+9 on Numpad.",
         notes=[
             "Pairs read left→right: `< >`, `( )`, `{ }`, `[ ]`.",
             "Hold `{ }` for `< >`; on the right, hold `( )` for `{ }`.",
             "Inner keys: `+`, `-`, `#` (hold Esc).",
         ]),
     "_FUNCTION_KEYS": dict(
-        reach="Double-tap & hold the far-left row-3 key or the Num key (right hand, row 4, first key). One-shot from Shift (far left, row 3). Combo `;`+`P`.",
+        reach=f"Double-tap & hold a Num key ({W_NUM_L} / {W_NUM_R}). One-shot key on Base ({where('_DVORAK', 'OSL(_FUNCTION_KEYS)')}) or Shift ({where('_SHIFT', 'OSL(_FUNCTION_KEYS)')}). Combo `;`+`P`.",
         notes=[
             "Left: F1–F12 (home row holds mods); right: F13–F24.",
             "F6 key: hold ⌘, double-tap & hold ⌘F6. F12 (inner): hold Esc.",
             "Left thumbs: ⌥, and a key that is ⇧ on hold / ⌃ on double-tap & hold.",
         ]),
     "_SHORTCUTS": dict(
-        reach="Double-tap & hold the left middle thumb (Enter) or Space.",
+        reach=f"Double-tap & hold Enter ({W_ENTER_L}) or Space ({W_SPACE}).",
         notes=[
             "macOS shortcuts. New tab key: hold to reopen a closed tab. Undo key: hold to redo.",
             "**Sel** keys come from the Select Word module: press again to extend the selection.",
@@ -547,7 +591,7 @@ GLOBAL_NOTES = [
     ("Hyper / Meh", "Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts."),
     ("Tap dances", "Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`). They decide tap vs hold differently from home row mods; see **Notes**."),
     ("Media key", f"The bottom-left Media key is momentary on hold; tap it **{TT_TOGGLE}×** to toggle Media on."),
-    ("LEDs", f"Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **{int(RGB_TIMEOUT) // 1000} s** idle. **💡** (Media layer, right outer column, just below BOOT) turns all LEDs off or on; it's remembered after unplugging."),
+    ("LEDs", f"Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **{int(RGB_TIMEOUT) // 1000} s** idle. **💡** (Media layer, {where('_MEDIA', 'LED_TOG')}) turns all LEDs off or on; it's remembered after unplugging."),
 ]
 
 # Longer explanations for the Notes sheet, most important first. Each note is
@@ -592,7 +636,7 @@ NOTES = [
             f"A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped {OS_TOGGLE}×) turns off when no key is pressed for a while ({fmt_timeouts()}).",
             "Holds and single one-shot taps work as normal; the timeout only affects layers that stay on.",
             "Base, Shift, Left Hand, Qwerty and Gaming never time out.",
-            "**⏱ on/off** (Media layer, right outer column, two below BOOT) turns timeouts off for every layer but Media. Its LED shows green for on, red for off.",
+            f"**⏱ on/off** (Media layer, {where('_MEDIA', 'LYR_TMO')}) turns timeouts off for every layer but Media. Its LED shows green for on, red for off.",
         ],
     ]),
     ("Sticky home row mods", [
@@ -612,7 +656,7 @@ NOTES = [
             "The tap is only sent once the double-tap window has passed or another key interrupts, so these keys type a touch later than plain keys.",
             "Sticky home row mods don't apply to them.",
         ],
-        "Where you'll meet them: the Space and Enter thumb keys, the left-hand QWERTY home row (mods on double-tap & hold), most Numpad digits, Home/End on Arrows, and F6. The right inner thumb (Enter, hold Shift layer) is a real layer-tap instead, so a quick hold + letter there still gives a capital, whereas on the left Space thumb it types a space and then the letter.",
+        f"Where you'll meet them: Space and Enter around the thumbs, the left-hand QWERTY home row (mods on double-tap & hold), most Numpad digits, Home/End on Arrows, and F6. The right inner thumb (Enter, hold Shift layer) is a real layer-tap instead, so a quick hold + letter there still gives a capital, whereas on the left Space thumb it types a space and then the letter.",
     ]),
     ("Hold-for-Esc/Tab keys", [
         "Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key.",
@@ -637,13 +681,13 @@ LAYER_HOW = {
     "_LEFT_HAND": "Tap top-left key",
     "_QWERTY": "Media → →Qwerty",
     "_GAMING_QWERTY": "Media → →Game",
-    "_MEDIA": "Hold bottom-left (3× lock)",
-    "_NUMPAD": "Hold far-left row 3 / right Num key (row 4) · W+Z",
+    "_MEDIA": f"Hold bottom-left ({TT_TOGGLE}× lock)",
+    "_NUMPAD": "Hold a Num key · W+Z",
     "_ARROWS": "Hold / (row 4) or far-right row 3 · G+L",
     "_SYMBOLS": "One-shot Sym key · G+C / G+R",
     "_BRACKETS": "One-shot Brkt key · R→C",
     "_FUNCTION_KEYS": "2×▾ a Num key · ;+P",
-    "_SHORTCUTS": "2×▾ left middle thumb (Enter) · 2×▾ Space",
+    "_SHORTCUTS": "2×▾ Enter (above left thumbs) or Space",
 }
 
 COMBO_RULES = [
@@ -795,9 +839,6 @@ def build_md():
             out.append("")
     return "\n".join(out) + "\n"
 
-FINGERS = ["outer", "pinky", "ring", "middle", "index", "inner"]
-ROWS = ["top", "home", "bottom", "row 4"]
-
 def combo_slots(layer, keys):
     slots = []
     for kc in keys:
@@ -812,11 +853,10 @@ def combo_slots(layer, keys):
 def combo_key_labels(layer, keys):
     labs, where = [], []
     for i in combo_slots(layer, keys):
-        half, r, c = SLOTS[i]
         k = describe(LAYOUTS[layer][i])
         labs.append(k.main)
-        col = c if half == "L" else 5 - c
-        where.append(f"{'L' if half == 'L' else 'R'} {ROWS[r]} {FINGERS[col]}")
+        side, row, col = slot_parts(i)
+        where.append(f"{side[0].upper()} " + {"thumb": f"{col} thumb", "above": "above thumbs"}.get(row, f"{row} {col}"))
     return labs, ", ".join(where)
 
 def md_compact(layer):
