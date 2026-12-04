@@ -475,11 +475,11 @@ LAYER_INFO = {
         reach="Hold `/` (row 4, 2nd key) or the far-right key of row 3. To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key (right hand, row 4, first key).",
         notes=[
             "Built for one hand: every hand has the arrows (ring/middle/index), its own mods on the thumb and pinky, and the select keys around the arrows.",
-            "Thumbs, outer → inner: **sticky ⇧**, ⌥ (word jumps), Space / Enter with ⌘ on hold (line and document jumps). ⌥ is on pinky home too.",
+            "Thumbs: ⌥ (word jumps) on the middle, Space / Enter with ⌘ on hold (line and document jumps) on the inner. ⌥ is on pinky home too. **Sticky ⇧** is on row 4 under the ring finger.",
             "**Sticky ⇧**: tap to keep Shift down so everything selects (arrows, ⌥/⌘ jumps, Home/End, clicks); tap again to stop. It turns off by itself when Arrows turns off. While it's on, the arrows light mint.",
             "Select keys: under ← and → select word backward / forward; inner column selects line up (top) / down (home). Press again to extend.",
             "Home/End: tap Home/End, hold ⌥←/⌥→, double-tap ⌘←/⌘→. PgUp/PgDn on the pinky, above and below ⌥.",
-            "**Home+End** together (same hand) locks Arrows on, even mid-hold; press them again to unlock. A **→Base** key (inner row 4, tap) also leaves; hold it for ⌘.",
+            "**Home+End** together (same hand) locks Arrows on, even mid-hold; press them again to unlock. The bottom-left corner key (tap → Base) also leaves. Inner row 4 is plain ⌘; next to it, toward the thumbs: Enter / hold ⌥ (left) and Space / hold ⌥ (right).",
         ]),
     "_SYMBOLS": dict(
         reach="One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`C` or `G`+`R`.",
@@ -567,6 +567,14 @@ def layer_keys(layer):
     out = []
     for i, code in enumerate(LAYOUTS[layer]):
         k = describe(code)
+        # Lock combos on this layer (e.g. Home+End on Arrows): mark each key
+        # with its partner and 🔒, like the tap-to-lock keys.
+        for name, keys, act in COMBOS:
+            if code in keys and act.startswith("TG(") and COMBO_INFO.get(name, {}).get("layer") == layer:
+                partners = "+".join(describe(p).main for p in keys if p != code)
+                k.sub.append((f"+{partners}", "🔒"))
+                k.hint = ""
+                k.desc += f" · with {partners}: lock / unlock this layer"
         if k.kind == "trans":
             b = base[i]
             k.main = b.main

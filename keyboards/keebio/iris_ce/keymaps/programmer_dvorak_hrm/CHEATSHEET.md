@@ -134,11 +134,11 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
 **7. [Arrows](#arrows)** — Hold / (row 4) or far-right row 3 · G+L
 
 ```
- Del   PgUp  Home   ↑    End   Sel                 Sel   Home   ↑    End   PgUp   ⌫
+ Del   PgUp  Home   ↑    End   Sel                 Sel   Home   ↑    End   PgUp  Del
   ⌫     ⌥     ←     ↓     →    Sel                 Sel    ←     ↓     →     ⌥     ⌫
-  ·    PgDn  Sel    ·    Sel   Esc                 Esc   Sel    ·    Sel   PgDn   ▽
-→Base   ▽     ·     ▽     ·   →Base   ▽       ▽   →Base   ·     ·     ·     ·     ▽
-                          ⇧     ⌥   Space   Enter   ⌥     ⇧
+  ·    PgDn  Sel   Esc   Sel    ·                   ·    Sel   Esc   Sel   PgDn   ▽
+→Base   ▽     ⇧     ▽    Brkt   ⌘   Enter   Space   ⌘    Brkt   ⌘C    ⇧    Sym    ·
+                          ·     ▽   Space   Enter   ⌥     ·
 ```
 
 **8. [Symbols](#symbols)** — One-shot Sym key · G+C / G+R
@@ -193,7 +193,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **→Left** | **'** | **,** | **.** | **P** | **Y** |  |  |  | **F** | **G** | **C** | **R** | **L** | **/**<br>▾\\ |
+| **→Left** | **'** | **,** | **.** | **P** | **Y** |  |  |  | **F** | **G**<br>+L🔒 | **C** | **R** | **L**<br>+G🔒 | **/**<br>▾\\ |
 | **⌫** | **A**<br>▾⇧ | **O**<br>▾⌃ | **E**<br>▾⌥ | **U**<br>▾⌘ | **I**<br>▾Hyper |  |  |  | **D**<br>▾Meh | **H**<br>▾⌘ | **T**<br>▾⌥ | **N**<br>▾⌃ | **S**<br>▾⇧ | **-**<br>▾\_ |
 | **▾Num**<br>²▾Fn | **;** | **Q**<br>▾Esc | **J** | **K**<br>▾Tab | **X** |  |  |  | **B** | **M**<br>▾Tab | **W** | **V**<br>▾Esc | **Z** | **▾Arrows**<br>²▾Arrows |
 | **Media**<br><sub>3× lock</sub> | **/**<br>▾Arrows<br>²▾Arrows | **Brkt**<br><sub>one-shot</sub> | **⌘C**<br>▾⌘X<br>²⌘V<br>²▾⌘Z | · | **⌘S**<br>▾⌘H<br>²⌘Z<br>²▾⇧⌘Z | **Enter**<br>▾Enter<br>²→Media<br>²▾Shortcut |  | **▾Num**<br>²→Arrows<br>²▾Fn | · | · | · | · | **Brkt**<br><sub>one-shot</sub> | **Sym**<br><sub>one-shot</sub> |
@@ -415,29 +415,29 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Del** | **PgUp** | **Home**<br>▾⌥←<br>²⌘← | **↑** | **End**<br>▾⌥→<br>²⌘→ | **Sel**<br><sub>line ↑</sub> |  |  |  | **Sel**<br><sub>line ↑</sub> | **Home**<br>▾⌥←<br>²⌘← | **↑** | **End**<br>▾⌥→<br>²⌘→ | **PgUp** | **⌫** |
+| **Del** | **PgUp** | **Home**<br>▾⌥←<br>²⌘←<br>+End🔒 | **↑** | **End**<br>▾⌥→<br>²⌘→<br>+Home🔒 | **Sel**<br><sub>line ↑</sub> |  |  |  | **Sel**<br><sub>line ↑</sub> | **Home**<br>▾⌥←<br>²⌘←<br>+End🔒 | **↑** | **End**<br>▾⌥→<br>²⌘→<br>+Home🔒 | **PgUp** | **Del** |
 | **⌫** | **⌥** | **←** | **↓** | **→** | **Sel**<br><sub>line ↓</sub> |  |  |  | **Sel**<br><sub>line ↓</sub> | **←** | **↓** | **→** | **⌥** | **⌫** |
-| · | **PgDn** | **Sel**<br><sub>word ←</sub> | · | **Sel**<br><sub>word</sub> | **Esc** |  |  |  | **Esc** | **Sel**<br><sub>word ←</sub> | · | **Sel**<br><sub>word</sub> | **PgDn** | ▽ ▾Arrows |
-| **→Base**<br>▾→Media | ▽ / | · | ▽ ⌘C | · | **→Base**<br>▾⌘<br>²▾⇧ | ▽ Enter |  | ▽ ▾Num | **→Base**<br>▾⌘<br>²▾⇧ | · | · | · | · | ▽ Sym |
-|  |  |  |  | **⇧**<br><sub>sticky</sub> | **⌥** | **Space**<br>▾⌘ |  | **Enter**<br>▾⌘ | **⌥** | **⇧**<br><sub>sticky</sub> |  |  |  |  |
+| · | **PgDn** | **Sel**<br><sub>word ←</sub> | **Esc** | **Sel**<br><sub>word</sub> | · |  |  |  | · | **Sel**<br><sub>word ←</sub> | **Esc** | **Sel**<br><sub>word</sub> | **PgDn** | ▽ ▾Arrows |
+| **→Base**<br>▾→Media | ▽ / | **⇧**<br><sub>sticky</sub> | ▽ ⌘C | **Brkt**<br><sub>one-shot</sub> | **⌘** | **Enter**<br>▾⌥ |  | **Space**<br>▾⌥ | **⌘** | **Brkt**<br><sub>one-shot</sub> | **⌘C**<br>▾⌘X<br>²⌘V<br>²▾⌘Z | **⇧**<br><sub>sticky</sub> | **Sym**<br><sub>one-shot</sub> | · |
+|  |  |  |  | · | ▽ Sym | **Space**<br>▾⌘ |  | **Enter**<br>▾⌘ | **⌥** | · |  |  |  |  |
 
 **LEDs**
 
 - 🟩 **pale lime** `#e3fc97` — `PgUp` `Home` `End` `Sel` `Sel` `Home` `End` `PgUp` `Sel` `Sel` `PgDn` `Sel` `Sel` `Sel` `Sel` `PgDn`
 - 🟩 **green** `#42ff00` — `↑` `↑` `←` `↓` `→` `←` `↓` `→`
-- 🟩 **dim pale mint** `#538070` — `⌥` `⌥` `⌥` `Space` `Enter` `⌥`
+- 🟩 **dim pale mint** `#538070` — `⌥` `⌥` `⌘` `Enter` `Space` `⌘` `Sym` `Space` `Enter` `⌥`
 - 🟥 **red** `#dc2f2f` — `Esc` `Esc`
-- 🟦 **blue** `#006cff` — `→Base` `→Base` `→Base`
+- 🟦 **blue** `#006cff` — `→Base`
 - 🟩 **mint** `#00ffa8` — `⇧` `⇧`
 
 **Notes**
 
 - Built for one hand: every hand has the arrows (ring/middle/index), its own mods on the thumb and pinky, and the select keys around the arrows.
-- Thumbs, outer → inner: **sticky ⇧**, ⌥ (word jumps), Space / Enter with ⌘ on hold (line and document jumps). ⌥ is on pinky home too.
+- Thumbs: ⌥ (word jumps) on the middle, Space / Enter with ⌘ on hold (line and document jumps) on the inner. ⌥ is on pinky home too. **Sticky ⇧** is on row 4 under the ring finger.
 - **Sticky ⇧**: tap to keep Shift down so everything selects (arrows, ⌥/⌘ jumps, Home/End, clicks); tap again to stop. It turns off by itself when Arrows turns off. While it's on, the arrows light mint.
 - Select keys: under ← and → select word backward / forward; inner column selects line up (top) / down (home). Press again to extend.
 - Home/End: tap Home/End, hold ⌥←/⌥→, double-tap ⌘←/⌘→. PgUp/PgDn on the pinky, above and below ⌥.
-- **Home+End** together (same hand) locks Arrows on, even mid-hold; press them again to unlock. A **→Base** key (inner row 4, tap) also leaves; hold it for ⌘.
+- **Home+End** together (same hand) locks Arrows on, even mid-hold; press them again to unlock. The bottom-left corner key (tap → Base) also leaves. Inner row 4 is plain ⌘; next to it, toward the thumbs: Enter / hold ⌥ (left) and Space / hold ⌥ (right).
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
 

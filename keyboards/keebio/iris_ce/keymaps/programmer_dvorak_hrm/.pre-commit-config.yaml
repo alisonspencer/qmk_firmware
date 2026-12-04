@@ -6,6 +6,13 @@
 repos:
   - repo: local
     hooks:
+      - id: fmt-layouts
+        name: align keymap layout outlines
+        entry: python3 keyboards/keebio/iris_ce/keymaps/programmer_dvorak_hrm/fmt_layouts.py
+        language: system
+        files: ^keyboards/keebio/iris_ce/keymaps/programmer_dvorak_hrm/(keymap\.c|fmt_layouts\.py)$
+        pass_filenames: false
+
       - id: cheatsheet
         name: regenerate cheatsheet
         entry: python3 keyboards/keebio/iris_ce/keymaps/programmer_dvorak_hrm/gen_cheatsheet.py
