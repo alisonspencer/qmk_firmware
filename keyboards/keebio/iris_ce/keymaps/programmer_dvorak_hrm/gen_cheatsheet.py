@@ -183,7 +183,7 @@ BASIC = {
     "KC_AUDIO_VOL_DOWN": "Vol−", "KC_AUDIO_MUTE": "Mute", "KC_AUDIO_VOL_UP": "Vol+",
     "KC_MEDIA_PREV_TRACK": "⏮", "KC_MEDIA_PLAY_PAUSE": "⏯", "KC_MEDIA_NEXT_TRACK": "⏭",
     "RM_VALU": "LED+", "RM_VALD": "LED−", "QK_BOOT": "BOOT", "QK_LLCK": "🔒", "LYR_TMO": "⏱",
-    "STKY_SFT": "⇧", "ARROWS_SFT": "Arrows⇧",
+    "STKY_SFT": "⇧",
     "CW_TOGG": "Caps Word", "SELWORD": "Sel word", "SELWBAK": "Sel word←",
     "SELLINE": "Sel line↓", "SELLUP": "Sel line↑",
 }
@@ -196,7 +196,6 @@ BASIC_DESC = {
     "QK_LLCK": "Layer Lock: keep the current layer on after you let go of its key",
     "LYR_TMO": "Turn layer idle timeouts on/off for every layer but Media (LED: green on, red off; remembered after unplugging)",
     "STKY_SFT": "Sticky Shift on/off: Shift stays down so arrows, Home/End and ⌥/⌘ jumps select; turns off when you leave Arrows (LEDs: arrows go mint)",
-    "ARROWS_SFT": "Arrows layer with sticky Shift already on, while held",
     "SELWORD": "Select word (press again to extend; with Shift: select line)",
     "SELWBAK": "Select word backward", "SELLINE": "Select line, extend downward",
     "SELLUP": "Select line, extend upward", "KC_PAGE_UP": "Page up", "KC_PGDN": "Page down",
@@ -262,8 +261,6 @@ def action(code):
     if code == "KC_NO":
         return None
     m = re.fullmatch(r"(MO|TO|OSL)\((_\w+)\)", code)
-    if code == "ARROWS_SFT":
-        return "Arrows⇧", "Arrows layer with sticky Shift on, while held", True
     if m:
         L = m.group(2)
         if m.group(1) == "MO":
@@ -375,8 +372,6 @@ def describe(code):
         return Key(main="⏱", hint="on/off", kind="status", desc=BASIC_DESC[code])
     if code == "STKY_SFT":
         return Key(main="⇧", hint="sticky", desc=BASIC_DESC[code])
-    if code == "ARROWS_SFT":
-        return Key(main="▾Arrows⇧", kind="layer", desc=BASIC_DESC[code])
     lab, desc = chord_label(code)
     k = Key(main=lab, desc=desc or lab)
     if desc in SHORTCUT_NAMES.values() or code.startswith("SEL"):
@@ -421,7 +416,7 @@ LAYER_INFO = {
             "Num key (right hand, row 4, first key): hold = [[_NUMPAD]], double-tap = →Arrows, double-tap & hold = [[_FUNCTION_KEYS]].",
             "Right inner thumb (Enter): hold = [[_SHIFT]] layer.",
             f"Right middle thumb (one-shot Shift): tap = one-shot [[_SHIFT]] for the next key, hold = [[_SHIFT]] layer, double-tap = Space, triple-tap = Space then one-shot Shift (for `. The`), tap **{OSL_DANCE_LOCK}×** = lock [[_SHIFT]] like Caps Lock (tap once to unlock).",
-            "Bottom-left pair: `/` key hold = [[_ARROWS]] (double-tap & hold = [[_ARROWS]] with sticky ⇧ on); far-left of row 3 is the Numpad/Fn hold key.",
+            "Bottom-left pair: `/` key hold = [[_ARROWS]]; far-left of row 3 is the Numpad/Fn hold key.",
             "Clipboard key: tap Copy, hold Cut, double-tap Paste, double-tap & hold Undo.",
             "Save key: tap Save, hold ⌘H, double-tap Undo, double-tap & hold Redo.",
             "This is the only layer where most combos work — see the Combos sheet.",
@@ -431,7 +426,7 @@ LAYER_INFO = {
         notes=[
             "Letters come out capitalised; home row still holds mods (tap = capital, hold = mod).",
             "Top row gives `\" < >` and `\\`; `;` becomes `:`.",
-            "Far left: ⇧Tab, Del, one-shot Fn; **▾Arrows⇧** (Arrows with sticky ⇧ on) for shift-selecting.",
+            "Far left: ⇧Tab, Del, one-shot Fn; **▾Arrows** (tap sticky ⇧ there to select).",
         ]),
     "_LEFT_HAND": dict(
         reach="Tap the top-left key on Base (or Media).",
@@ -446,7 +441,7 @@ LAYER_INFO = {
         notes=[
             "Left home row mods need a **double-tap & hold** (single hold does nothing) so QWERTY typing stays safe; right home row mods are normal holds.",
             "Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right, same spots as [[_GAMING_QWERTY]].",
-            "Right outer thumb: hold = [[_ARROWS]], double-tap & hold = [[_ARROWS]] with sticky ⇧ on (as on [[_GAMING_QWERTY]]).",
+            "Right outer thumb: hold = [[_ARROWS]] (as on [[_GAMING_QWERTY]]).",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
     "_GAMING_QWERTY": dict(
@@ -454,7 +449,7 @@ LAYER_INFO = {
         notes=[
             "No home row mods, no combos — every key is instant.",
             "Left middle thumb: tap Enter, double-tap & hold = [[_NUMPAD]].",
-            "Right outer thumb: hold = [[_ARROWS]], double-tap & hold = [[_ARROWS]] with sticky ⇧ on.",
+            "Right outer thumb: hold = [[_ARROWS]].",
             "⇧ at both ends of the Z row (the right one is Left Shift too). Bottom row: one-shot ⌥ ⌘ on the left and ⌘ ⌥ on the right.",
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
@@ -477,14 +472,14 @@ LAYER_INFO = {
             "Combo: 8 + 9 (right) = one-shot Brackets.",
         ]),
     "_ARROWS": dict(
-        reach="Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the Num key (right hand, row 4, first key) (→Arrows) or use combo `G`+`L` to make it stick. Double-tap & hold `/` or the far-right row-3 key (or hold **▾Arrows⇧** on Shift) to arrive with sticky ⇧ already on.",
+        reach="Hold `/` (row 4, 2nd key) or the far-right key of row 3. To make it stick: combo Home+End on Arrows (either hand), `G`+`L` on Base, or double-tap the Num key (right hand, row 4, first key).",
         notes=[
-            "Arrows on both hands under ring/middle/index; Home/End above, PgUp/PgDn on the inner column.",
-            "**Sticky ⇧** (row 3 under ↑/↓, either hand, or tap the inner row-3 key): tap to keep Shift down so everything selects, including ⌥/⌘ jumps and Home/End; tap again to stop. It turns off by itself when you let go of the key holding Arrows. While it's on, the arrows light mint.",
-            "Under ← and →: select word backward / forward (press again to extend).",
-            "Inner row-3 key: tap = sticky ⇧ on/off, hold Esc. Inner row-4 key: tap → Base, hold ⌘.",
-            "Turn a toggled Arrows layer off with combo Home+🔒 (same keys as `G`+`L`), or tap a **→Base** key.",
-            "Mods sit where the arrow fingers aren't, mirrored on both hands: ⌥ pinky home and middle thumb, ⌃ outer thumb, ⌘ inner thumb (hold Space/Enter) and inner row-4 key (hold).",
+            "Built for one hand: every hand has the arrows (ring/middle/index), its own mods on the thumb and pinky, and the select keys around the arrows.",
+            "Thumbs, outer → inner: **sticky ⇧**, ⌥ (word jumps), Space / Enter with ⌘ on hold (line and document jumps). ⌥ is on pinky home too.",
+            "**Sticky ⇧**: tap to keep Shift down so everything selects (arrows, ⌥/⌘ jumps, Home/End, clicks); tap again to stop. It turns off by itself when Arrows turns off. While it's on, the arrows light mint.",
+            "Select keys: under ← and → select word backward / forward; inner column selects line up (top) / down (home). Press again to extend.",
+            "Home/End: tap Home/End, hold ⌥←/⌥→, double-tap ⌘←/⌘→. PgUp/PgDn on the pinky, above and below ⌥.",
+            "**Home+End** together (same hand) locks Arrows on, even mid-hold; press them again to unlock. A **→Base** key (inner row 4, tap) also leaves; hold it for ⌘.",
         ]),
     "_SYMBOLS": dict(
         reach="One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`C` or `G`+`R`.",
@@ -539,7 +534,7 @@ COMBO_INFO = {
     "COMBO_SYMBOLS_GC": dict(layer="_DVORAK", what="Sym (one-shot)", desc="One-shot [[_SYMBOLS]] layer"),
     "COMBO_FUNCTION_KEYS": dict(layer="_DVORAK", what="Fn (one-shot)", desc="One-shot [[_FUNCTION_KEYS]] layer"),
     "COMBO_ARROWS": dict(layer="_DVORAK", what="Arrows on", desc="Toggles [[_ARROWS]] on until you turn it off"),
-    "COMBO_ARROWS_OFF": dict(layer="_ARROWS", what="Arrows off", desc="Same physical keys as G+L; turns toggled [[_ARROWS]] back off. The left-hand Home+🔒 pair works too."),
+    "COMBO_ARROWS_LOCK": dict(layer="_ARROWS", what="Arrows lock", desc="Home+End on either hand: locks [[_ARROWS]] on (even while holding it), or unlocks it."),
     "COMBO_NUMPAD": dict(layer="_DVORAK", what="Num (one-shot)", desc="One-shot [[_NUMPAD]] layer"),
     "COMBO_NUM_BRACKETS": dict(layer="_NUMPAD", what="Brkt (one-shot)", desc="One-shot [[_BRACKETS]] from the numpad. Uses the right-hand 8 and 9 (left 8 + right 9 also counts)."),
 }

@@ -72,7 +72,6 @@ enum tap_dance_codes {
 enum custom_keycodes {
   LYR_TMO = SAFE_RANGE, // layer timeouts on/off, see layer_timeout_task()
   STKY_SFT,             // Arrows: sticky Shift (selecting) on/off, see sticky_shift_set()
-  ARROWS_SFT,           // Arrows layer with sticky Shift on, while held
 };
 
 // Layer timeouts (see layer_timeout_task()): defined here because the LEDs
@@ -178,7 +177,6 @@ static void layer_timeout_init(void);
 #define TH_7_LBRC         LT(11, KC_M)   // tap 7, hold LBRC
 #define TH_9_RBRC         LT(7, KC_F19)  // tap 9, hold RBRC
 #define TH_1_TAB          LT(10, KC_F7)  // tap 1, hold TAB
-#define TH_SFT_ESC        LT(5, KC_Q)    // tap sticky Shift on/off, hold Esc
 #define TH_BASE_LGUI      LT(8, KC_F17)  // tap go to Dvorak, hold LGui
 #define TH_BASE_RGUI      LT(8, KC_F13)  // tap go to Dvorak, hold RGui
 #define TH_QUES_TAB       LT(6, KC_F22)  // tap QUES, hold TAB
@@ -220,7 +218,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────────────────┼────────────────────┼──────────────┼──────────────┼──────────────┼───────────┤                         ├───────────┼──────────────┼──────────────┼──────────────┼──────────────┼────────┤
      OSL(_FUNCTION_KEYS), KC_COLN,             LSFT(KC_Q),    LSFT(KC_J),    LSFT(KC_K),    LSFT(KC_X),                           LSFT(KC_B), LSFT(KC_M),    LSFT(KC_W),    RSFT(KC_V),    RSFT(KC_Z),    _______,
   //├────────────────────┼────────────────────┼──────────────┼──────────────┼──────────────┼───────────┼────────┤       ├────────┼───────────┼──────────────┼──────────────┼──────────────┼──────────────┼────────┤
-     TO(_DVORAK),         ARROWS_SFT,          _______,       _______,       _______,       _______,    _______,         _______, _______,    _______,       _______,       _______,       _______,       _______,
+     TO(_DVORAK),         MO(_ARROWS),         _______,       _______,       _______,       _______,    _______,         _______, _______,    _______,       _______,       _______,       _______,       _______,
   //└────────────────────┴────────────────────┴──────────────┴──────────────┴──────────────┴───────────┴────────┘       └────────┴───────────┴──────────────┴──────────────┴──────────────┴──────────────┴────────┘
   //                                                         ┌──────────────┬──────────────┬───────────┐                         ┌───────────┬──────────────┬──────────────┐
                                                               _______,       _______,       _______,                              _______,    _______,       _______
@@ -304,16 +302,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   [_ARROWS] = LAYOUT(
   //┌──────────────┬────────────┬─────────────┬────────┬──────────────────┬────────────────────┐                         ┌───────────────────┬──────────────────────────────────┬────────┬─────────┬───────────────┬──────────────────┐
-     KC_DELETE,     QK_LLCK,     TD_HOME,      KC_UP,   TD_END,            KC_PAGE_UP,                                    KC_PAGE_UP,         TD_HOME,                           KC_UP,   TD_END,   QK_LLCK,        KC_BSPC,
+     KC_DELETE,     KC_PAGE_UP,  TD_HOME,      KC_UP,   TD_END,            SELLUP,                                        SELLUP,             TD_HOME,                           KC_UP,   TD_END,   KC_PAGE_UP,     KC_BSPC,
   //├──────────────┼────────────┼─────────────┼────────┼──────────────────┼────────────────────┤                         ├───────────────────┼──────────────────────────────────┼────────┼─────────┼───────────────┼──────────────────┤
-     KC_BSPC,       KC_LEFT_ALT, KC_LEFT,      KC_DOWN, KC_RIGHT,          KC_PGDN,                                       KC_PGDN,            KC_LEFT,                           KC_DOWN, KC_RIGHT, KC_RIGHT_ALT,   KC_BSPC,
+     KC_BSPC,       KC_LEFT_ALT, KC_LEFT,      KC_DOWN, KC_RIGHT,          SELLINE,                                       SELLINE,            KC_LEFT,                           KC_DOWN, KC_RIGHT, KC_RIGHT_ALT,   KC_BSPC,
   //├──────────────┼────────────┼─────────────┼────────┼──────────────────┼────────────────────┤                         ├───────────────────┼──────────────────────────────────┼────────┼─────────┼───────────────┼──────────────────┤
-     XXXXXXX,       XXXXXXX,     SELWBAK,      STKY_SFT, SELWORD,          TH_SFT_ESC,                                    TH_SFT_ESC,         SELWBAK,                           STKY_SFT, SELWORD,   XXXXXXX,      _______,
+     XXXXXXX,       KC_PGDN,     SELWBAK,      XXXXXXX, SELWORD,           KC_ESCAPE,                                     KC_ESCAPE,          SELWBAK,                           XXXXXXX, SELWORD,  KC_PGDN,        _______,
   //├──────────────┼────────────┼─────────────┼────────┼──────────────────┼────────────────────┼────────┤       ├────────┼───────────────────┼──────────────────────────────────┼────────┼─────────┼───────────────┼──────────────────┤
      TH_BASE_MEDIA, _______,     XXXXXXX,      _______, XXXXXXX,           TD_BASE_LGUI,        _______,         _______, TD_BASE_RGUI,       XXXXXXX,                           XXXXXXX, XXXXXXX,   XXXXXXX,        _______,
   //└──────────────┴────────────┴─────────────┴────────┴──────────────────┴────────────────────┴────────┘       └────────┴───────────────────┴──────────────────────────────────┴────────┴─────────┴───────────────┴──────────────────┘
   //                                          ┌────────┬──────────────────┬────────────────────┐                         ┌───────────────────┬──────────────────────────────────┬────────┐
-                                               KC_LEFT_CTRL, KC_LEFT_ALT, LGUI_T(KC_SPACE),                               RGUI_T(KC_ENTER), KC_RIGHT_ALT, KC_RIGHT_CTRL
+                                               STKY_SFT, KC_LEFT_ALT, LGUI_T(KC_SPACE),                                   RGUI_T(KC_ENTER), KC_RIGHT_ALT, STKY_SFT
   //                                          └────────┴──────────────────┴────────────────────┘                         └───────────────────┴──────────────────────────────────┴────────┘
   ),
 
@@ -398,7 +396,7 @@ enum combos {
   COMBO_FUNCTION_KEYS,  // ;+P          -> one-shot F-keys layer
   COMBO_SYMBOLS_GC,     // G+C          -> one-shot symbols layer
   COMBO_ARROWS,         // G+L          -> toggle arrows layer on
-  COMBO_ARROWS_OFF,     // same keys on the arrows layer (Home+Layer Lock) -> toggle arrows layer off
+  COMBO_ARROWS_LOCK,    // Home+End on the arrows layer -> lock / unlock arrows
   COMBO_NUMPAD,         // W+Z          -> one-shot numpad layer
   COMBO_NUM_BRACKETS,   // numpad 8+9   -> one-shot brackets layer
 };
@@ -410,7 +408,7 @@ const uint16_t PROGMEM symbols_combo[]       = { KC_G, KC_R, COMBO_END };
 const uint16_t PROGMEM function_keys_combo[] = { KC_SCLN, KC_P, COMBO_END };
 const uint16_t PROGMEM symbols_gc_combo[]    = { KC_G, KC_C, COMBO_END };
 const uint16_t PROGMEM arrows_combo[]        = { KC_G, KC_L, COMBO_END };
-const uint16_t PROGMEM arrows_off_combo[]    = { TD_HOME, QK_LLCK, COMBO_END };
+const uint16_t PROGMEM arrows_lock_combo[]   = { TD_HOME, TD_END, COMBO_END };
 const uint16_t PROGMEM numpad_combo[]        = { KC_W, KC_Z, COMBO_END };
 const uint16_t PROGMEM num_brackets_combo[]  = { TH_8_DOT, TH_9_RBRC, COMBO_END };
 
@@ -422,7 +420,7 @@ combo_t key_combos[] = {
     [COMBO_FUNCTION_KEYS] = COMBO(function_keys_combo, OSL(_FUNCTION_KEYS)),
     [COMBO_SYMBOLS_GC]    = COMBO(symbols_gc_combo, OSL(_SYMBOLS)),
     [COMBO_ARROWS]        = COMBO(arrows_combo, TG(_ARROWS)),
-    [COMBO_ARROWS_OFF]    = COMBO(arrows_off_combo, TG(_ARROWS)),
+    [COMBO_ARROWS_LOCK]   = COMBO(arrows_lock_combo, TG(_ARROWS)),
     [COMBO_NUMPAD]        = COMBO(numpad_combo, OSL(_NUMPAD)),
     [COMBO_NUM_BRACKETS]  = COMBO(num_brackets_combo, OSL(_BRACKETS)),
 };
@@ -463,7 +461,7 @@ bool get_combo_must_press_in_order(uint16_t combo_index, combo_t *combo) {
 // the QWERTY/gaming layers (or anywhere else) can't trigger them by accident.
 bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
   switch (combo_index) {
-    case COMBO_ARROWS_OFF:
+    case COMBO_ARROWS_LOCK:
       return get_highest_layer(layer_state) == _ARROWS;
     case COMBO_NUM_BRACKETS:
       return get_highest_layer(layer_state) == _NUMPAD;
@@ -523,9 +521,9 @@ const uint8_t PROGMEM ledmap[][RGB_MATRIX_LED_COUNT][3] = {
 
     [_NUMPAD] = { {0,0,0}, {0,0,0}, {245,226,242}, {188,255,255}, {0,0,0}, {188,255,255}, {188,255,255}, {0,0,0}, {0,0,0}, {125,244,194}, {188,255,255}, {188,255,255}, {188,255,255}, {188,255,255}, {0,0,0}, {0,0,0}, {221,125,229}, {188,255,255}, {188,255,255}, {188,255,255}, {221,125,229}, {0,0,0}, {188,255,255}, {0,0,0}, {134,244,194}, {0,0,0}, {152,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {245,226,242}, {188,255,255}, {0,0,0}, {188,255,255}, {188,255,255}, {0,0,0}, {0,0,0}, {125,244,194}, {188,255,255}, {188,255,255}, {188,255,255}, {188,255,255}, {0,0,0}, {0,0,0}, {221,125,229}, {188,255,255}, {188,255,255}, {188,255,255}, {221,125,229}, {0,0,0}, {188,255,255}, {0,0,0}, {134,244,194}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0} },
 
-    [_ARROWS] = { {0,0,0}, {0,0,0}, {233,255,255}, {53,102,252}, {0,0,0}, {74,255,255}, {53,102,252}, {0,0,0}, {53,102,252}, {53,102,252}, {74,255,255}, {74,255,255}, {74,255,255}, {112,89,128}, {0,0,0}, {0,0,0}, {0,0,0}, {53,102,252}, {113,255,255}, {53,102,252}, {113,255,255}, {152,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {152,255,255}, {0,0,0}, {0,0,0}, {112,89,128}, {112,89,128}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {233,255,255}, {53,102,252}, {0,0,0}, {74,255,255}, {53,102,252}, {0,0,0}, {53,102,252}, {53,102,252}, {74,255,255}, {74,255,255}, {74,255,255}, {112,89,128}, {0,0,0}, {0,0,0}, {0,0,0}, {53,102,252}, {113,255,255}, {53,102,252}, {113,255,255}, {152,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {112,89,128}, {112,89,128}, {0,0,0}, {0,0,0}, {0,0,0} },
+    [_ARROWS] = { {0,0,0}, {0,0,0}, {53,102,252}, {53,102,252}, {0,0,0}, {74,255,255}, {53,102,252}, {0,0,0}, {53,102,252}, {53,102,252}, {74,255,255}, {74,255,255}, {74,255,255}, {112,89,128}, {0,0,0}, {0,0,0}, {53,102,252}, {53,102,252}, {0,0,0}, {53,102,252}, {0,200,220}, {152,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {152,255,255}, {0,0,0}, {0,0,0}, {113,255,255}, {112,89,128}, {0,0,0}, {112,89,128}, {0,0,0}, {0,0,0}, {0,0,0}, {53,102,252}, {53,102,252}, {0,0,0}, {74,255,255}, {53,102,252}, {0,0,0}, {53,102,252}, {53,102,252}, {74,255,255}, {74,255,255}, {74,255,255}, {112,89,128}, {0,0,0}, {0,0,0}, {53,102,252}, {53,102,252}, {0,0,0}, {53,102,252}, {0,200,220}, {152,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {113,255,255}, {112,89,128}, {0,0,0}, {112,89,128}, {0,0,0} },
 
-    [LED_ARROWS_STICKY_SHIFT] = { {0,0,0}, {0,0,0}, {233,255,255}, {53,102,252}, {0,0,0}, {113,255,255}, {53,102,252}, {0,0,0}, {53,102,252}, {53,102,252}, {113,255,255}, {113,255,255}, {113,255,255}, {112,89,128}, {0,0,0}, {0,0,0}, {0,0,0}, {53,102,252}, {74,255,255}, {53,102,252}, {74,255,255}, {152,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {152,255,255}, {0,0,0}, {0,0,0}, {112,89,128}, {112,89,128}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {233,255,255}, {53,102,252}, {0,0,0}, {113,255,255}, {53,102,252}, {0,0,0}, {53,102,252}, {53,102,252}, {113,255,255}, {113,255,255}, {113,255,255}, {112,89,128}, {0,0,0}, {0,0,0}, {0,0,0}, {53,102,252}, {74,255,255}, {53,102,252}, {74,255,255}, {152,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {112,89,128}, {112,89,128}, {0,0,0}, {0,0,0}, {0,0,0} },
+    [LED_ARROWS_STICKY_SHIFT] = { {0,0,0}, {0,0,0}, {53,102,252}, {53,102,252}, {0,0,0}, {113,255,255}, {53,102,252}, {0,0,0}, {53,102,252}, {53,102,252}, {113,255,255}, {113,255,255}, {113,255,255}, {112,89,128}, {0,0,0}, {0,0,0}, {53,102,252}, {53,102,252}, {0,0,0}, {53,102,252}, {0,200,220}, {152,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {152,255,255}, {0,0,0}, {0,0,0}, {74,255,255}, {112,89,128}, {0,0,0}, {112,89,128}, {0,0,0}, {0,0,0}, {0,0,0}, {53,102,252}, {53,102,252}, {0,0,0}, {113,255,255}, {53,102,252}, {0,0,0}, {53,102,252}, {53,102,252}, {113,255,255}, {113,255,255}, {113,255,255}, {112,89,128}, {0,0,0}, {0,0,0}, {53,102,252}, {53,102,252}, {0,0,0}, {53,102,252}, {0,200,220}, {152,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {74,255,255}, {112,89,128}, {0,0,0}, {112,89,128}, {0,0,0} },
 
     [_SYMBOLS] = { {125,244,194}, {0,0,0}, {125,244,194}, {125,244,194}, {0,0,0}, {125,244,194}, {125,244,194}, {0,0,0}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {152,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {125,244,194}, {0,0,0}, {125,244,194}, {125,244,194}, {0,0,0}, {125,244,194}, {125,244,194}, {0,0,0}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {125,244,194}, {0,0,0}, {125,244,194}, {125,244,194}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0} },
 
@@ -605,12 +603,10 @@ bool rgb_matrix_indicators_user(void) {
   return true;
 }
 
-// Sticky Shift for the Arrows layer: instead of a separate Shifted Arrows
-// layer, STKY_SFT (row 3 under ↑/↓, or tap the inner row-3 key) holds Shift down
+// Sticky Shift for the Arrows layer: STKY_SFT (outer thumbs) holds Shift down
 // until it is tapped again, so arrows, Home/End, ⌥/⌘ jumps and clicks all
 // select. It turns off by itself when Arrows turns off (e.g. letting go of the
-// base-layer key you held to get there). ARROWS_SFT is Arrows with it already on
-// (double-tap & hold an Arrows key).
+// base-layer key you held to get there).
 static void sticky_shift_set(bool on) {
   sticky_shift_on = on;
   if (on) {
@@ -777,16 +773,13 @@ static uint8_t dance_step(tap_dance_state_t *state) {
 }
 
 static bool is_plain_key(uint16_t action) {
-  return action != KC_NO && action != ARROWS_SFT && !IS_QK_MOMENTARY(action) && !IS_QK_TO(action) &&
+  return action != KC_NO && !IS_QK_MOMENTARY(action) && !IS_QK_TO(action) &&
          !IS_QK_ONE_SHOT_LAYER(action);
 }
 
 static void dance_press(uint16_t action) {
   if (action == KC_NO) {
     return;
-  } else if (action == ARROWS_SFT) {
-    layer_on(_ARROWS);
-    sticky_shift_set(true);
   } else if (IS_QK_MOMENTARY(action)) {
     layer_on(QK_MOMENTARY_GET_LAYER(action));
   } else if (IS_QK_TO(action)) {
@@ -803,10 +796,6 @@ static void dance_press(uint16_t action) {
 static void dance_release(uint16_t action) {
   if (action == KC_NO || IS_QK_TO(action)) {
     return;
-  } else if (action == ARROWS_SFT) {
-    if (!is_layer_locked(_ARROWS)) {
-      layer_off(_ARROWS); // turns sticky Shift off too
-    }
   } else if (IS_QK_ONE_SHOT_LAYER(action)) {
     // Dance key released: the one-shot layer now waits for the next key.
     clear_oneshot_layer_state(ONESHOT_PRESSED);
@@ -903,13 +892,13 @@ static void dance_reset(tap_dance_state_t *state, void *user_data) {
 tap_dance_action_t tap_dance_actions[] = {
   //                            tap          hold            double tap      double hold
   [DANCE_NUM_FN]        = DANCE(KC_NO,       MO(_NUMPAD),    KC_NO,          MO(_FUNCTION_KEYS)),
-  [DANCE_SLSH_ARROWS]   = DANCE(KC_SLASH,    MO(_ARROWS),    KC_SLASH,       ARROWS_SFT),
+  [DANCE_SLSH_ARROWS]   = DANCE(KC_SLASH,    MO(_ARROWS),    KC_SLASH,       MO(_ARROWS)),
   [DANCE_CLIPBOARD]     = DANCE(LGUI(KC_C),  LGUI(KC_X),     LGUI(KC_V),     LGUI(KC_Z)),
   [DANCE_SAVE_UNDO]     = DANCE(LGUI(KC_S),  LGUI(KC_H),     LGUI(KC_Z),     LGUI(LSFT(KC_Z))),
   [DANCE_SPC_SHIFT]     = DANCE(KC_SPACE,    MO(_SHIFT),     KC_SPACE,       MO(_SHORTCUTS)),
   [DANCE_OSSFT_SPC]     = DANCE(OSL(_SHIFT), MO(_SHIFT),     KC_SPACE,       KC_SPACE),
   [DANCE_ENT_SHORTCUTS] = DANCE(KC_ENTER,    KC_ENTER,       TO(_MEDIA),     MO(_SHORTCUTS)),
-  [DANCE_ARROWS]        = DANCE(KC_NO,       MO(_ARROWS),    KC_NO,          ARROWS_SFT),
+  [DANCE_ARROWS]        = DANCE(KC_NO,       MO(_ARROWS),    KC_NO,          MO(_ARROWS)),
   [DANCE_NUM_ARROWS]    = DANCE(KC_NO,       MO(_NUMPAD),    TO(_ARROWS),    MO(_FUNCTION_KEYS)),
   [DANCE_A_S]           = DANCE(KC_A,        KC_S,           KC_A,           KC_LEFT_SHIFT),
   [DANCE_O_N]           = DANCE(KC_O,        KC_N,           KC_O,           KC_RIGHT_CTRL),
@@ -922,7 +911,7 @@ tap_dance_action_t tap_dance_actions[] = {
   [DANCE_QW_S]          = DANCE(KC_S,        KC_NO,          KC_S,           KC_LEFT_CTRL),
   [DANCE_QW_D]          = DANCE(KC_D,        KC_NO,          KC_D,           KC_LEFT_ALT),
   [DANCE_QW_F]          = DANCE(KC_F,        KC_NO,          KC_F,           KC_LEFT_GUI),
-  [DANCE_QW_ARROWS]     = DANCE(KC_NO,       MO(_ARROWS),    KC_NO,          ARROWS_SFT),
+  [DANCE_QW_ARROWS]     = DANCE(KC_NO,       MO(_ARROWS),    KC_NO,          MO(_ARROWS)),
   [DANCE_ENT_NUM]       = DANCE(KC_ENTER,    KC_NO,          KC_ENTER,       MO(_NUMPAD)),
   [DANCE_7_LPRN]        = DANCE(KC_7,        KC_LPRN,        KC_7,           KC_LBRC),
   [DANCE_9_RPRN]        = DANCE(KC_9,        KC_RPRN,        KC_9,           KC_RBRC),
@@ -995,7 +984,6 @@ static const tap_hold_t tap_holds[] = {
   {TH_7_LBRC,        KC_7,                KC_LBRC},
   {TH_9_RBRC,        KC_9,                KC_RBRC},
   {TH_1_TAB,         KC_1,                KC_TAB},
-  {TH_SFT_ESC,       STKY_SFT,            KC_ESCAPE},
   {TH_BASE_LGUI,     TO(_DVORAK),         KC_LEFT_GUI},
   {TH_BASE_RGUI,     TO(_DVORAK),         KC_RIGHT_GUI},
   {TH_QUES_TAB,      KC_QUES,             KC_TAB},
@@ -1027,10 +1015,6 @@ static void send_tap_hold_action(uint16_t action, bool pressed) {
   if (IS_QK_TO(action)) {
     if (pressed) {
       move_to_layer(QK_TO_GET_LAYER(action));
-    }
-  } else if (action == STKY_SFT) {
-    if (pressed) {
-      sticky_shift_set(!sticky_shift_on);
     }
   } else if (pressed) {
     register_code16(action);
@@ -1176,14 +1160,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     case STKY_SFT:
       if (record->event.pressed) {
         sticky_shift_set(!sticky_shift_on);
-      }
-      return false;
-    case ARROWS_SFT: // Arrows with sticky Shift on, while held (Shift layer)
-      if (record->event.pressed) {
-        layer_on(_ARROWS);
-        sticky_shift_set(true);
-      } else if (!is_layer_locked(_ARROWS)) {
-        layer_off(_ARROWS);
       }
       return false;
     case QK_TO ... QK_TO_MAX:
