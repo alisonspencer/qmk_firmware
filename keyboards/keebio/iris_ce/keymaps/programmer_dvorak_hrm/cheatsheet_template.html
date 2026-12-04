@@ -64,6 +64,11 @@
   a { color: var(--accent); }
   .muted { color: var(--muted); }
 
+  /* Jumping to a layer (#anchor) stops this far below the top, so the sticky
+     .bar doesn't cover the layer's header. --bar-h is the bar's live height,
+     set by the script (it grows when the chips wrap). */
+  html { scroll-padding-top: calc(var(--bar-h, 110px) + 12px); }
+
   /* sheet switcher + nav */
   .bar {
     position: sticky; top: 0; z-index: 5;
@@ -174,7 +179,13 @@
   .detail {
     min-height: 2.6em; margin: 4px 0 0; padding: 8px 12px; border-radius: 8px;
     background: var(--code-bg); font-size: 14px; color: var(--muted);
+    line-height: 1.45;
   }
+  /* A key's actions as a two-column table (action | what it does), see
+     showDesc(). Lines that aren't an action span both columns. */
+  .detail.rows { display: grid; grid-template-columns: max-content 1fr; gap: 0 14px; }
+  .detail .act { font-weight: 600; }
+  .detail .full { grid-column: 1 / -1; }
   .detail.on { color: var(--text); }
   .ledline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 13px; }
   .swatch {
@@ -305,6 +316,12 @@
     body.dataset.sheet = sheet;
     document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === sheet));
   }
+  // Keep --bar-h (used by scroll-padding-top) equal to the sticky bar's height.
+  const bar = document.querySelector('.bar');
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+  }).observe(bar);
+
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
     show(b.dataset.tab);
     history.replaceState(null, '', b.dataset.tab === 'layers' ? '#' : '#' + b.dataset.tab);
@@ -316,17 +333,36 @@
   });
   if (location.hash === '#combos' || location.hash === '#overview') show(location.hash.slice(1));
 
+  // data-desc lists a key's actions joined by " · " (Tap: … · Hold: …).
+  // The detail box shows them as rows of action | what it does. A line is an
+  // action row if it starts with a tap/hold label ("Tap:", "Hold:",
+  // "Double-tap & hold:", "Tap 4×:", …); anything else (e.g. "Nothing")
+  // spans both columns.
+  const ACTION = /^((?:Double-|Triple-)?[Tt]ap(?: & hold| \d+×)?|Hold): (.*)$/;
+  const span = (cls, text) => {
+    const el = document.createElement('span');
+    el.className = cls;
+    el.textContent = text;
+    return el;
+  };
+  const descRows = k => k.dataset.desc.split(' · ').flatMap(line => {
+    const m = line.match(ACTION);
+    return m ? [span('act', m[1]), span('what', m[2])] : [span('full', line)];
+  });
   document.querySelectorAll('.layer').forEach(sec => {
     const detail = sec.querySelector('.detail');
     const keys = sec.querySelectorAll('.board .key');
+    const showDesc = k => {
+      detail.replaceChildren(...descRows(k));
+      detail.classList.add('on', 'rows');
+    };
     const set = k => {
       keys.forEach(x => x.classList.toggle('sel', x === k));
-      detail.textContent = k.dataset.desc;
-      detail.classList.add('on');
+      showDesc(k);
     };
     keys.forEach(k => {
       k.addEventListener('click', () => set(k));
-      k.addEventListener('mouseenter', () => { detail.textContent = k.dataset.desc; detail.classList.add('on'); });
+      k.addEventListener('mouseenter', () => showDesc(k));
       k.addEventListener('focus', () => set(k));
     });
   });

@@ -310,7 +310,7 @@ def multi(tap, hold, dtap=None, dhold=None, repeat_ok=True):
             k.sub.append(("³", f"{d[0]}+{t[0]}"))
             parts.append(f"Triple-tap: {d[0]}, then one-shot {t[0]}")
         k.sub.append((f"{OSL_DANCE_LOCK}×", "🔒"))
-        parts.append(f"Tap {OSL_DANCE_LOCK}×: lock {t[0]} (tap once to unlock)")
+        parts.append(f"Tap {OSL_DANCE_LOCK}×: Lock {t[0]} (tap once to unlock)")
     k.desc = " · ".join(parts)
     if k.sub:
         k.hint = ""
@@ -515,7 +515,7 @@ GLOBAL_NOTES = [
     ("Tap dances", "Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`)."),
     ("Transparent keys ▽", "Fall through to the Base layer key in the same spot, so thumbs usually still work as on Base."),
     ("Shortcuts", "⌘ shortcuts assume macOS."),
-    ("LEDs", f"Lit layers show per-key colours on both halves; Base, Shift, Qwerty and Gaming run the normal RGB effect. LEDs time out after **{int(RGB_TIMEOUT) // 1000} s** idle."),
+    ("LEDs", f"Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **{int(RGB_TIMEOUT) // 1000} s** idle."),
 ]
 
 COMBO_INFO = {
@@ -802,8 +802,6 @@ def h_key(slot, k, led, mini=False, mark=None, dim_unmarked=False):
     if k.kind == "trans" or (k.kind == "none" and main):
         parts.append('<span class="tv">▽</span>')
     title = html.escape(k.desc, quote=True)
-    if led:
-        title += html.escape(f" · LED {led_name(led)[0]}", quote=True)
     return f'<button type="button" class="{" ".join(cls)}" style="{style}" data-desc="{title}">{"".join(parts)}</button>'
 
 def h_board(layer, mini=False, marks=None, dim_unmarked=False, extra=""):

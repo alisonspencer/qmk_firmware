@@ -36,7 +36,7 @@ Thumb row: left keys are outer → inner, right keys are inner → outer. The ex
 10. **Tap dances** — Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`).
 11. **Transparent keys ▽** — Fall through to the Base layer key in the same spot, so thumbs usually still work as on Base.
 12. **Shortcuts** — ⌘ shortcuts assume macOS.
-13. **LEDs** — Lit layers show per-key colours on both halves; Base, Shift, Qwerty and Gaming run the normal RGB effect. LEDs time out after **60 s** idle.
+13. **LEDs** — Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **60 s** idle.
 
 ## Layer map
 
@@ -45,8 +45,8 @@ Thumb row: left keys are outer → inner, right keys are inner → outer. The ex
 | [Dvorak (base)](#dvorak) | RGB effect | Default layer. Most other layers have a **→Base** key (often bottom-left) to come back. |
 | [Shift](#shift) | RGB effect | Hold Space (left inner thumb) or Enter (right inner thumb), or tap the one-shot **Shift** key on the right middle thumb. |
 | [Left Hand](#left-hand) | 🟦 teal | Tap the top-left key on Base (or Media). |
-| [QWERTY](#qwerty) | RGB effect | Media layer → left column, 2nd key (**→Qwerty**). |
-| [Gaming QWERTY](#gaming-qwerty) | RGB effect | Media layer → left column, 3rd key (**→Game**). |
+| [QWERTY](#qwerty) | 🟧 orange | Media layer → left column, 2nd key (**→Qwerty**). |
+| [Gaming QWERTY](#gaming-qwerty) | 🟥 red | Media layer → left column, 3rd key (**→Game**). |
 | [Media](#media) | 🟦 blue | Hold the bottom-left key on Base (tap it 3× to lock), double-tap the left inner Enter, or hold the **→Base** key on most layers. |
 | [Numpad](#numpad) | 🟪 purple | Hold the far-left key of row 3 or the Num key (right hand, row 4, first key). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on. |
 | [Arrows](#arrows) | 🟩 pale lime | Hold `/` (row 4, 2nd key) or the far-right key of row 3. Double-tap the Num key (right hand, row 4, first key) (→Arrows) or use combo `G`+`L` to make it stick. |
@@ -299,7 +299,10 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **→Base**<br>▾→Media | **▾Arrows**<br>²▾⇧Arrows | ▽ Brkt | ▽ ⌘C | · | ▽ ⌘S | ▽ Enter |  | ▽ ▾Num | · | · | · | · | ▽ Brkt | ▽ Sym |
 |  |  |  |  | ▽ Fn | **Enter**<br>▾Tab | **Space**<br>▾⇧ |  | **Enter**<br>▾⇧ | ▽ Shift | · |  |  |  |  |
 
-_LEDs: normal RGB effect (no per-key colours)._
+**LEDs**
+
+- 🟧 **orange** `#ff9000` — `Del` `Q` `W` `E` `R` `T` `Y` `U` `I` `O` `P` `\` `⌫` `A` `S` `D` `F` `G` `H` `J` `K` `L` `;` `'` `⇧` `Z` `X` `C` `V` `B` `N` `M` `,` `.` `/` `⇧` `▾Arrows` `Brkt` `⌘C` `⌘S` `Enter` `▾Num` `Brkt` `Sym` `Fn` `Enter` `Space` `Enter` `Shift`
+- 🟦 **blue** `#006cff` — `→Base`
 
 **Notes**
 
@@ -324,7 +327,10 @@ _LEDs: normal RGB effect (no per-key colours)._
 | **→Base**<br>▾→Media | ▽ / | ▽ Brkt | **⌥**<br><sub>one-shot</sub> | **⌘**<br><sub>one-shot</sub> | ▽ ⌘S | ▽ Enter |  | ▽ ▾Num | · | **⇧** | · | · | ▽ Brkt | ▽ Sym |
 |  |  |  |  | ▽ Fn | **Enter**<br>²▾Num | **Space** |  | ▽ Enter | ▽ Shift | **Enter** |  |  |  |  |
 
-_LEDs: normal RGB effect (no per-key colours)._
+**LEDs**
+
+- 🟥 **red** `#ff0000` — `Del` `Q` `W` `E` `R` `T` `Y` `U` `I` `O` `P` `\` `⌫` `A` `S` `D` `F` `G` `H` `J` `K` `L` `;` `'` `⇧` `Z` `X` `C` `V` `B` `N` `M` `,` `.` `/` `▾Arrows` `/` `Brkt` `⌥` `⌘` `⌘S` `Enter` `▾Num` `⇧` `Brkt` `Sym` `Fn` `Enter` `Space` `Enter` `Shift` `Enter`
+- 🟦 **blue** `#006cff` — `→Base`
 
 **Notes**
 
@@ -490,7 +496,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 **LEDs**
 
-- 🟦 **teal** `#08c2b7` — `/` `^` `~` `#` `*` `%` `%` `&` `|` `*` `^` `|` `&` `@` `!` `=` `$` `$` `?` `!` `=` `~` `_` `+` `-` `` ` `` `?` `/` `\` `#` `` ` `` `@` `/` `?` `` ` `` `+` `-`
+- 🟦 **teal** `#08c2b7` — `/` `^` `~` `#` `*` `%` `%` `&` `|` `*` `^` `/` `|` `&` `@` `!` `=` `$` `$` `?` `!` `=` `~` `-` `_` `+` `-` `` ` `` `?` `/` `\` `#` `` ` `` `@` `/` `?` `` ` `` `+` `-`
 - 🟦 **blue** `#006cff` — `→Base`
 
 **Notes**
