@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iris CE Cheat Sheet</title>
+<script>
+  // Apply a saved light/dark choice before first paint (no flash). No saved
+  // choice = follow the system setting. Toggled by the button in the bar.
+  try {
+    const t = localStorage.getItem('cheatsheet-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
 <style>
   :root {
     --bg: #f7f6f3;
@@ -77,6 +85,13 @@
     margin: 16px -16px 0; padding: 10px 16px;
     border-bottom: 1px solid var(--border);
   }
+  .bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .theme-toggle {
+    font: inherit; font-size: 16px; line-height: 1; padding: 6px 10px; cursor: pointer;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+  }
+  .theme-toggle:hover { border-color: var(--accent); }
   .tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
   .tabs button {
     font: inherit; font-weight: 600; padding: 6px 16px; border: 0; cursor: pointer;
@@ -264,11 +279,14 @@
   <p class="sub">Cheat sheet generated from <code>keymap.c</code>. Hover or tap any key for its full behaviour.</p>
 
   <div class="bar">
+    <div class="bar-top">
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="layers" aria-selected="true">Layers</button>
       <button role="tab" data-tab="overview" aria-selected="false">Overview</button>
       <button role="tab" data-tab="combos" aria-selected="false">Combos</button>
       <button role="tab" data-tab="notes" aria-selected="false">Notes</button>
+    </div>
+    <button type="button" class="theme-toggle" aria-label="Switch light/dark theme"></button>
     </div>
     <nav class="chips">{{NAV}}</nav>
   </div>
@@ -327,6 +345,24 @@
     if (a) show(a.dataset.sheet);
   });
   if (['#combos', '#overview', '#notes'].includes(location.hash)) show(location.hash.slice(1));
+
+  // Light/dark toggle: flips whichever theme is showing (saved choice or the
+  // system's) and remembers it.
+  const themeBtn = document.querySelector('.theme-toggle');
+  const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => (document.documentElement.dataset.theme || (darkQuery.matches ? 'dark' : 'light')) === 'dark';
+  const paintThemeBtn = () => {
+    themeBtn.textContent = isDark() ? '☀️' : '🌙';
+    themeBtn.title = isDark() ? 'Switch to light theme' : 'Switch to dark theme';
+  };
+  themeBtn.addEventListener('click', () => {
+    const t = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('cheatsheet-theme', t); } catch (e) {}
+    paintThemeBtn();
+  });
+  darkQuery.addEventListener('change', paintThemeBtn);
+  paintThemeBtn();
 
   // data-desc lists a key's actions joined by " · " (Tap: … · Hold: …).
   // The detail box shows them as rows of action | what it does. A line is an
