@@ -586,7 +586,6 @@ LAYERS = {
         reach=f"Double-tap & hold Enter ({W_ENTER_L}) or Space ({W_SPACE}).",
         notes=[
             "macOS shortcuts. New tab key: hold to reopen a closed tab. Undo key: hold to redo.",
-            "**Sel** keys come from the Select Word module: press again to extend the selection.",
         ]),
 }
 

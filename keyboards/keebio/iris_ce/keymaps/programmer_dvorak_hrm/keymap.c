@@ -369,9 +369,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├───────────────┼──────────────┼──────────────────┼────────────┼────────────┼──────────────────┤                           ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
      LGUI(KC_W),     LGUI(KC_A),    LCTL(KC_L),        LCTL(KC_C),  LGUI(KC_D),  LGUI(LSFT(KC_D)),                              XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
   //├───────────────┼──────────────┼──────────────────┼────────────┼────────────┼──────────────────┤                           ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-     XXXXXXX,        TH_UNDO_REDO,  LGUI(KC_B),        LGUI(KC_U),  LGUI(KC_I),  SELWORD,                                       XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
+     XXXXXXX,        TH_UNDO_REDO,  LGUI(KC_B),        LGUI(KC_U),  LGUI(KC_I),  XXXXXXX,                                       XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
   //├───────────────┼──────────────┼──────────────────┼────────────┼────────────┼──────────────────┼─────────┐       ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-     TH_BASE_MEDIA,  XXXXXXX,       XXXXXXX,           SELLUP,      SELLINE,     SELWBAK,           XXXXXXX,          XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
+     TH_BASE_MEDIA,  XXXXXXX,       XXXXXXX,           XXXXXXX,     XXXXXXX,     XXXXXXX,           XXXXXXX,          XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
   //└───────────────┴──────────────┴──────────────────┴────────────┴────────────┴──────────────────┴─────────┘       └─────────┴─────────┴─────────┴─────────┴─────────┴─────────┴─────────┘
   //                                                                           ┌─────────┬─────────┬─────────┐       ┌─────────┬─────────┬────────┐
                                                                                 XXXXXXX,  _______,  _______,          XXXXXXX,  XXXXXXX,  XXXXXXX

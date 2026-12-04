@@ -173,8 +173,8 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
 ```
   ·     ·     ⌘T    ⌘P    ⌘R    ⌘H                  ·     ·     ·     ·     ·     ·
   ⌘W    ⌘A    ⌃L    ⌃C    ⌘D   ⇧⌘D                  ·     ·     ·     ·     ·     ·
-  ·     ⌘Z    ⌘B    ⌘U    ⌘I   Sel                  ·     ·     ·     ·     ·     ·
-→Base   ·     ·    Sel   Sel   Sel    ·       ·     ·     ·     ·     ·     ·     ·
+  ·     ⌘Z    ⌘B    ⌘U    ⌘I    ·                   ·     ·     ·     ·     ·     ·
+→Base   ·     ·     ·     ·     ·     ·       ·     ·     ·     ·     ·     ·     ·
                           ·     ▽     ▽       ·     ·     ·
 ```
 
@@ -542,8 +542,8 @@ _LEDs: normal RGB effect (no per-key colours)._
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | · | · | **⌘T**<br>▾⇧⌘T | **⌘P** | **⌘R** | **⌘H**<br><sub>Hide app</sub> |  |  |  | · | · | · | · | · | · |
 | **⌘W**<br><sub>Close</sub> | **⌘A**<br><sub>Select all</sub> | **⌃L** | **⌃C** | **⌘D** | **⇧⌘D** |  |  |  | · | · | · | · | · | · |
-| · | **⌘Z**<br>▾⇧⌘Z | **⌘B**<br><sub>Bold</sub> | **⌘U**<br><sub>Underline</sub> | **⌘I**<br><sub>Italic</sub> | **Sel**<br><sub>word</sub> |  |  |  | · | · | · | · | · | · |
-| **→Base**<br>▾→Media | · | · | **Sel**<br><sub>line ↑</sub> | **Sel**<br><sub>line ↓</sub> | **Sel**<br><sub>word ←</sub> | · |  | · | · | · | · | · | · | · |
+| · | **⌘Z**<br>▾⇧⌘Z | **⌘B**<br><sub>Bold</sub> | **⌘U**<br><sub>Underline</sub> | **⌘I**<br><sub>Italic</sub> | · |  |  |  | · | · | · | · | · | · |
+| **→Base**<br>▾→Media | · | · | · | · | · | · |  | · | · | · | · | · | · | · |
 |  |  |  |  | · | ▽ Sym | ▽ Space |  | · | · | · |  |  |  |  |
 
 **LEDs**
@@ -554,7 +554,6 @@ _LEDs: normal RGB effect (no per-key colours)._
 **Notes**
 
 - macOS shortcuts. New tab key: hold to reopen a closed tab. Undo key: hold to redo.
-- **Sel** keys come from the Select Word module: press again to extend the selection.
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
 
