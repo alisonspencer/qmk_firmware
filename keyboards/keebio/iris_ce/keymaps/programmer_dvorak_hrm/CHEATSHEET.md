@@ -1,42 +1,39 @@
 # Iris CE — Programmer Dvorak HRM cheat sheet
 
-Generated from `keymap.c`. Two sheets: **[Layers](#layers)** and **[Combos](#combos)**.
+Generated from `keymap.c`. Sheets: **[Overview](#overview)**, **[Layers](#layers)**, **[Combos](#combos)** and **[Notes](#notes)**.
 
 ## How to read a key
 
 | Mark | Meaning |
 |---|---|
-| **bold** | tap |
+| **A** | tap (the big / bold label) |
 | ▾X | hold |
 | ²X | double-tap |
 | ²▾X | double-tap, then hold |
 | ³X | triple-tap |
 | 4×🔒 | tap 4× to lock that layer (tap once to unlock) |
 | →Layer | switch to that layer (stays) |
-| ▾Layer | layer while held |
+| ▾Layer | that layer while held |
 | <sub>one-shot</sub> | applies to the next key only |
-| ▽ | transparent — same as the Base key |
+| ▽ | transparent: same as the Base key |
 | · | does nothing |
 | 🔒 | Layer Lock |
-| ⌘ ⌥ ⌃ ⇧ | Cmd, Option/Alt, Control, Shift |
+| ⌃ ⌥ ⇧ ⌘ | Ctrl Opt Shift Cmd |
 
 Thumb row: left keys are outer → inner, right keys are inner → outer. The extra row-4 key next to the thumbs sits in the empty middle columns.
 
 ## General notes
 
 1. **Tap vs hold** — A hold is longer than **224 ms** (175 ms on the Space/Enter thumb keys, so those must be held or double-tapped a bit quicker).
-2. **Home row mods** — **Chordal Hold**: a home-row key only becomes a mod with a key on the *other* hand; same-hand rolls always type letters. **Flow Tap**: within **150 ms** of typing a letter, mod keys always tap. **Permissive Hold**: hold a mod, tap an other-hand key, and it counts as the mod even if quick.
-3. **Sticky home row mods** — Hold a home-row mod on its own for longer than **224 ms** (but under **1.5 s**), let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H. Pressing another key while holding works as a normal mod and arms nothing. Times out after **3 s** like other one-shots.
-4. **Hold-for-Esc/Tab keys** — Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key.
-5. **Hyper / Meh** — Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts.
-6. **One-shot keys** — One-shot layers and mods affect only the next key. Unused one-shots time out after **3 s**. Tap **3×** to lock (tap once more to unlock); a locked one-shot layer then times out like a locked layer (see Layer timeouts), except Shift. The right middle thumb Shift key is the exception: it locks on **4×**, because 3× there means Space then one-shot Shift.
-7. **Media key** — The bottom-left Media key is momentary on hold; tap it **3×** to toggle Media on.
-8. **Layer Lock 🔒** — Press while a held layer is on to keep it on after you let go. Press again to unlock.
-9. **Layer timeouts** — A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped 3×) turns off after this long with no key pressed: Media 60 s, Numpad 60 s, Arrows 60 s, Symbols 60 s, Brackets 60 s, Function Keys 60 s, Shortcuts 60 s. Holds and single one-shot taps work as normal. Base, Shift, Left Hand, Qwerty and Gaming never time out. **⏱ on/off** (Media layer, right outer column, two below BOOT) turns them off for every layer but Media; its LED shows green for on, red for off.
-10. **Tap dances** — Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`).
-11. **Transparent keys ▽** — Fall through to the Base layer key in the same spot, so thumbs usually still work as on Base.
-12. **Shortcuts** — ⌘ shortcuts assume macOS.
-13. **LEDs** — Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **60 s** idle.
+2. **Home row mods** — Quick same-hand rolls type letters; hold the mod past **224 ms** first and it works with either hand. Holding a mod and tapping an other-hand key counts as the mod even if quick. Details in **Notes**.
+3. **One-shot keys** — One-shot layers and mods affect only the next key and time out after **3 s**. Tap **3×** to lock (once more to unlock). Details in **Notes**.
+4. **Layer Lock 🔒** — Press while a held layer is on to keep it on after you let go. Press again to unlock.
+5. **Layer timeouts** — Layers you switch to, toggle or lock turn off when no key is pressed for a while (60 s: Media, Numpad, Arrows, Symbols, Brackets, Function Keys, Shortcuts). Details in **Notes**.
+6. **Sticky home row mods** — Hold a home-row mod alone, let go, and it applies to the next key: hold `U`, release, tap `H` → ⌘H. Details in **Notes**.
+7. **Hyper / Meh** — Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts.
+8. **Tap dances** — Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`). They decide tap vs hold differently from home row mods; see **Notes**.
+9. **Media key** — The bottom-left Media key is momentary on hold; tap it **3×** to toggle Media on.
+10. **LEDs** — Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **60 s** idle. **💡** (Media layer, right outer column, just below BOOT) turns all LEDs off or on; it's remembered after unplugging.
 
 ## Layer map
 
@@ -115,7 +112,7 @@ Media   /    Brkt   ⌘C    ·     ⌘S  Enter    ▾Num   ·     ·     ·     
 
 ```
 →Left   ·    Vol−  Mute  Vol+  LED+                 ·     ·     ·     ·     ·    BOOT
-→Qwer   ·     ⏮     ⏯     ⏭     ·                   ·     ·     ·     ·     ·     ·
+→Qwer   ·     ⏮     ⏯     ⏭     ·                   ·     ·     ·     ·     ·     💡
 →Game   ·     ⌘-    ·    ⇧⌘=   LED−                 ·     ·     ·     ·     ·     ⏱
   ▽     ·     ·     ·     ·     ·     ·       ·     ·     ·     ·     ·     ·     ·
                           ▽     ·     ▽       ·     ·     ·
@@ -203,7 +200,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 
 **Notes**
 
-- Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. They only act as mods together with a key on the **other** hand.
+- Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. Quick same-hand rolls type letters; see **Notes**.
 - Space (left inner thumb): hold = [Shift](#shift) layer, double-tap & hold = [Shortcuts](#shortcuts).
 - Enter (left middle thumb): double-tap = →Media, double-tap & hold = [Shortcuts](#shortcuts).
 - Num key (right hand, row 4, first key): hold = [Numpad](#numpad), double-tap = →Arrows, double-tap & hold = [Function Keys](#function-keys).
@@ -344,7 +341,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 |  | pinky | ring | mid | index |  |  |   |  |  | index | mid | ring | pinky |  |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **→Left** | · | **Vol−** | **Mute** | **Vol+** | **LED+** |  |  |  | · | · | · | · | · | ⚠️ **BOOT**<br><sub>bootloader</sub> |
-| **→Qwerty** | · | **⏮** | **⏯** | **⏭** | · |  |  |  | · | · | · | · | · | · |
+| **→Qwerty** | · | **⏮** | **⏯** | **⏭** | · |  |  |  | · | · | · | · | · | **💡**<br><sub>on/off</sub> |
 | **→Game** | · | **⌘-**<br><sub>Zoom out</sub> | · | **⇧⌘=**<br><sub>Zoom in</sub> | **LED−** |  |  |  | · | · | · | · | · | **⏱**<br><sub>on/off</sub> |
 | ▽ Media | · | · | · | · | · | · |  | · | · | · | · | · | · | · |
 |  |  |  |  | ▽ Fn | · | ▽ Space |  | · | · | · |  |  |  |  |
@@ -355,7 +352,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 - 🟪 **purple** `#4800ff` — `Vol−`
 - 🟪 **dim purple** `#1e008d` — `Mute`
 - 🟦 **blue** `#004eff` — `Vol+`
-- 🟨 **yellow** `#ffea00` — `LED+` `LED−`
+- 🟨 **yellow** `#ffea00` — `LED+` `💡` `LED−`
 - 🟥 **red** `#ff1f1f` — `BOOT`
 - 🟥 **pink** `#ff007e` — `⏮` `⏯` `⏭`
 - 🟧 **orange** `#ffb369` — `⌘-` `⇧⌘=`
@@ -365,7 +362,7 @@ _LEDs: normal RGB effect (no per-key colours)._
 - Leave with the bottom-left Media key (it unlocks Media and drops you back on Base), or wait out the idle timeout.
 - Left column switches layouts: Left Hand, Qwerty, Gaming.
 - **BOOT** (top-right) puts the board in flashing mode — it will stop typing until reflashed or unplugged.
-- LED+/LED− change backlight brightness.
+- LED+/LED− change backlight brightness; 💡 turns all LEDs off and back on.
 
 [↑ top](#iris-ce--programmer-dvorak-hrm-cheat-sheet)
 
@@ -601,4 +598,71 @@ Base layer, combo keys marked with the combo's letter:
   g: G + L    → Arrows on
   h: W + Z    → Num (one-shot)
 ```
+
+---
+
+# Notes
+
+## Home row mods: letter or mod?
+
+When you press a home-row key it starts out *undecided*. The first of these to happen decides whether it types its letter or acts as its mod, and it stays that way until you let go:
+
+- **Typing fast (Flow Tap)**: pressed within **150 ms** of the previous typing key (letters, Space, `. , ; /`), it's the letter straight away and can't become a mod. This is skipped while ⌘, ⌃ or ⌥ is already held, so you can chain shortcuts.
+- **Released quickly on its own**: let go within **224 ms** with nothing else pressed → the letter.
+- **Held long enough**: still down after **224 ms** → the mod. From then on it works with *any* key, on either hand.
+- **Another key on the same hand (Chordal Hold)**: the home-row key becomes its letter at once, then the other key types. This is what keeps rolls like `ue` or `th` from turning into shortcuts.
+- **Another key on the other hand, released first (Permissive Hold)**: you tapped that key while still holding the home-row key → the mod, even if it was quick. `U` down, tap `C`, `U` up → ⌘C.
+- **Another key on the other hand, home-row key released first**: an ordinary cross-hand roll → both letters.
+
+Thumb keys, and the two row-4 keys next to the thumbs, count as either hand, so they act like the other hand: holding a home-row mod and tapping a thumb key gives the mod.
+
+## Same-hand shortcuts
+
+Chordal Hold only steps in while the key is undecided, i.e. during the first **224 ms**. A deliberate hold still works with one hand:
+
+- **Pause first**: hold the mod, wait about a quarter of a second, then press the key. `U` held, pause, `A` → ⌘A.
+- **Sticky**: hold the mod on its own for 224 ms to 1.5 s, let go, then tap the key. `U`, release, `A` → ⌘A.
+- **Other hand**: use the mirrored mod on the other half (⌘ is `U` on the left, `H` on the right) and press the key normally.
+
+## When it gets it wrong
+
+- **Got a letter, wanted a mod**: you pressed the next key too soon on the same hand, or pressed the mod within 150 ms of typing. Pause a moment before the mod and after it.
+- **Got a mod, wanted a letter**: you rested on a home-row key past 224 ms mid-word (slow roll), then pressed the next key. Let go of the previous key sooner.
+
+## One-shot keys
+
+- One-shot layers and mods affect only the next key. Unused ones time out after **3 s**.
+- Tap **3×** to lock one on; tap once more to unlock. A locked one-shot layer then times out like any locked layer (see Layer timeouts), except Shift.
+- The right middle thumb Shift key is the exception: it locks on **4×**, because 3× there means Space then one-shot Shift.
+
+## Layer timeouts
+
+- A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped 3×) turns off when no key is pressed for a while (60 s: Media, Numpad, Arrows, Symbols, Brackets, Function Keys, Shortcuts).
+- Holds and single one-shot taps work as normal; the timeout only affects layers that stay on.
+- Base, Shift, Left Hand, Qwerty and Gaming never time out.
+- **⏱ on/off** (Media layer, right outer column, two below BOOT) turns timeouts off for every layer but Media. Its LED shows green for on, red for off.
+
+## Sticky home row mods
+
+Hold a home-row mod on its own for longer than **224 ms** but under **1.5 s**, let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H.
+
+- Pressing another key while holding works as a normal mod and arms nothing.
+- Only mod-taps whose tap is a letter arm: the Dvorak home row (incl. Hyper/Meh on `I`/`D`) and the right-hand QWERTY mods. Thumb mod-taps, the left-hand QWERTY tap dances and the Shift layer's home row don't.
+- Holds over 1.5 s don't arm, so ⌘-click with the mouse doesn't leave a stray one-shot ⌘ behind.
+- An armed mod times out after **3 s** like other one-shots.
+
+## Tap-dance keys
+
+Some keys with hold or double-tap actions are *tap dances* (custom code) rather than QMK mod-taps, and they decide tap vs hold more simply:
+
+- **Any** other key pressed before the hold kicks in, on either hand, makes it a tap. Chordal Hold, Permissive Hold and Flow Tap don't apply: to use the hold, wait until it's held, then press the next key.
+- The hold kicks in after **224 ms** (**175 ms** on the Space/Enter thumb keys).
+- The tap is only sent once the double-tap window has passed or another key interrupts, so these keys type a touch later than plain keys.
+- Sticky home row mods don't apply to them.
+
+Where you'll meet them: the Space and Enter thumb keys, the left-hand QWERTY home row (mods on double-tap & hold), most Numpad digits, Home/End on Arrows, and F6. The right inner thumb (Enter, hold Shift layer) is a real layer-tap instead, so a quick hold + letter there still gives a capital, whereas on the left Space thumb it types a space and then the letter.
+
+## Hold-for-Esc/Tab keys
+
+Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key.
 

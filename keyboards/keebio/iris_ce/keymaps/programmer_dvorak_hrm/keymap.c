@@ -70,6 +70,7 @@ enum tap_dance_codes {
 enum custom_keycodes {
   LYR_TMO = SAFE_RANGE, // layer timeouts on/off, see layer_timeout_task()
   STKY_SFT,             // Arrows: sticky Shift (selecting) on/off, see sticky_shift_set()
+  LED_TOG,              // all LEDs on/off, see toggle_leds()
 };
 
 // Layer timeouts (see layer_timeout_task()): defined here because the LEDs
@@ -79,6 +80,8 @@ static bool layer_timeouts_on = true;
 // LEDs, and synced to the other half along with the layer timeout state.
 static bool sticky_shift_on = false;
 static void layer_timeout_init(void);
+// User EEPROM bits (eeconfig_read_user()): LAYER_TIMEOUTS_OFF_BIT is 0x1.
+#define LEDS_OFF_BIT 0x2
 
 #define TD_NUM_FN         TD(DANCE_NUM_FN)
 #define TD_SLSH_ARROWS    TD(DANCE_SLSH_ARROWS)
@@ -270,7 +273,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //┌────────────────────┬─────────┬─────────────────────┬─────────────────────┬──────────────────────┬─────────┐                           ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
      TO(_LEFT_HAND),      XXXXXXX,  KC_AUDIO_VOL_DOWN,    KC_AUDIO_MUTE,        KC_AUDIO_VOL_UP,       RM_VALU,                              XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  QK_BOOT,
   //├────────────────────┼─────────┼─────────────────────┼─────────────────────┼──────────────────────┼─────────┤                           ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-     TO(_QWERTY),         XXXXXXX,  KC_MEDIA_PREV_TRACK,  KC_MEDIA_PLAY_PAUSE,  KC_MEDIA_NEXT_TRACK,   XXXXXXX,                              XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
+     TO(_QWERTY),         XXXXXXX,  KC_MEDIA_PREV_TRACK,  KC_MEDIA_PLAY_PAUSE,  KC_MEDIA_NEXT_TRACK,   XXXXXXX,                              XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  LED_TOG,
   //├────────────────────┼─────────┼─────────────────────┼─────────────────────┼──────────────────────┼─────────┤                           ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
      TO(_GAMING_QWERTY),  XXXXXXX,  LGUI(KC_MINUS),       XXXXXXX,              LGUI(LSFT(KC_EQUAL)),  RM_VALD,                              XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  LYR_TMO,
   //├────────────────────┼─────────┼─────────────────────┼─────────────────────┼──────────────────────┼─────────┼─────────┐       ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
@@ -482,9 +485,30 @@ RGB hsv_to_rgb_with_value(HSV hsv) {
 
 void keyboard_post_init_user(void) {
   // Without the _noeeprom call, a mode saved in EEPROM (e.g. solid red) wins.
-  rgb_matrix_enable_noeeprom();
+  // LEDs start on unless LED_TOG turned them off (see toggle_leds()).
+  if (eeconfig_read_user() & LEDS_OFF_BIT) {
+    rgb_matrix_disable_noeeprom();
+  } else {
+    rgb_matrix_enable_noeeprom();
+  }
   rgb_matrix_mode_noeeprom(RGB_MATRIX_DEFAULT_MODE);
   layer_timeout_init();
+}
+
+// LED_TOG (Media layer, right outer column, below BOOT) switches every LED
+// on and off, including the layer colors. Saved in the user EEPROM word as
+// "off", so a fresh EEPROM means on. The other half follows through QMK's own
+// RGB Matrix split sync.
+static void toggle_leds(void) {
+  uint32_t ee = eeconfig_read_user();
+  if (rgb_matrix_is_enabled()) {
+    rgb_matrix_disable_noeeprom();
+    ee |= LEDS_OFF_BIT;
+  } else {
+    rgb_matrix_enable_noeeprom();
+    ee &= ~LEDS_OFF_BIT;
+  }
+  eeconfig_update_user(ee);
 }
 
 // LED under LYR_TMO on the Media layer (index in the map below).
@@ -519,7 +543,7 @@ const uint8_t PROGMEM ledmap[][RGB_MATRIX_LED_COUNT][3] = {
 
     [_QWERTY] = { {24,255,255}, {0,0,0}, {24,255,255}, {24,255,255}, {0,0,0}, {24,255,255}, {24,255,255}, {0,0,0}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {152,255,255}, {0,0,0}, {0,0,0}, {24,255,255}, {24,255,255}, {0,0,0}, {24,255,255}, {24,255,255}, {24,255,255}, {0,0,0}, {24,255,255}, {24,255,255}, {0,0,0}, {24,255,255}, {24,255,255}, {0,0,0}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {24,255,255}, {0,0,0}, {0,0,0}, {24,255,255}, {24,255,255}, {0,0,0}, {0,0,0}, {24,255,255}, {24,255,255}, {0,0,0}, {24,255,255}, {24,255,255} },
     [_GAMING_QWERTY] = { {0,255,255}, {0,0,0}, {0,255,255}, {0,255,255}, {0,0,0}, {0,255,255}, {0,255,255}, {0,0,0}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {152,255,255}, {0,0,0}, {0,0,0}, {0,255,255}, {0,255,255}, {0,0,0}, {0,255,255}, {0,255,255}, {0,255,255}, {0,0,0}, {0,255,255}, {0,255,255}, {0,0,0}, {0,255,255}, {0,255,255}, {0,0,0}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,255,255}, {0,0,0}, {0,0,0}, {0,255,255}, {0,255,255}, {0,0,0}, {0,0,0}, {0,255,255}, {0,255,255}, {0,0,0}, {0,255,255}, {0,255,255} },
-    [_MEDIA] = { {152,255,255}, {0,0,0}, {0,0,0}, {182,255,255}, {0,0,0}, {179,255,141}, {157,255,255}, {0,0,0}, {39,255,255}, {0,0,0}, {234,255,255}, {234,255,255}, {234,255,255}, {0,0,0}, {152,255,255}, {152,255,255}, {0,0,0}, {21,150,255}, {0,0,0}, {21,150,255}, {39,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,224,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0} },
+    [_MEDIA] = { {152,255,255}, {0,0,0}, {0,0,0}, {182,255,255}, {0,0,0}, {179,255,141}, {157,255,255}, {0,0,0}, {39,255,255}, {0,0,0}, {234,255,255}, {234,255,255}, {234,255,255}, {0,0,0}, {152,255,255}, {152,255,255}, {0,0,0}, {21,150,255}, {0,0,0}, {21,150,255}, {39,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,224,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {39,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0} },
 
     [_NUMPAD] = { {0,0,0}, {0,0,0}, {245,226,242}, {188,255,255}, {0,0,0}, {188,255,255}, {188,255,255}, {0,0,0}, {0,0,0}, {125,244,194}, {188,255,255}, {188,255,255}, {188,255,255}, {188,255,255}, {0,0,0}, {0,0,0}, {221,125,229}, {188,255,255}, {188,255,255}, {188,255,255}, {221,125,229}, {0,0,0}, {188,255,255}, {0,0,0}, {134,244,194}, {0,0,0}, {152,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {245,226,242}, {188,255,255}, {0,0,0}, {188,255,255}, {188,255,255}, {0,0,0}, {0,0,0}, {125,244,194}, {188,255,255}, {188,255,255}, {188,255,255}, {188,255,255}, {0,0,0}, {0,0,0}, {221,125,229}, {188,255,255}, {188,255,255}, {188,255,255}, {221,125,229}, {0,0,0}, {188,255,255}, {0,0,0}, {134,244,194}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0} },
 
@@ -1027,7 +1051,7 @@ static void send_tap_hold_action(uint16_t action, bool pressed) {
 // keys are judged by what they really tap (their LT() keycode is only a tag).
 // https://docs.qmk.fm/tap_hold#is-flow-tap-key
 bool is_flow_tap_key(uint16_t keycode) {
-  if ((get_mods() & (MOD_MASK_CG | MOD_BIT_LALT)) != 0) {
+  if ((get_mods() & (MOD_MASK_CG | MOD_MASK_ALT)) != 0) {
     return false; // Disable Flow Tap on hotkeys.
   }
   const tap_hold_t *tap_hold = find_tap_hold(keycode);
@@ -1155,6 +1179,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     case LYR_TMO:
       if (record->event.pressed) {
         toggle_layer_timeouts();
+      }
+      return false;
+    case LED_TOG:
+      if (record->event.pressed) {
+        toggle_leds();
       }
       return false;
     case STKY_SFT:

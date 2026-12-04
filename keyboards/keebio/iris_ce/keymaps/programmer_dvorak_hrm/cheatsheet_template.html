@@ -240,7 +240,10 @@
   [data-sheet-panel] { display: none; }
   body[data-sheet="layers"] [data-sheet-panel="layers"],
   body[data-sheet="combos"] [data-sheet-panel="combos"],
-  body[data-sheet="overview"] [data-sheet-panel="overview"] { display: block; }
+  body[data-sheet="overview"] [data-sheet-panel="overview"],
+  body[data-sheet="notes"] [data-sheet-panel="notes"] { display: block; }
+  .note { max-width: 760px; }
+  .note p { margin: 8px 0; font-size: 14px; }
 
   @media (max-width: 820px) {
     .board { flex-direction: column; align-items: center; gap: 6px; --u: min(60px, calc((100vw - 60px) / 7.4)); }
@@ -265,6 +268,7 @@
       <button role="tab" data-tab="layers" aria-selected="true">Layers</button>
       <button role="tab" data-tab="overview" aria-selected="false">Overview</button>
       <button role="tab" data-tab="combos" aria-selected="false">Combos</button>
+      <button role="tab" data-tab="notes" aria-selected="false">Notes</button>
     </div>
     <nav class="chips">{{NAV}}</nav>
   </div>
@@ -272,20 +276,7 @@
   <div data-sheet-panel="layers">
     <div class="panel">
       <h2>How to read a key</h2>
-      <ul class="legend">
-        <li><b>A</b> tap (big)</li>
-        <li><b>▾</b> hold</li>
-        <li><b>²</b> double-tap</li>
-        <li><b>²▾</b> double-tap, then hold</li>
-        <li><b>³</b> triple-tap</li>
-        <li><b>4×🔒</b> tap 4× to lock that layer</li>
-        <li><b>→X</b> switch to layer X</li>
-        <li><b>▾X</b> layer X while held</li>
-        <li><b>▽</b> transparent: same as Base</li>
-        <li><b>🔒</b> Layer Lock</li>
-        <li><b>⌘⌥⌃⇧</b> Cmd Opt Ctrl Shift</li>
-        <li><b>●</b> LED colour of that key</li>
-      </ul>
+      <ul class="legend">{{KEY_LEGEND}}</ul>
       <details open>
         <summary>General notes</summary>
         <ol class="gnotes">{{LEGEND}}</ol>
@@ -309,6 +300,10 @@
     </div>
     <div class="combos">{{COMBOS}}</div>
   </div>
+
+  <div data-sheet-panel="notes" id="notes">
+    {{NOTES}}
+  </div>
 </main>
 <script>
   const body = document.body;
@@ -331,7 +326,7 @@
     const a = e.target.closest('a[data-sheet]');
     if (a) show(a.dataset.sheet);
   });
-  if (location.hash === '#combos' || location.hash === '#overview') show(location.hash.slice(1));
+  if (['#combos', '#overview', '#notes'].includes(location.hash)) show(location.hash.slice(1));
 
   // data-desc lists a key's actions joined by " · " (Tap: … · Hold: …).
   // The detail box shows them as rows of action | what it does. A line is an

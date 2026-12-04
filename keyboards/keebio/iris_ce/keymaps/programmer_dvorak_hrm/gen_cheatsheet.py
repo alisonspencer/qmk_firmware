@@ -107,7 +107,10 @@ TT_TOGGLE = define("TAPPING_TOGGLE")
 LAYER_TIMEOUTS = {name.replace("_", " ").title(): int(ms) for name, ms in
                   re.findall(r"#define\s+LAYER_TIMEOUT_(\w+)\s+(\d+)", (KDIR / "config.h").read_text())}
 def fmt_timeouts():
-    return ", ".join(f"{n} {ms // 1000} s" if ms else f"{n} never" for n, ms in LAYER_TIMEOUTS.items())
+    groups = {}
+    for n, ms in LAYER_TIMEOUTS.items():
+        groups.setdefault(ms, []).append(n)
+    return "; ".join(f"{f'{ms // 1000} s' if ms else 'never'}: {', '.join(ns)}" for ms, ns in groups.items())
 RGB_TIMEOUT = define("RGB_MATRIX_TIMEOUT")
 
 # ---------------------------------------------------------------- physical layout
@@ -182,7 +185,7 @@ BASIC = {
     "KC_PAGE_UP": "PgUp", "KC_PGDN": "PgDn",
     "KC_AUDIO_VOL_DOWN": "Vol−", "KC_AUDIO_MUTE": "Mute", "KC_AUDIO_VOL_UP": "Vol+",
     "KC_MEDIA_PREV_TRACK": "⏮", "KC_MEDIA_PLAY_PAUSE": "⏯", "KC_MEDIA_NEXT_TRACK": "⏭",
-    "RM_VALU": "LED+", "RM_VALD": "LED−", "QK_BOOT": "BOOT", "QK_LLCK": "🔒", "LYR_TMO": "⏱",
+    "RM_VALU": "LED+", "RM_VALD": "LED−", "QK_BOOT": "BOOT", "QK_LLCK": "🔒", "LYR_TMO": "⏱", "LED_TOG": "💡",
     "STKY_SFT": "⇧",
     "CW_TOGG": "Caps Word", "SELWORD": "Sel word", "SELWBAK": "Sel word←",
     "SELLINE": "Sel line↓", "SELLUP": "Sel line↑",
@@ -195,6 +198,7 @@ BASIC_DESC = {
     "QK_BOOT": "Reboot into the bootloader (for flashing) — the keyboard stops typing",
     "QK_LLCK": "Layer Lock: keep the current layer on after you let go of its key",
     "LYR_TMO": "Turn layer idle timeouts on/off for every layer but Media (LED: green on, red off; remembered after unplugging)",
+    "LED_TOG": "All LEDs on/off, layer colors included (remembered after unplugging)",
     "STKY_SFT": "Sticky Shift on/off: Shift stays down so arrows, Home/End and ⌥/⌘ jumps select; turns off when you leave Arrows (LEDs: arrows go mint)",
     "SELWORD": "Select word (press again to extend; with Shift: select line)",
     "SELWBAK": "Select word backward", "SELLINE": "Select line, extend downward",
@@ -206,7 +210,7 @@ MOD_KEYS = {
 }
 MOD_FN = {"LSFT": "⇧", "RSFT": "⇧", "LCTL": "⌃", "RCTL": "⌃", "LALT": "⌥", "RALT": "⌥",
           "LGUI": "⌘", "RGUI": "⌘"}
-MOD_NAME = {"⇧": "Shift", "⌃": "Ctrl", "⌥": "Alt/Opt", "⌘": "Cmd"}
+MOD_NAME = {"⇧": "Shift", "⌃": "Ctrl", "⌥": "Opt", "⌘": "Cmd"}
 MOD_ORDER = "⌃⌥⇧⌘"
 MOD_T = {"LSFT_T": "⇧", "RSFT_T": "⇧", "LCTL_T": "⌃", "RCTL_T": "⌃", "LALT_T": "⌥",
          "RALT_T": "⌥", "LGUI_T": "⌘", "RGUI_T": "⌘", "ALL_T": "Hyper", "MEH_T": "Meh"}
@@ -370,6 +374,8 @@ def describe(code):
         return Key(main="🔒", hint="lock", kind="layer", desc=BASIC_DESC[code])
     if code == "LYR_TMO":
         return Key(main="⏱", hint="on/off", kind="status", desc=BASIC_DESC[code])
+    if code == "LED_TOG":
+        return Key(main="💡", hint="on/off", desc=BASIC_DESC[code])
     if code == "STKY_SFT":
         return Key(main="⇧", hint="sticky", desc=BASIC_DESC[code])
     lab, desc = chord_label(code)
@@ -410,7 +416,7 @@ LAYER_INFO = {
     "_DVORAK": dict(
         reach="Default layer. Most other layers have a **→Base** key (often bottom-left) to come back.",
         notes=[
-            "Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. They only act as mods together with a key on the **other** hand.",
+            "Home row mods: `A O E U I` = ⇧ ⌃ ⌥ ⌘ Hyper, `D H T N S` = Meh ⌘ ⌥ ⌃ ⇧. Quick same-hand rolls type letters; see **Notes**.",
             "Space (left inner thumb): hold = [[_SHIFT]] layer, double-tap & hold = [[_SHORTCUTS]].",
             "Enter (left middle thumb): double-tap = →Media, double-tap & hold = [[_SHORTCUTS]].",
             "Num key (right hand, row 4, first key): hold = [[_NUMPAD]], double-tap = →Arrows, double-tap & hold = [[_FUNCTION_KEYS]].",
@@ -454,12 +460,12 @@ LAYER_INFO = {
             "Leave with the bottom-left key: tap → Base, hold → Media.",
         ]),
     "_MEDIA": dict(
-        reach="Hold the bottom-left key on Base (tap it 3× to lock), double-tap the left inner Enter, or hold the **→Base** key on most layers.",
+        reach=f"Hold the bottom-left key on Base (tap it {TT_TOGGLE}× to lock), double-tap the left inner Enter, or hold the **→Base** key on most layers.",
         notes=[
             "Leave with the bottom-left Media key (it unlocks Media and drops you back on Base), or wait out the idle timeout.",
             "Left column switches layouts: Left Hand, Qwerty, Gaming.",
             "**BOOT** (top-right) puts the board in flashing mode — it will stop typing until reflashed or unplugged.",
-            "LED+/LED− change backlight brightness.",
+            "LED+/LED− change backlight brightness; 💡 turns all LEDs off and back on.",
         ]),
     "_NUMPAD": dict(
         reach="Hold the far-left key of row 3 or the Num key (right hand, row 4, first key). Combo `W`+`Z` = one-shot. Press 🔒 to keep it on.",
@@ -484,7 +490,7 @@ LAYER_INFO = {
     "_SYMBOLS": dict(
         reach="One-shot: row 4 innermost key on the left (next to the thumbs), or the far-right key of row 4. Combo `G`+`C` or `G`+`R`.",
         notes=[
-            "One-shot: it turns off after the next key. Tap the one-shot key 3× to lock it.",
+            f"One-shot: it turns off after the next key. Tap the one-shot key {OS_TOGGLE}× to lock it.",
             "Inner keys: `?` hold Tab, `/` hold Esc (double-tap `\\`), `\\` hold Esc, `#` hold Tab.",
             "Thumbs: Enter keys (hold ⇧Enter, double-tap ⌘Enter) and Space (hold Tab).",
         ]),
@@ -510,20 +516,107 @@ LAYER_INFO = {
         ]),
 }
 
+# "How to read a key" legend, shared by both formats: (HTML mark, Markdown mark,
+# meaning). None leaves the entry out of that format.
+KEY_LEGEND = [
+    ("A", "**A**", "tap (the big / bold label)"),
+    ("▾", "▾X", "hold"),
+    ("²", "²X", "double-tap"),
+    ("²▾", "²▾X", "double-tap, then hold"),
+    ("³", "³X", "triple-tap"),
+    (f"{OSL_DANCE_LOCK}×🔒", f"{OSL_DANCE_LOCK}×🔒", f"tap {OSL_DANCE_LOCK}× to lock that layer (tap once to unlock)"),
+    ("→X", "→Layer", "switch to that layer (stays)"),
+    ("▾X", "▾Layer", "that layer while held"),
+    ("one-shot", "<sub>one-shot</sub>", "applies to the next key only"),
+    ("▽", "▽", "transparent: same as the Base key"),
+    (None, "·", "does nothing"),
+    ("🔒", "🔒", "Layer Lock"),
+    ("⌃⌥⇧⌘", "⌃ ⌥ ⇧ ⌘", "Ctrl Opt Shift Cmd"),
+    ("●", None, "LED colour of that key"),
+]
+
+# Quick-reference notes under "How to read a key", most important first. Keep
+# each to a line or two; longer explanations go in NOTES (the Notes sheet).
 GLOBAL_NOTES = [
     ("Tap vs hold", f"A hold is longer than **{TAPPING_TERM} ms** ({TERM_ES} ms on the Space/Enter thumb keys, so those must be held or double-tapped a bit quicker)."),
-    ("Home row mods", f"**Chordal Hold**: a home-row key only becomes a mod with a key on the *other* hand; same-hand rolls always type letters. **Flow Tap**: within **{FLOW} ms** of typing a letter, mod keys always tap. **Permissive Hold**: hold a mod, tap an other-hand key, and it counts as the mod even if quick."),
-    ("Sticky home row mods", f"Hold a home-row mod on its own for longer than **{TAPPING_TERM} ms** (but under **{int(HRM_STICKY_MAX) / 1000:g} s**), let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H. Pressing another key while holding works as a normal mod and arms nothing. Times out after **{int(OS_TIMEOUT) // 1000} s** like other one-shots."),
-    ("Hold-for-Esc/Tab keys", "Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key."),
+    ("Home row mods", f"Quick same-hand rolls type letters; hold the mod past **{TAPPING_TERM} ms** first and it works with either hand. Holding a mod and tapping an other-hand key counts as the mod even if quick. Details in **Notes**."),
+    ("One-shot keys", f"One-shot layers and mods affect only the next key and time out after **{int(OS_TIMEOUT) // 1000} s**. Tap **{OS_TOGGLE}×** to lock (once more to unlock). Details in **Notes**."),
+    ("Layer Lock 🔒", "Press while a held layer is on to keep it on after you let go. Press again to unlock."),
+    ("Layer timeouts", f"Layers you switch to, toggle or lock turn off when no key is pressed for a while ({fmt_timeouts()}). Details in **Notes**."),
+    ("Sticky home row mods", f"Hold a home-row mod alone, let go, and it applies to the next key: hold `U`, release, tap `H` → ⌘H. Details in **Notes**."),
     ("Hyper / Meh", "Hyper = ⌃⌥⇧⌘, Meh = ⌃⌥⇧. Handy for global app shortcuts."),
-    ("One-shot keys", f"One-shot layers and mods affect only the next key. Unused one-shots time out after **{int(OS_TIMEOUT) // 1000} s**. Tap **{OS_TOGGLE}×** to lock (tap once more to unlock); a locked one-shot layer then times out like a locked layer (see Layer timeouts), except Shift. The right middle thumb Shift key is the exception: it locks on **{OSL_DANCE_LOCK}×**, because 3× there means Space then one-shot Shift."),
+    ("Tap dances", "Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`). They decide tap vs hold differently from home row mods; see **Notes**."),
     ("Media key", f"The bottom-left Media key is momentary on hold; tap it **{TT_TOGGLE}×** to toggle Media on."),
-    ("Layer Lock 🔒", f"Press while a held layer is on to keep it on after you let go. Press again to unlock."),
-    ("Layer timeouts", f"A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped {OS_TOGGLE}×) turns off after this long with no key pressed: {fmt_timeouts()}. Holds and single one-shot taps work as normal. Base, Shift, Left Hand, Qwerty and Gaming never time out. **⏱ on/off** (Media layer, right outer column, two below BOOT) turns them off for every layer but Media; its LED shows green for on, red for off."),
-    ("Tap dances", "Tapping a tap-dance key 3+ times quickly repeats its tap key (e.g. `///`)."),
-    ("Transparent keys ▽", "Fall through to the Base layer key in the same spot, so thumbs usually still work as on Base."),
-    ("Shortcuts", "⌘ shortcuts assume macOS."),
-    ("LEDs", f"Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **{int(RGB_TIMEOUT) // 1000} s** idle."),
+    ("LEDs", f"Lit layers show per-key colours on both halves; Base and Shift run the normal RGB effect. LEDs time out after **{int(RGB_TIMEOUT) // 1000} s** idle. **💡** (Media layer, right outer column, just below BOOT) turns all LEDs off or on; it's remembered after unplugging."),
+]
+
+# Longer explanations for the Notes sheet, most important first. Each note is
+# (title, blocks); a block is a paragraph (str) or a bullet list (list of str).
+# Same inline markup as GLOBAL_NOTES.
+NOTES = [
+    ("Home row mods: letter or mod?", [
+        "When you press a home-row key it starts out *undecided*. The first of these to happen decides whether it types its letter or acts as its mod, and it stays that way until you let go:",
+        [
+            f"**Typing fast (Flow Tap)**: pressed within **{FLOW} ms** of the previous typing key (letters, Space, `. , ; /`), it's the letter straight away and can't become a mod. This is skipped while ⌘, ⌃ or ⌥ is already held, so you can chain shortcuts.",
+            f"**Released quickly on its own**: let go within **{TAPPING_TERM} ms** with nothing else pressed → the letter.",
+            f"**Held long enough**: still down after **{TAPPING_TERM} ms** → the mod. From then on it works with *any* key, on either hand.",
+            "**Another key on the same hand (Chordal Hold)**: the home-row key becomes its letter at once, then the other key types. This is what keeps rolls like `ue` or `th` from turning into shortcuts.",
+            "**Another key on the other hand, released first (Permissive Hold)**: you tapped that key while still holding the home-row key → the mod, even if it was quick. `U` down, tap `C`, `U` up → ⌘C.",
+            "**Another key on the other hand, home-row key released first**: an ordinary cross-hand roll → both letters.",
+        ],
+        "Thumb keys, and the two row-4 keys next to the thumbs, count as either hand, so they act like the other hand: holding a home-row mod and tapping a thumb key gives the mod.",
+    ]),
+    ("Same-hand shortcuts", [
+        f"Chordal Hold only steps in while the key is undecided, i.e. during the first **{TAPPING_TERM} ms**. A deliberate hold still works with one hand:",
+        [
+            "**Pause first**: hold the mod, wait about a quarter of a second, then press the key. `U` held, pause, `A` → ⌘A.",
+            f"**Sticky**: hold the mod on its own for {TAPPING_TERM} ms to {int(HRM_STICKY_MAX) / 1000:g} s, let go, then tap the key. `U`, release, `A` → ⌘A.",
+            "**Other hand**: use the mirrored mod on the other half (⌘ is `U` on the left, `H` on the right) and press the key normally.",
+        ],
+    ]),
+    ("When it gets it wrong", [
+        [
+            f"**Got a letter, wanted a mod**: you pressed the next key too soon on the same hand, or pressed the mod within {FLOW} ms of typing. Pause a moment before the mod and after it.",
+            f"**Got a mod, wanted a letter**: you rested on a home-row key past {TAPPING_TERM} ms mid-word (slow roll), then pressed the next key. Let go of the previous key sooner.",
+        ],
+    ]),
+    ("One-shot keys", [
+        [
+            f"One-shot layers and mods affect only the next key. Unused ones time out after **{int(OS_TIMEOUT) // 1000} s**.",
+            f"Tap **{OS_TOGGLE}×** to lock one on; tap once more to unlock. A locked one-shot layer then times out like any locked layer (see Layer timeouts), except Shift.",
+            f"The right middle thumb Shift key is the exception: it locks on **{OSL_DANCE_LOCK}×**, because 3× there means Space then one-shot Shift.",
+        ],
+    ]),
+    ("Layer timeouts", [
+        [
+            f"A layer you switch to, toggle on or lock (Layer Lock, or a one-shot tapped {OS_TOGGLE}×) turns off when no key is pressed for a while ({fmt_timeouts()}).",
+            "Holds and single one-shot taps work as normal; the timeout only affects layers that stay on.",
+            "Base, Shift, Left Hand, Qwerty and Gaming never time out.",
+            "**⏱ on/off** (Media layer, right outer column, two below BOOT) turns timeouts off for every layer but Media. Its LED shows green for on, red for off.",
+        ],
+    ]),
+    ("Sticky home row mods", [
+        f"Hold a home-row mod on its own for longer than **{TAPPING_TERM} ms** but under **{int(HRM_STICKY_MAX) / 1000:g} s**, let go, and it becomes a one-shot mod for the next key: hold `U`, release, tap `H` → ⌘H.",
+        [
+            "Pressing another key while holding works as a normal mod and arms nothing.",
+            "Only mod-taps whose tap is a letter arm: the Dvorak home row (incl. Hyper/Meh on `I`/`D`) and the right-hand QWERTY mods. Thumb mod-taps, the left-hand QWERTY tap dances and the Shift layer's home row don't.",
+            f"Holds over {int(HRM_STICKY_MAX) / 1000:g} s don't arm, so ⌘-click with the mouse doesn't leave a stray one-shot ⌘ behind.",
+            f"An armed mod times out after **{int(OS_TIMEOUT) // 1000} s** like other one-shots.",
+        ],
+    ]),
+    ("Tap-dance keys", [
+        "Some keys with hold or double-tap actions are *tap dances* (custom code) rather than QMK mod-taps, and they decide tap vs hold more simply:",
+        [
+            "**Any** other key pressed before the hold kicks in, on either hand, makes it a tap. Chordal Hold, Permissive Hold and Flow Tap don't apply: to use the hold, wait until it's held, then press the next key.",
+            f"The hold kicks in after **{TAPPING_TERM} ms** (**{TERM_ES} ms** on the Space/Enter thumb keys).",
+            "The tap is only sent once the double-tap window has passed or another key interrupts, so these keys type a touch later than plain keys.",
+            "Sticky home row mods don't apply to them.",
+        ],
+        "Where you'll meet them: the Space and Enter thumb keys, the left-hand QWERTY home row (mods on double-tap & hold), most Numpad digits, Home/End on Arrows, and F6. The right inner thumb (Enter, hold Shift layer) is a real layer-tap instead, so a quick hold + letter there still gives a capital, whereas on the left Space thumb it types a space and then the letter.",
+    ]),
+    ("Hold-for-Esc/Tab keys", [
+        "Permissive Hold also applies to the letter keys that hold Esc/Tab: holding `Q` and tapping a right-hand key sends Esc + key, not `q` + key.",
+    ]),
 ]
 
 COMBO_INFO = {
@@ -656,14 +749,10 @@ def md_leds(layer):
 
 def build_md():
     out = ["# Iris CE — Programmer Dvorak HRM cheat sheet", "",
-           "Generated from `keymap.c`. Two sheets: **[Layers](#layers)** and **[Combos](#combos)**.", "",
+           "Generated from `keymap.c`. Sheets: **[Overview](#overview)**, **[Layers](#layers)**, **[Combos](#combos)** and **[Notes](#notes)**.", "",
            "## How to read a key", "",
            "| Mark | Meaning |", "|---|---|",
-           "| **bold** | tap |", "| ▾X | hold |", "| ²X | double-tap |", "| ²▾X | double-tap, then hold |", "| ³X | triple-tap |", f"| {OSL_DANCE_LOCK}×🔒 | tap {OSL_DANCE_LOCK}× to lock that layer (tap once to unlock) |",
-           "| →Layer | switch to that layer (stays) |", "| ▾Layer | layer while held |",
-           "| <sub>one-shot</sub> | applies to the next key only |", "| ▽ | transparent — same as the Base key |",
-           "| · | does nothing |", "| 🔒 | Layer Lock |",
-           "| ⌘ ⌥ ⌃ ⇧ | Cmd, Option/Alt, Control, Shift |", "",
+           *(f"| {m} | {x} |" for _, m, x in KEY_LEGEND if m), "",
            "Thumb row: left keys are outer → inner, right keys are inner → outer. The extra row-4 key next to the thumbs sits in the empty middle columns.", "",
            "## General notes", ""]
     for i, (title, text) in enumerate(GLOBAL_NOTES, 1):
@@ -698,7 +787,12 @@ def build_md():
         out.append(f"| {' + '.join(f'`{l}`' for l in labs)} | **{md_esc(ci['what'])}** | {LAYER_SHORT[ci['layer']]} | {where} | {md_inline(ci['desc'])} |")
     out += ["", "### Where they sit", "", "Base layer, combo keys marked with the combo's letter:", "", "```"]
     out += combo_ascii()
-    out += ["```", ""]
+    out += ["```", "", "---", "", "# Notes", ""]
+    for title, blocks in NOTES:
+        out += [f"## {title}", ""]
+        for b in blocks:
+            out += [f"- {md_inline(x)}" for x in b] if isinstance(b, list) else [md_inline(b)]
+            out.append("")
     return "\n".join(out) + "\n"
 
 FINGERS = ["outer", "pinky", "ring", "middle", "index", "inner"]
@@ -878,6 +972,7 @@ def build_html():
 </section>''')
 
     legend = "".join(f"<li><b>{h_inline(t)}</b> — {h_inline(x)}</li>" for t, x in GLOBAL_NOTES)
+    key_legend = "".join(f"<li><b>{html.escape(m)}</b> {html.escape(x)}</li>" for m, _, x in KEY_LEGEND if m)
 
     ov_cards = []
     for n, L in enumerate(ORDER):
@@ -905,13 +1000,23 @@ def build_html():
 </div>''')
     rules = "".join(f"<li>{h_inline(x)}</li>" for x in COMBO_RULES)
 
+    notes = []
+    for title, blocks in NOTES:
+        body = "".join(
+            f'<ul class="gnotes">{"".join(f"<li>{h_inline(x)}</li>" for x in b)}</ul>' if isinstance(b, list)
+            else f"<p>{h_inline(b)}</p>"
+            for b in blocks)
+        notes.append(f'<div class="panel note"><h2>{html.escape(title)}</h2>{body}</div>')
+
     tpl = (Path(__file__).parent / "cheatsheet_template.html").read_text()
     return (tpl.replace("{{NAV}}", "".join(nav))
                .replace("{{LEGEND}}", legend)
+               .replace("{{KEY_LEGEND}}", key_legend)
                .replace("{{SECTIONS}}", "".join(sections))
                .replace("{{COMBO_RULES}}", rules)
                .replace("{{COMBOS}}", "".join(combo_cards))
-               .replace("{{OVERVIEW}}", "".join(ov_cards)))
+               .replace("{{OVERVIEW}}", "".join(ov_cards))
+               .replace("{{NOTES}}", "".join(notes)))
 
 (KDIR / "CHEATSHEET.md").write_text(build_md())
 (KDIR / "cheatsheet.html").write_text(build_html())
